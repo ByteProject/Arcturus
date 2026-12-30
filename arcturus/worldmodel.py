@@ -571,8 +571,8 @@ class World:
     # routine, and every object-name print goes through cosmos_print_name;
     # a game with only literal names keeps the bare print_obj (byte-identical).
     uses_computed_names: bool = False
-    # Any `on <verb> as player` handler (maniacswap bodies; codegen emits
-    # the body dispatcher cosmos_asplayer only then).
+    # Any `on <verb> as player` handler, on a maniacswap body or free-standing
+    # (codegen emits the dispatcher cosmos_asplayer only then).
     uses_as_player: bool = False
     # `body <character>` in the game block (summon.maniacswap): the named
     # character IS the boot body, no player object is seeded, and the

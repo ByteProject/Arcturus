@@ -288,11 +288,18 @@ def _gen_object_reacts(world, actions, hname, layout, gmap, afloor, dirnames,
     return out
 
 
-def _gen_asplayer_dispatch(names, layout, gmap) -> Routine:
+# The free `as player` rules' routine. The colon keeps it out of the
+# author's namespace: a body named `free` owns react_as_free.
+_AS_PLAYER_FREE = "react_as:free"
+
+
+def _gen_asplayer_dispatch(names, layout, gmap, free=False) -> Routine:
     """cosmos_asplayer(action): run the `as player` handlers of whichever
     body is the player now (maniacswap's player pointer), returning what its
     routine returned (1 consumed), or 0 when the current body has none. The
-    dispatcher calls it first, before the thing acted on (docs/01 chapter 22)."""
+    dispatcher calls it first, before the thing acted on (docs/01 chapter 22).
+    With `free`, the story's free `as player` rules (docs/01 chapter 13)
+    follow the body's own whenever those did not consume the action."""
     rt = Routine("cosmos_asplayer", nlocals=1)
     for name in names:
         num = layout.obj_number[name]
@@ -300,9 +307,19 @@ def _gen_asplayer_dispatch(names, layout, gmap) -> Routine:
         rt.op("je", Variable(gmap["player"]), Const(num), branch=(skip, False))
         rt.op("call_vs", RoutineRef("react_as_" + name), Variable(1),
               store=Variable(STACK))
-        rt.op("ret", Variable(STACK))
+        if free:
+            rt.op("jz", Variable(STACK), branch=("asp:free", True))
+            rt.op("rtrue")
+        else:
+            rt.op("ret", Variable(STACK))
         rt.label(skip)
-    rt.op("rfalse")
+    if free:
+        rt.label("asp:free")
+        rt.op("call_vs", RoutineRef(_AS_PLAYER_FREE), Variable(1),
+              store=Variable(STACK))
+        rt.op("ret", Variable(STACK))
+    else:
+        rt.op("rfalse")
     return rt
 
 def gen_react_routines(world: wm.World, actions: dict, registry, layout=None, gmap=None, pool=None) -> list:
@@ -316,18 +333,24 @@ def gen_react_routines(world: wm.World, actions: dict, registry, layout=None, gm
     out = _gen_object_reacts(world, actions, hname, layout, gmap, afloor, dirnames)
     # The bodies' own routines (`on <verb> as player`, maniacswap): the same
     # generator over the other view, named react_as_<obj>, and one dispatcher
-    # that runs the routine of whichever body is the player now.
+    # that runs the routine of whichever body is the player now, then the
+    # free `as player` rules, which need no granule (docs/01 chapter 13).
     if getattr(world, "uses_as_player", False):
         global _AS_PLAYER_VIEW
         _AS_PLAYER_VIEW = True
         try:
             bodies = _gen_object_reacts(world, actions, hname, layout, gmap,
                                         afloor, dirnames, prefix="react_as_")
+            free = [gen_react_free(
+                world, actions, registry, layout, gmap, rname=_AS_PLAYER_FREE,
+                other_skip=("become", wm.after_key("become")))] \
+                if any(_in_view(h) for h in world.free_handlers) else []
         finally:
             _AS_PLAYER_VIEW = False
-        out.extend(bodies)
+        out.extend(bodies + free)
         out.append(_gen_asplayer_dispatch(
-            [r.name[len("react_as_"):] for r in bodies], layout, gmap))
+            [r.name[len("react_as_"):] for r in bodies], layout, gmap,
+            free=bool(free)))
     # react_free and grain_dispatch are always present (even empty) so the turn
     # loop and dispatcher can call them unconditionally.
     out.append(gen_react_free(world, actions, registry, layout, gmap))
@@ -505,6 +528,8 @@ def _free_react_handlers(world: wm.World, actions: dict):
         key=lambda h: _ORIGIN_RANK.get(getattr(h, "origin", None), 0),
     )
     for h in ranked:
+        if not _in_view(h):
+            continue
         for ev in h.events:
             if ev in actions and ev != "other":
                 out.append((wm.after_key(ev) if h.after else ev, h))
@@ -519,8 +544,8 @@ def _free_other_handlers(world: wm.World):
         world.free_handlers,
         key=lambda h: _ORIGIN_RANK.get(getattr(h, "origin", None), 0),
     )
-    return [h for h in ranked
-            if "other" in h.events and not h.pattern and not h.after]
+    return [h for h in ranked if _in_view(h)
+            and "other" in h.events and not h.pattern and not h.after]
 
 
 def _free_after_other_handlers(world: wm.World):
@@ -530,17 +555,20 @@ def _free_after_other_handlers(world: wm.World):
         world.free_handlers,
         key=lambda h: _ORIGIN_RANK.get(getattr(h, "origin", None), 0),
     )
-    return [h for h in ranked
-            if "other" in h.events and not h.pattern and h.after]
+    return [h for h in ranked if _in_view(h)
+            and "other" in h.events and not h.pattern and h.after]
 
 
-def gen_react_free(world: wm.World, actions: dict, registry, layout=None, gmap=None) -> Routine:
+def gen_react_free(world: wm.World, actions: dict, registry, layout=None, gmap=None,
+                   rname=None, other_skip=()) -> Routine:
     """react_free(action): the free-rule equivalent of a react_<obj> routine.
     The turn loop calls it for life-cycle events (start, each_turn) and the
     dispatcher calls it last in the action chain. Always emitted (empty when
     there are no free rules) so callers can reference it unconditionally.
     layout/gmap serve the operand and direction guards of patterned free
-    rules, exactly as in the per-object routines."""
+    rules, exactly as in the per-object routines. In the `as player` view
+    (_AS_PLAYER_VIEW) the same generator emits the free `as player` rules
+    under rname, with the bodies' other_skip."""
     hname = {id(h): nm for h, nm in registry}
     groups: dict = {}
     for action, h in _free_react_handlers(world, actions):
@@ -569,6 +597,7 @@ def gen_react_free(world: wm.World, actions: dict, registry, layout=None, gmap=N
         "free", [(main_groups, others, after_others)], actions, layout, gmap,
         afloor, dirnames, wm.event_names(world) - {"enter"},
         mfloor=wm.meta_floor(world), event_groups=event_groups,
+        rname=rname, other_skip=other_skip,
     )
 
 

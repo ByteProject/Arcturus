@@ -1,0 +1,87 @@
+// as-player.storyarc
+// part of Arcturus, a programming language and compiler for the Infocom Z-machine.
+// Copyright (c) 2026, Stefan Vogt.
+// https://github.com/ByteProject/Arcturus
+//
+// FIRST NIGHT AT THE FERRY. A showcase for free-standing `as player` handlers
+// (docs/01 chapter 13): rules about what the PLAYER does, run before the
+// thing acted on, the room, and every other handler get their say. Here they
+// make a tutorial: the ferryman asks for one thing at a time, and nothing
+// else happens until it is done.
+//
+//   arcc examples/features/as-player.storyarc -o ferry.z5
+//   frotz ferry.z5
+//
+// Try: NORTH (refused, the locker comes first). WAIT (refused). EXAMINE
+// LOCKER (looking is always allowed). OPEN LOCKER. NORTH (refused, now the
+// lantern is due). TAKE LANTERN. NORTH.
+
+summon.statusline
+
+game
+    title  "First Night at the Ferry"
+    headline "An as player showcase"
+    author "Stefan Vogt"
+    start  boathouse
+
+// Which lesson is due: 1 the locker, 2 the lantern, 0 when both are done.
+global lesson = 1
+
+// `on other as player` answers whatever the player does. Guarded with
+// `when`, it is gone the moment the lessons are over.
+on other as player when lesson is not 0
+    // Looking around is always fine, and so is the thing just asked for:
+    // `continue` hands the action on to its ordinary handlers.
+    if action is look or action is examine
+        continue
+    if lesson is 1
+        if action is open and noun is locker
+            continue
+        say "\"Locker first,\" says the ferryman. \"Try OPEN LOCKER.\""
+    else
+        if action is take and noun is lantern
+            continue
+        say "\"You'll want the lantern,\" says the ferryman. \"TAKE LANTERN.\""
+    // A refusal: no `on after` follows it, and a chained command stops here.
+    change refused to true
+
+// A lesson counts when the action has really happened, so it is the after
+// pass that moves on to the next one. `continue` leaves any other after
+// handler its turn.
+on after open locker as player when lesson is 1
+    change lesson to 2
+    say "\"There. Now take the lantern out of it.\""
+    continue
+
+on after take lantern as player when lesson is 2
+    change lesson to 0
+    say "\"That's all there is to it. The jetty is north.\""
+    continue
+
+room boathouse
+    name "Boathouse"
+    desc "Tarred planks and coiled rope. A door leads north to the jetty."
+    north jetty
+
+thing ferryman of character in boathouse
+    name "ferryman"
+    words ferryman, man
+    desc "He has done this crossing longer than the river has."
+    appearance "The ferryman waits by the door, arms folded."
+
+thing locker of container in boathouse
+    name "locker"
+    words locker, >iron
+    openable
+    fixed
+    desc "An iron locker, painted river green."
+
+thing lantern in locker
+    name "lantern"
+    words lantern, lamp
+    desc "A storm lantern with a fresh wick."
+
+room jetty
+    name "Jetty"
+    desc "The ferry knocks against its posts. The boathouse is back south."
+    south boathouse

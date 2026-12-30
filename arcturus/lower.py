@@ -189,8 +189,9 @@ INTRINSICS = frozenset({
     # any_reach folds the reach-bound AGAIN plumbing: 1 only when a game or
     # granule overrides the reach_unscoped seam beyond its trivial default.
     "any_reach",
-    # any_asplayer folds the dispatcher's body step (`on <verb> as player`,
-    # maniacswap); asplayer_react(action) runs the current body's handlers.
+    # any_asplayer folds the dispatcher's first step (`on <verb> as player`,
+    # on a maniacswap body or free-standing); asplayer_react(action) runs
+    # the current body's handlers, then the free ones.
     "any_asplayer", "asplayer_react",
     # any_prefer folds the matcher's preference tiebreak: 1 only when a game
     # overrides the prefer seam beyond its trivial default.
@@ -1802,12 +1803,14 @@ def _intrinsic(rt, ctx, call: ast.Call, dest):
     elif name == "any_reach":
         _place(rt, Const(_any_reach(ctx)), dest)
     elif name == "any_asplayer":
-        # any_asplayer(): 1 when any character has an `on <verb> as player`
-        # handler, so the dispatcher's body step folds away otherwise.
+        # any_asplayer(): 1 when the game has an `on <verb> as player` handler,
+        # on a character or free-standing, so the dispatcher's first step
+        # folds away otherwise.
         _place(rt, Const(1 if getattr(ctx.world, "uses_as_player", False) else 0), dest)
     elif name == "asplayer_react":
-        # asplayer_react(action): run the current body's `as player` handlers
-        # for the action (cosmos_asplayer); 1 when one consumed it.
+        # asplayer_react(action): run the current body's `as player` handlers,
+        # then the free ones, for the action (cosmos_asplayer); 1 when one
+        # consumed it.
         # With no such handler in the game the dispatcher routine does not
         # exist, and the answer is a plain 0 (the seam block is compiled
         # wherever every library block is, folded call site or not).
@@ -3339,6 +3342,8 @@ def _any_unruled(ctx) -> int:
     for h in world.free_handlers:
         if getattr(h, "after", False):
             continue  # an `on after X` answers the after pass, not X itself
+        if getattr(h, "as_player", False):
+            continue  # a gate ahead of the chain, never the action's own rule
         # A free handler rules its action only when it answers EVERY arrival:
         # one with an object filter (`on set dial`) or a when guard answers
         # some commands and lets the rest fall through, so the tail must

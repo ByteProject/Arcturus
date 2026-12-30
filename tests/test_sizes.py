@@ -245,6 +245,7 @@ CEILINGS = {
     "features/daemons-and-timers.storyarc": 21632,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/doors-and-locks.storyarc": 20056,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/appearance.storyarc": 20436,  # 2026-11-21 repriced (+20): characters' paragraphs close the room description (the characters' pass)
+    "features/as-player.storyarc": 21064,  # 2026-12-30 set: the free-standing as player showcase
     "features/components.storyarc": 19672,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "granules/whistle.storyarc": 19052,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "granules/lighttopology.storyarc": 21192,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph

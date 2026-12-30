@@ -13153,3 +13153,21 @@ plural names, number words, state-sensitive equality). STEFAN'S RULING:
 it touches too many points in the library without a massive benefit;
 the July ruling that dropped fungibles stands. He noted that PunyInform's
 authors decided against it too, for reasons he knows to be valid.
+
+## as player without a granule (2026-12-30)
+
+An adopter building a tutorial wanted one place to hold back every
+command until the right one is typed, before the handler chain is
+entered, and proposed an `on action` form. Stefan agreed the need is
+real and doubted the form. STEFAN'S RULING: the existing `as player`
+marker becomes free-standing instead (`on other as player`, `on take as
+player`, `on after open locker as player`), in any game, with no
+granule. It runs after the library's own checks and before the noun, the
+second, the room and the free rules. The clock events do not take it:
+`each_turn` and `start` are nobody's action, and `each_turn first`
+already covers the top of the turn. Maniacswap is unchanged: a body's
+own handlers run first, then the free ones. A game without such a
+handler compiles byte-identical (65 examples compared).
+
+Noted, not changed: grains are answered ahead of this step, so EXAMINE
+on a grain slips past a tutorial. Documented as it stands.

@@ -50,10 +50,11 @@ block dispatch(action)
             return
         run_free(action)
         return
-    // The body first (`on <verb> as player`, summon.maniacswap; docs/01
-    // chapter 22): what the character the player is now does, before what
-    // is done to the thing acted on, so a body's limits gate everything
-    // after them. Folds away in a game with no such handler.
+    // The player first (`on <verb> as player`): what the player does,
+    // before what is done to the thing acted on, so these rules gate
+    // everything after them. The current body's own handlers run first
+    // (summon.maniacswap, docs/01 chapter 22), then the free-standing ones
+    // (chapter 13). Folds away in a game with no such handler.
     if any_asplayer is 1
         if asplayer_step(action) is 1
             return

@@ -3537,8 +3537,9 @@ the grammar requires but the player left empty is refused earlier still,
 by the loop's central bare-command ask (chapter 14); a grammar-optional
 empty slot (unlock noun beside unlock noun with noun) passes through for
 the action to interpret. `perform` skips the checks entirely, since
-an author performing an action means it. Then Cosmos dispatches the action as one chain of
-handlers, most specific first:
+an author performing an action means it. The `as player` handlers come next
+(below), and then Cosmos dispatches the action as one chain of handlers,
+most specific first:
 
 1. the `noun` object's whole chain: its own `on <verb>` handler, then its
    `on other`, then its kind chain, nearest kind first, each kind's
@@ -3609,6 +3610,57 @@ compile time and costs nothing.
 This is leaner than Inform's rulebooks: one ordered chain, an explicit
 `continue`, and an `after` pass, expressing instead, before-with-continue,
 and after without further machinery.
+
+### Rules for what the player does: as player
+
+A free-standing handler marked `as player` is about what the player does,
+not about the thing it is done to. It runs before the whole chain above:
+before the noun, the second noun, the room, and every free rule. That makes
+it the place for a rule over every command, such as a tutorial that waits
+for one particular action:
+
+```
+global lesson = 1
+
+on other as player when lesson is 1
+    if action is look or action is examine
+        continue
+    if action is open and noun is locker
+        continue
+    say "Try OPEN LOCKER first."
+    change refused to true
+
+on after open locker as player when lesson is 1
+    change lesson to 0
+    continue
+```
+
+`on other as player` answers every action, the ones without a noun (LOOK,
+WAIT, NORTH) included. A specific verb wins over it (`on take as player`,
+`on take coin as player`). `continue` hands the action on to its ordinary
+handlers; ending the handler consumes it. A handler that turns a command
+away sets `refused`, as any refusal does: without it the action counts as
+completed, its `on after` handlers run, and a chained line goes on.
+`on after <verb> as player` follows a completed action, before the other
+after handlers, which is where the lesson above is ticked off: only a locker
+that really opened counts, and its `continue` leaves the other after handlers
+their turn.
+
+Some turns never get this far. The library's own checks come first (what
+the action `requires`, whether the thing is in reach), so those refusals
+speak for themselves. Out-of-world commands (SAVE, QUIT) never enter the
+chain, and neither do commands the parser refused, such as one naming a
+thing that is not in sight. A word that names a grain
+(chapter 18) is answered by the grain. The events nobody does (`start`,
+`each_turn`) refuse the form at compile time; for the clock's own top of the
+turn there is `on each_turn first` (chapter 16).
+
+It needs no granule, and a game without such a handler pays nothing. In a
+game with several player characters, a character can carry `as player`
+handlers of its own (summon.maniacswap, chapter 22): the current body's run
+first, and their `continue` passes to the free ones. Worked example:
+[examples/features/as-player.storyarc](../examples/features/as-player.storyarc),
+a ferryman who teaches one thing at a time.
 
 ## Chapter 14: The parser
 
@@ -6615,9 +6667,11 @@ in a body. A story that means to lock a body in says so with its own
 `on become as player`. The swap's after pass belongs to no body either:
 the body just taken over starts answering with the next command. Inside it `self` is the
 body, which is the player, so its text addresses the player ("You").
-`as player` needs this granule (without it no character is ever the
-player) and belongs on a character or a kind of character; a free rule
-for one body is written `on <verb> when player is henrik`. A game with no
+On a character, `as player` needs this granule (without it no character is
+ever the player), and only a character or a kind of character can carry it.
+A free-standing `on <verb> as player` answers for every body and runs after
+the current body's own (chapter 13); a free rule for one body adds
+`when player is henrik`. A game with no
 such handler pays nothing for it.
 
 ME FOLLOWS THE KEYBOARD. The standard self words (ME, MYSELF, MICH,
@@ -7517,7 +7571,7 @@ member         := property_decl | handler | grains_block
 property_decl  := id [ value ] | id "list" number | id "block"
                   INDENT { statement } DEDENT
 handler        := "on" [ "after" ] event { "," event } [ pattern ]
-                  [ "when" expr ] INDENT { statement } DEDENT
+                  [ "as" "player" ] [ "when" expr ] INDENT { statement } DEDENT
 event          := id            (* a verb or action name, or "other" *)
 pattern        := { operand | word }
 operand        := id { "or" id }
@@ -7751,7 +7805,7 @@ links follow the text wherever it moves.
 - `arc_mode`: [chapter 20](#ix-arc-mode)
 - `article`: [chapter 5, Standard value properties](#ix-article)
 - articles: [chapter 15, Strings, line breaks, and interpolation](#ix-interpolation), [chapter 15, Naming, articles, daemons, and timers](#ix-articles)
-- `as player`: [chapter 22, maniacswap](#ix-as-player)
+- `as player`: [chapter 13, Rules for what the player does: as player](#rules-for-what-the-player-does-as-player), [chapter 22, maniacswap](#ix-as-player)
 - ask and tell: [chapter 22, conversations](#ix-ask-and-tell)
 - attribute folds: [chapter 5, Standard attributes](#ix-attribute-folds)
 - attributes, standard: [chapter 5, Standard attributes](#standard-attributes)

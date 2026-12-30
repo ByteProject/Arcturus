@@ -307,8 +307,6 @@ def test_as_player_handlers_follow_the_body():
     (('thing lamp in hall\n    name "lamp"\n    words lamp\n',
       'thing lamp in hall\n    name "lamp"\n    words lamp\n'
       '    on jump as player\n        say "x"\n'), "'lamp' is not a character"),
-    (('thing lamp in hall\n', 'on jump as player\n    say "x"\nthing lamp in hall\n'),
-     "a free rule for one body"),
     (('    on jump as player\n        say "Greta jumps like a cat."\n',
       '    on each_turn as player\n        say "x"\n'), "`on each_turn` is not one"),
     (('    on jump as player\n        say "Greta jumps like a cat."\n',
