@@ -235,7 +235,7 @@ CEILINGS = {
     "features/adjectives.storyarc": 20604,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "granules/nautical.storyarc": 20196,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "granules/npcengine.storyarc": 22456,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/maniacswap.storyarc": 20684,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
+    "granules/maniacswap.storyarc": 20692,  # 2026-12-30 repriced (+8): the as player step runs before a grain answers
     "beispiel-deutsch.storyarc": 29752,  # 2026-11-21 repriced (-64): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "brass-lantern.storyarc": 21096,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "cloak-of-darkness.storyarc": 23072,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
@@ -245,7 +245,7 @@ CEILINGS = {
     "features/daemons-and-timers.storyarc": 21632,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/doors-and-locks.storyarc": 20056,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/appearance.storyarc": 20436,  # 2026-11-21 repriced (+20): characters' paragraphs close the room description (the characters' pass)
-    "features/as-player.storyarc": 21064,  # 2026-12-30 set: the free-standing as player showcase
+    "features/as-player.storyarc": 21280,  # 2026-12-30 set: the free-standing as player showcase, a grain included
     "features/components.storyarc": 19672,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "granules/whistle.storyarc": 19052,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "granules/lighttopology.storyarc": 21192,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph

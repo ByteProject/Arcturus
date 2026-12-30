@@ -13169,5 +13169,10 @@ already covers the top of the turn. Maniacswap is unchanged: a body's
 own handlers run first, then the free ones. A game without such a
 handler compiles byte-identical (65 examples compared).
 
-Noted, not changed: grains are answered ahead of this step, so EXAMINE
-on a grain slips past a tutorial. Documented as it stands.
+Shipped in 2.46.0 with one gap: grains were answered ahead of this step,
+so EXAMINE on a grain slipped past a tutorial, and past a maniacswap
+body's limits. STEFAN'S RULING the same day: grains have to happen
+afterwards; they are widely used, and anything else would be a real step
+back. The step now runs before a grain answers (2.46.1). On a grain turn
+`noun` is nothing, so an `as player` handler that reads the noun's
+properties guards for that; the handbook shows how.

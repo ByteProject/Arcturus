@@ -14,7 +14,8 @@
 //
 // Try: NORTH (refused, the locker comes first). WAIT (refused). EXAMINE
 // LOCKER (looking is always allowed). OPEN LOCKER. NORTH (refused, now the
-// lantern is due). TAKE LANTERN. NORTH.
+// lantern is due). TAKE ROPE (refused too: the rope is only a grain, and the
+// ferryman still comes first). TAKE LANTERN. TAKE ROPE. NORTH.
 
 summon.statusline
 
@@ -62,6 +63,8 @@ room boathouse
     name "Boathouse"
     desc "Tarred planks and coiled rope. A door leads north to the jetty."
     north jetty
+    grains
+        examine, take "rope" say "Wet, heavy, and the ferryman's."
 
 thing ferryman of character in boathouse
     name "ferryman"

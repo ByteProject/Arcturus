@@ -34,6 +34,18 @@ block dispatch(action)
     // action. Folds away in a game that never alters.
     if any_alter is 1
         change altered to 0
+    // The player first (`on <verb> as player`): what the player does,
+    // before what is done to the thing acted on, so these rules gate
+    // everything after them, a grain's answer included (Stefan's ruling,
+    // 2026-12-30: grains come afterwards; on a grain turn `noun` is
+    // nothing). The current body's own handlers run first
+    // (summon.maniacswap, docs/01 chapter 22), then the free-standing ones
+    // (chapter 13). Out-of-world actions stay outside it (below). Folds
+    // away in a game with no such handler.
+    if any_asplayer is 1
+        if action < meta_floor
+            if asplayer_step(action) is 1
+                return
     if grain is not 0
         run_grain(grain, action)
         return
@@ -50,14 +62,6 @@ block dispatch(action)
             return
         run_free(action)
         return
-    // The player first (`on <verb> as player`): what the player does,
-    // before what is done to the thing acted on, so these rules gate
-    // everything after them. The current body's own handlers run first
-    // (summon.maniacswap, docs/01 chapter 22), then the free-standing ones
-    // (chapter 13). Folds away in a game with no such handler.
-    if any_asplayer is 1
-        if asplayer_step(action) is 1
-            return
     if noun is not nothing
         let r = handler_of(noun)
         if r is not nothing

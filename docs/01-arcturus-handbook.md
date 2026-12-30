@@ -3615,8 +3615,8 @@ and after without further machinery.
 
 A free-standing handler marked `as player` is about what the player does,
 not about the thing it is done to. It runs before the whole chain above:
-before the noun, the second noun, the room, and every free rule. That makes
-it the place for a rule over every command, such as a tutorial that waits
+before the noun, the second noun, the room, and every free rule, and before
+a grain gives its answer (chapter 18). That makes it the place for a rule over every command, such as a tutorial that waits
 for one particular action:
 
 ```
@@ -3650,10 +3650,27 @@ Some turns never get this far. The library's own checks come first (what
 the action `requires`, whether the thing is in reach), so those refusals
 speak for themselves. Out-of-world commands (SAVE, QUIT) never enter the
 chain, and neither do commands the parser refused, such as one naming a
-thing that is not in sight. A word that names a grain
-(chapter 18) is answered by the grain. The events nobody does (`start`,
+thing that is not in sight. The events nobody does (`start`,
 `each_turn`) refuse the form at compile time; for the clock's own top of the
 turn there is `on each_turn first` (chapter 16).
+
+A grain is a word and no object, so on TAKE DUST, where the dust is a grain,
+`noun` is `nothing`, as it is on WAIT. Comparing it (`noun is coin`) is fine.
+A handler that prints the noun or asks about its properties steps aside
+first, and the grain answers:
+
+```
+on take as player
+    if noun is nothing
+        continue
+    if noun is heavy
+        say "${The noun} won't budge."
+        change refused to true
+        stop
+    continue
+```
+
+A grain's answer is followed by no after pass, with `as player` or without.
 
 It needs no granule, and a game without such a handler pays nothing. In a
 game with several player characters, a character can carry `as player`
@@ -5057,7 +5074,8 @@ foyer.grains
 
 A grain matches when the player's verb resolves to one of the grain's actions
 and names one of its words, and no real object in scope matches that word. The parser handling of grains
-is defined in chapter 14. Grains cost only dictionary words and a small table, never
+is defined in chapter 14. No handler of an object or a room comes before the
+grain's answer; only an `as player` handler does (chapter 13). Grains cost only dictionary words and a small table, never
 an object entry.
 
 A grain word may be reused freely across rooms: "steps" can be set dressing in
@@ -6657,8 +6675,9 @@ thing henrik of character in lamproom
 The handler answers only while that character is the player, so BECOME
 switches the behavior with the body, and a kind's `as player` handler
 serves every body of the kind. It runs FIRST, before the thing acted on
-and the room, so a body's limits gate everything after them; `stop` and
-`continue` work as everywhere, `when` guards combine, and `on after
+and the room, and before a grain answers, so a body's limits gate
+everything after them (on a grain `noun` is `nothing`; chapter 13 shows the
+guard). `stop` and `continue` work as everywhere, `when` guards combine, and `on after
 <verb> as player` follows a completed action. `on other as player` is
 the body's catch-all, everything it does that no specific `as player`
 handler answers (a ghost whose hand passes through everything), with one
