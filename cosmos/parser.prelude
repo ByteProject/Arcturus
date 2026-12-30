@@ -551,6 +551,22 @@ block dir_scan(p, n)
         change p to p + 1
     return 0
 
+// May the object a bound line put into noun be used here? It obeys scope
+// like a typed one (improvmonster's report: VEZNIK UMBRELLA cast a spell
+// lying in another room, where CAST VEZNIK ON UMBRELLA could not see it).
+// A verb declared `anywhere` reaches it all the same, and the reach mark
+// lets AGAIN replay that. A block of its own because try_line has no local
+// to spare; referenced only behind any_binds, so DCE drops it otherwise.
+block bound_here(act)
+    if in_scope(noun)
+        return 1
+    if any_anywhere is 1
+        if anywhere_of(act) is 1
+            if any_reach is 1
+                change reached to 1
+            return 1
+    return 0
+
 block try_line(line, n)
     let tok = line + 1
     let p = 1
@@ -686,6 +702,13 @@ block try_line(line, n)
     // The shape fits: resolve the slots.
     if slots is 0
         return 1
+    // Only a bound slot can have filled noun this early: out of scope, it
+    // is the can't-see fault, as if the player had typed its name.
+    if any_binds is 1
+        if noun is not nothing
+            if bound_here(peek_byte(line)) is 0
+                change parse_fault to 1
+                return 1
     // A chain word INSIDE the first slot of a two-slot line is a noun LIST
     // ("put coin and nail in box"), the tabled twin of resolve_two_nouns's
     // rule: bind the second now, hand the list range to the loop's runner,

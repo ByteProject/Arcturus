@@ -13176,3 +13176,14 @@ afterwards; they are widely used, and anything else would be a real step
 back. The step now runs before a grain answers (2.46.1). On a grain turn
 `noun` is nothing, so an `as player` handler that reads the noun's
 properties guards for that; the handbook shows how.
+
+## A bound object obeys scope (2026-12-30)
+
+Field report: with the spell in another room, VEZNIK UMBRELLA (a grammar
+line that binds the spell) went ahead where CAST VEZNIK ON UMBRELLA saw
+nothing of the sort. The binding filled the noun slot and never asked
+scope; without a `requires` on the cast, the unseen spell simply worked.
+The handbook promises the two spellings are the same turn. STEFAN'S GO on
+the fix: a bound object out of scope refuses like a typed one, and a verb
+declared `anywhere` is the declared exception, AGAIN included. 36 bytes in
+a game with a bound line, nothing elsewhere.

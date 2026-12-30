@@ -2806,7 +2806,26 @@ VEZNIK GATE is then a plain cast from the first instant, a full
 ordinary turn: the cast pre-checks, the second object's own handlers,
 and the after pass all see only cast; no redirect action exists to leak
 into an object's `on other`. One bound object per line, standing before
-the typed slot. To use a word that collides with an object id as plain
+the typed slot.
+
+The bound object obeys scope as if the player had typed its name. With the
+spell in another room, VEZNIK GATE gets "You see nothing of the sort here.",
+just as CAST VEZNIK ON GATE does, and what the cast `requires` is checked
+after that. A verb whose bound object need not be in sight, such as a spell
+<a id="ix-anywhere-2"></a>known by heart that is never placed in the world, declares `anywhere`
+(below, A new verb, complete):
+
+```
+verb "veznik"
+    anywhere
+    cast veznik_spell noun
+    cast veznik_spell
+```
+
+`anywhere` counts for the action, so CAST VEZNIK ON GATE then reaches the
+spell too.
+
+To use a word that collides with an object id as plain
 vocabulary instead, quote it (`"veznik_spell"`). A bound line rides the
 positional grammar table (below); a game with no bound line pays
 nothing beyond the matcher itself. The worked showcase is
@@ -7816,7 +7835,7 @@ links follow the text wherever it moves.
 - `ambience`: [chapter 22, ambience](#ambience)
 - `an`: [chapter 5, Standard attributes](#ix-an)
 - `animate`: [chapter 5, Standard attributes](#ix-animate)
-- `anywhere`: [chapter 12, A new verb, complete](#ix-anywhere)
+- `anywhere`: [chapter 12](#ix-anywhere-2)
 - `appearance`: [chapter 5, Standard value properties](#ix-appearance)
 - `append`, `insert`, `remove` (matrix): [chapter 2, 4a. matrix: a catalog you can grow (summon.matrix)](#ix-append-insert-remove-matrix)
 - `arc_image`: [chapter 5, Standard value properties](#ix-arc-image), [chapter 20](#chapter-20-pictures-arc_image)

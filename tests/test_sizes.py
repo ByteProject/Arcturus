@@ -255,7 +255,7 @@ CEILINGS = {
     "features/handlers.storyarc": 20572,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/first-person.storyarc": 20044,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/word-lists.storyarc": 19776,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/grammar-bind.storyarc": 20676,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
+    "features/grammar-bind.storyarc": 20712,  # 2026-12-30 repriced (+36): a bound object obeys scope like a typed one
     "features/grammar.storyarc": 19476,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
     "features/introproperty.storyarc": 21784,  # 2026-11-21 repriced (+104): the reliquary's intro block names its contents; the vault's shelf candle speaks its intro
     "features/kinds-and-inheritance.storyarc": 19368,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph

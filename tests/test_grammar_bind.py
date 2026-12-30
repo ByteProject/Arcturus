@@ -89,3 +89,52 @@ def test_bind_after_a_slot_is_refused():
     game = GAME.replace("cast veznik_spell noun", "cast noun veznik_spell")
     with pytest.raises(ArcError, match="stands before the typed slot"):
         analyze(cosmos.combined_program(parse(game)))
+
+
+# The bound object obeys scope like a typed one (improvmonster's report,
+# 2026-12-30): the spell lies in the attic, the player starts in the lab.
+CANT_SEE = "You see nothing of the sort here."
+FAR = (
+    GAME.replace("thing veznik_spell of spell in player",
+                 "thing veznik_spell of spell in attic")
+    .replace('    desc "Bare."\n', '    desc "Bare."\n    north attic\n')
+    + 'room attic\n    name "Attic"\n    desc "High."\n    south lab\n'
+)
+
+
+def _turns(cmds, game):
+    return [part.split(">")[0] for part in _run(cmds, game).split("\n>")[1:]]
+
+
+def test_a_bound_object_out_of_scope_is_not_seen():
+    out = _turns(["cast veznik on gate", "veznik gate", "veznik"], FAR)
+    for reply in out[:3]:
+        assert CANT_SEE in reply and "(cast" not in reply
+
+
+def test_a_bound_object_works_once_it_is_in_scope():
+    out = _turns(["north", "veznik", "take veznik", "south", "veznik gate",
+                  "again"], FAR)
+    assert "(cast the veznik spell)" in out[1]
+    assert "The gate shivers." in out[4]
+    assert "The gate shivers." in out[5]
+
+
+def test_scope_speaks_before_what_the_cast_requires():
+    game = FAR.replace("    cast noun on/onto/at noun\n",
+                       "    cast noun on/onto/at noun\n"
+                       "    requires noun carried\n")
+    out = _turns(["veznik gate", "north", "veznik"], game)
+    assert CANT_SEE in out[0]
+    assert "You aren't carrying the veznik spell." in out[2]
+
+
+@pytest.mark.parametrize("place", [" in attic", ""])
+def test_an_anywhere_verb_reaches_its_bound_object(place):
+    # in another room, or never placed at all; AGAIN replays the reach
+    game = FAR.replace("of spell in attic", "of spell" + place).replace(
+        'verb "veznik"\n', 'verb "veznik"\n    anywhere\n')
+    out = _turns(["veznik gate", "again", "veznik"], game)
+    assert "The gate shivers." in out[0]
+    assert "The gate shivers." in out[1]
+    assert "(cast the veznik spell)" in out[2]
