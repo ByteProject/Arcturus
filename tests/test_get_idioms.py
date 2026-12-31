@@ -26,9 +26,9 @@ GAME = (
     'room loft\n    name "Loft"\n    desc "The loft."\n    down farm\n'
     'thing lamp in farm\n    name "lamp"\n    words lamp\n'
     'thing hat in farm\n    name "hat"\n    words hat\n    wearable\n'
-    'thing box of container in farm\n    name "box"\n    words box\n    open\n'
-    'thing cart of supporter in farm\n    name "cart"\n    words cart\n'
-    'thing haystack of container in farm\n'
+    'thing box of container in farm\n    occupiable\n    name "box"\n    words box\n    open\n'
+    'thing cart of supporter in farm\n    occupiable\n    name "cart"\n    words cart\n'
+    'thing haystack of container in farm\n    occupiable\n'
     '    name "haystack"\n    words haystack\n    scenery\n    open\n'
     '    on enter self\n        say "PLUNGE."\n'
 )

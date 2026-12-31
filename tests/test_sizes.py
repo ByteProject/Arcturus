@@ -216,75 +216,76 @@ EXAMPLES = os.path.join(os.path.dirname(__file__), "..", "examples")
 # chain); a held thing skips the probe, the floor-to-container shortcut
 # still moves takeable things in one command.
 CEILINGS = {
-    "features/yes-no.storyarc": 19304,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/press-any-key.storyarc": 20192,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/shiftable.storyarc": 19688,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/enhance-redefine.storyarc": 20048,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/consult-about.storyarc": 20204,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/session-verbs.storyarc": 19760,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/vary.storyarc": 21712,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/foresight.storyarc": 22104,  # 2026-11-21 repriced (-64): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/beyond.storyarc": 23068,  # 2026-11-21 repriced (+48): the hook's beyond block words PULL by action (action is now published before the gates)
-    "features/alter.storyarc": 21116,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/catalogs.storyarc": 20308,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/matrix.storyarc": 20644,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/direction-grammar.storyarc": 19720,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/scenery-contents.storyarc": 20964,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/prefer.storyarc": 19152,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/trigger.storyarc": 19968,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/adjectives.storyarc": 20604,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/nautical.storyarc": 20196,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/npcengine.storyarc": 22456,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/maniacswap.storyarc": 20692,  # 2026-12-30 repriced (+8): the as player step runs before a grain answers
-    "beispiel-deutsch.storyarc": 29752,  # 2026-11-21 repriced (-64): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "brass-lantern.storyarc": 21096,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "cloak-of-darkness.storyarc": 23072,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "ejemplo-espanol.storyarc": 26352,  # 2026-11-21 repriced (-64): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/computed-properties.storyarc": 19400,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/containers.storyarc": 20596,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/daemons-and-timers.storyarc": 21632,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/doors-and-locks.storyarc": 20056,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/appearance.storyarc": 20436,  # 2026-11-21 repriced (+20): characters' paragraphs close the room description (the characters' pass)
-    "features/as-player.storyarc": 21280,  # 2026-12-30 set: the free-standing as player showcase, a grain included
-    "features/components.storyarc": 19672,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/whistle.storyarc": 19052,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/lighttopology.storyarc": 21192,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/pathfinding.storyarc": 22016,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/perform.storyarc": 19372,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/grains.storyarc": 19160,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/handlers.storyarc": 20572,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/first-person.storyarc": 20044,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/word-lists.storyarc": 19776,  # 2026-11-21 repriced (-60): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/grammar-bind.storyarc": 20712,  # 2026-12-30 repriced (+36): a bound object obeys scope like a typed one
-    "features/grammar.storyarc": 19476,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/introproperty.storyarc": 21784,  # 2026-11-21 repriced (+104): the reliquary's intro block names its contents; the vault's shelf candle speaks its intro
-    "features/kinds-and-inheritance.storyarc": 19368,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/on-other.storyarc": 19248,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/zcolor.storyarc": 19696,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/text-styles.storyarc": 19496,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/advanced-scope.storyarc": 22676,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/computed-name.storyarc": 19384,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/scoring.storyarc": 21660,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/spans.storyarc": 19536,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/vehicles.storyarc": 20916,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/success.storyarc": 20232,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/edible.storyarc": 19864,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "features/text-slot.storyarc": 20408,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/carryweight.storyarc": 20616,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/ambience.storyarc": 21280,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/conversations.storyarc": 21244,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/extended-verbs.storyarc": 22964,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/infocom-interrogation.storyarc": 22660,  # 2026-11-21 repriced (+24): characters' paragraphs close the room description (the characters' pass)
-    "granules/quotes.storyarc": 19432,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/take-all.storyarc": 22620,  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/plurals.storyarc": 20344,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/statusline.storyarc": 19404,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
-    "granules/verbose-exits.storyarc": 19344,  # 2026-11-21 repriced (-12): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
+    "features/yes-no.storyarc": 19028,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/press-any-key.storyarc": 19916,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/shiftable.storyarc": 19412,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/enhance-redefine.storyarc": 19772,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/consult-about.storyarc": 19928,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/session-verbs.storyarc": 19484,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/vary.storyarc": 21436,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/foresight.storyarc": 21088,  # 2026-12-31 repriced (-1016): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/beyond.storyarc": 23116,  # 2026-12-31 repriced (+48): occupiable: the attribute and a refusal of its own for supporters
+    "features/alter.storyarc": 20208,  # 2026-12-31 repriced (-908): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/catalogs.storyarc": 20032,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/matrix.storyarc": 20368,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/direction-grammar.storyarc": 19444,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/scenery-contents.storyarc": 20100,  # 2026-12-31 repriced (-864): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/prefer.storyarc": 18876,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/trigger.storyarc": 19132,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/adjectives.storyarc": 19768,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/nautical.storyarc": 19920,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/npcengine.storyarc": 22208,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/maniacswap.storyarc": 20416,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "beispiel-deutsch.storyarc": 28828,  # 2026-12-31 repriced (-924): the player gets in or on only what is occupiable; without that the code for it folds away
+    "brass-lantern.storyarc": 20820,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "cloak-of-darkness.storyarc": 22032,  # 2026-12-31 repriced (-1040): the player gets in or on only what is occupiable; without that the code for it folds away
+    "ejemplo-espanol.storyarc": 25528,  # 2026-12-31 repriced (-824): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/computed-properties.storyarc": 19124,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/containers.storyarc": 19760,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/daemons-and-timers.storyarc": 21356,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/doors-and-locks.storyarc": 19792,  # 2026-12-31 repriced (-264): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/appearance.storyarc": 20160,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/as-player.storyarc": 20412,  # 2026-12-31 repriced (-868): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/components.storyarc": 19396,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/whistle.storyarc": 18776,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/lighttopology.storyarc": 20944,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/pathfinding.storyarc": 21768,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/perform.storyarc": 19096,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/grains.storyarc": 18884,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/handlers.storyarc": 20296,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/first-person.storyarc": 20096,  # 2026-12-31 repriced (+52): occupiable: the attribute and a refusal of its own for supporters
+    "features/word-lists.storyarc": 19528,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/grammar-bind.storyarc": 19872,  # 2026-12-31 repriced (-840): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/grammar.storyarc": 19200,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/introproperty.storyarc": 20916,  # 2026-12-31 repriced (-868): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/kinds-and-inheritance.storyarc": 19092,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/occupiable.storyarc": 21036,  # 2026-12-31 set: the occupiable showcase
+    "features/on-other.storyarc": 18972,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/zcolor.storyarc": 19420,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/text-styles.storyarc": 19220,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/advanced-scope.storyarc": 21816,  # 2026-12-31 repriced (-860): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/computed-name.storyarc": 19108,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/scoring.storyarc": 21384,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/spans.storyarc": 19260,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/vehicles.storyarc": 20964,  # 2026-12-31 repriced (+48): occupiable: the attribute and a refusal of its own for supporters
+    "features/success.storyarc": 19940,  # 2026-12-31 repriced (-292): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/edible.storyarc": 19588,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/text-slot.storyarc": 20132,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/carryweight.storyarc": 19752,  # 2026-12-31 repriced (-864): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/ambience.storyarc": 21004,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/conversations.storyarc": 20968,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/extended-verbs.storyarc": 22128,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/infocom-interrogation.storyarc": 22384,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/quotes.storyarc": 19156,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/take-all.storyarc": 21756,  # 2026-12-31 repriced (-864): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/plurals.storyarc": 20068,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/statusline.storyarc": 19128,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "granules/verbose-exits.storyarc": 19068,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
 }
 
 # The z8 build of the same game: only the header version byte, the file-length
 # scale, and the packed-address unit differ, so its size moves with the z5 one.
-CLOAK_Z8_CEILING = 23808  # 2026-11-21 repriced (-16): the room description's final order: things' paragraphs count the sentence again; the characters' pass folds away without a character paragraph
+CLOAK_Z8_CEILING = 22744  # 2026-12-31 repriced (-1064): the code for being in or on something folds away
 
 # The PunyInform-equivalent Cloak of Darkness build (standard verb set only) is
 # about 27K; staying strictly under it is the charter's fairness benchmark.

@@ -28,7 +28,7 @@ GAME = (
 )
 # something to climb into: only then are the enclosure guards compiled
 BOX = ('thing box of container in plateau\n    name "box"\n    words box\n'
-       '    openable\n    enterable\n')
+       '    openable\n    occupiable\n')
 WORDS = GAME.replace("    north cave\n", "    words plateau\n    north cave\n")
 
 

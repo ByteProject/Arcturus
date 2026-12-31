@@ -85,6 +85,11 @@ _STD_KINDS = [
 _STD_BOOL_PROPS = [
     "fixed", "scenery", "hidden", "concealed", "wearable", "worn", "lit",
     "edible", "named", "openable", "open", "lockable", "locked",
+    # The player can get in or on it: a chair, a bed, a boat, a wardrobe.
+    # Opt-in, on a container or a supporter (Stefan's ruling, 2026-12-31):
+    # a shelf and a coffee tin hold things, never people. ENTER, SIT ON and
+    # their kin ask for it; a story's own `move player to` does not.
+    "occupiable",
     # A character's belonging the player can see (docs/01 chapter 3): in
     # scope while its holder is, examinable and referable, never takeable
     # past the holder's refusal; EXAMINE on the character names it. The

@@ -126,7 +126,7 @@ def test_a_bare_stand_on_or_go_on_is_an_incomplete_command():
     src = (
         'game\n    title "S"\n    start hall\n'
         'room hall\n    name "Hall"\n    desc "A hall."\n'
-        'thing stool of supporter in hall\n    name "stool"\n    words stool\n    enterable\n'
+        'thing stool of supporter in hall\n    name "stool"\n    words stool\n    occupiable\n'
     )
     io = CaptureIO(script=["stand on", "go on", "stand on stool"])
     try:

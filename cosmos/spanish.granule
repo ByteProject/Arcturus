@@ -1559,6 +1559,10 @@ block msg_no_direction()
 block msg_cant_enter()
     say "No puedes meterte en ${the noun}."
 
+// A supporter the player cannot get on (it is not `occupiable`).
+block msg_cant_get_on()
+    say "No puedes subirte a ${the noun}."
+
 block msg_already_there()
     say "Ya estás dentro."
 

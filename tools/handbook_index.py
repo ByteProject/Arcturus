@@ -120,6 +120,7 @@ TERMS = [
     ("`binary`", ["row:binary"]),
     ("`switchable`", ["see `binary`"]),
     ("`active`", ["row:active"]),
+    ("`occupiable`", ["row:occupiable", "h:Getting in and on: occupiable"]),
     ("`openable`", ["row:openable"]),
     ("`open`", ["row:open"]),
     ("`clear`", ["row:clear"]),

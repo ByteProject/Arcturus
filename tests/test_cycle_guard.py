@@ -21,11 +21,11 @@ from actaea.vm import VM
 GAME = (
     'game\n    title "T"\n    start attic\n'
     'room attic\n    name "Attic"\n    desc "Dust."\n'
-    'thing hamper of container in attic\n    name "wicker hamper"\n'
+    'thing hamper of container in attic\n    occupiable\n    name "wicker hamper"\n'
     '    words wicker, hamper\n    openable\n    open\n'
     'thing box of container in hamper\n    name "tin box"\n'
     '    words tin, box\n    open\n'
-    'thing stool of supporter in attic\n    name "stool"\n    words stool\n'
+    'thing stool of supporter in attic\n    occupiable\n    name "stool"\n    words stool\n'
 )
 
 _STORY = {}

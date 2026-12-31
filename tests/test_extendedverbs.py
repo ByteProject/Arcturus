@@ -217,7 +217,7 @@ def test_sit_is_standard_and_means_enter():
     game = (
         'game\n    title "T"\n    start hall\n'
         'room hall\n    name "Hall"\n    desc "H."\n'
-        'thing chair of supporter in hall\n    name "chair"\n    words chair\n'
+        'thing chair of supporter in hall\n    occupiable\n    name "chair"\n    words chair\n'
     )
     story = generate(analyze(cosmos.combined_program(parse(game))))
     io = CaptureIO(script=["sit on chair", "exit", "rest on chair"])
@@ -241,7 +241,7 @@ def test_stand_is_standard_exit_and_boarding():
     game = (
         'game\n    title "T"\n    start hall\n'
         'room hall\n    name "Hall"\n    desc "H."\n'
-        'thing stool of supporter in hall\n    name "stool"\n    words stool\n'
+        'thing stool of supporter in hall\n    occupiable\n    name "stool"\n    words stool\n'
     )
     story = generate(analyze(cosmos.combined_program(parse(game))))
     io = CaptureIO(script=["stand on stool", "stand up", "sit on stool",

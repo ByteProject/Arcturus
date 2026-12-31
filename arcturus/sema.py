@@ -208,8 +208,12 @@ class Analyzer:
         # or set by a `now` anywhere, and the fold is on.
         self.world.sets_attrs = {
             a for a in ("component", "exposed", "edible", "wearable",
-                        "named", "pluribus")
+                        "named", "pluribus", "occupiable")
             if self._sets_attr(a)}
+        # Can code or a starting place put the player in or on a thing that
+        # is not `occupiable`? any_enterable reads it (see _nests_player).
+        self.world.nests_player = self._nests_player()
+        self._lint_occupiable()
         self.world.uses_notify = getattr(self.program, "uses_notify", False)
         # Darkness reachability (arc_image_dark, B11): darkness can happen when
         # any room resolves `lit` to false at compile time (its own `lit false`
@@ -509,6 +513,55 @@ class Analyzer:
                 continue
             visit(n)
         return found[0]
+
+    def _nests_player(self) -> bool:
+        """Can the player end up in or on something without the ENTER verb?
+        `occupiable` gates only what the player types; a story still seats
+        them itself (`move player to couch`, `teleport(crate)`, a
+        maniacswap body that starts in the wardrobe), and then the code for
+        being inside something must be compiled. Library code is left out:
+        its own moves serve ENTER, walking, and teleport. A destination that
+        is not plainly a room counts, so the doubt costs bytes, never
+        behavior."""
+        w = self.world
+        bodies = {w.boot_body or "player", "player"} | {
+            n for n, o in w.objects.items() if self._attr_truthy(o, "playable")}
+        for name in bodies:
+            obj = w.objects.get(name)
+            loc = w.objects.get(obj.location) if obj and obj.location else None
+            if loc is not None and loc.category != "room":
+                return True
+
+        def is_room(e) -> bool:
+            if isinstance(e, ast.Name):
+                if e.ident == "here":
+                    return True
+                o = w.objects.get(e.ident)
+                return o is not None and o.category == "room"
+            if isinstance(e, ast.Dot):
+                return self.env.is_direction(e.prop)
+            return isinstance(e, ast.Call) and e.name == "room_of"
+
+        def seats(n) -> bool:
+            if isinstance(n, ast.Move):
+                return (isinstance(n.obj, ast.Name) and n.obj.ident in bodies
+                        and not is_room(n.dest))
+            return (isinstance(n, ast.Call) and n.name == "teleport"
+                    and len(n.args) == 1 and not is_room(n.args[0]))
+
+        def visit(node) -> bool:
+            if seats(node):
+                return True
+            for f in dataclasses.fields(node):
+                v = getattr(node, f.name)
+                for item in v if isinstance(v, (list, tuple)) else (v,):
+                    if dataclasses.is_dataclass(item) \
+                            and not isinstance(item, type) and visit(item):
+                        return True
+            return False
+
+        return any(visit(d) for d in self.program.decls
+                   if getattr(d, "origin", None) != "library")
 
     def _seen(self, name: str, line: int) -> None:
         if (
@@ -3165,6 +3218,14 @@ class Analyzer:
                     continue
                 if self.env.is_direction(pname):
                     continue
+                if pname in ("enterable", "boardable"):
+                    # The word other systems use, or a near miss.
+                    print(
+                        f"arcc: note: '{pname}' on '{owner}' does nothing; "
+                        f"what the player can get in or on is `occupiable`",
+                        file=sys.stderr,
+                    )
+                    continue
                 noted += 1
                 if noted <= 5:
                     print(
@@ -3175,6 +3236,69 @@ class Analyzer:
                     )
         if noted > 5:
             print(f"arcc: note: ({noted - 5} more unread properties)",
+                  file=sys.stderr)
+
+    def _lint_occupiable(self) -> None:
+        """Two declarations that cannot mean what they say. A container or
+        supporter with an `on exit`, an `on after enter`, or an `on enter`
+        that continues was written for a player who gets in, which only `occupiable`
+        allows (every game from before the attribute); and `occupiable` on a
+        thing that holds nothing has no inside and no top to get to. A game
+        that sets the attribute in play, or seats the player by its own code,
+        is left alone where that explains the handler."""
+        w = self.world
+        holders = {"container", "supporter"}
+        in_play = "occupiable" in w.sets_attrs or w.nests_player
+
+        def awaits(owner) -> bool:
+            # An `on enter` that continues hands over to the library's own
+            # boarding; one that does not is a refusal or a redirect and
+            # needs nothing.
+            return any("exit" in h.events or ("enter" in h.events and (
+                           h.after or continues(h)))
+                       for h in owner.handlers if not h.as_player)
+
+        def continues(node) -> bool:
+            if isinstance(node, ast.Continue):
+                return True
+            for f in dataclasses.fields(node):
+                v = getattr(node, f.name)
+                for item in v if isinstance(v, (list, tuple)) else (v,):
+                    if dataclasses.is_dataclass(item) and continues(item):
+                        return True
+            return False
+
+        lines = []
+        silent_kinds = set()
+        for name, obj in w.objects.items():
+            if obj.category == "room":
+                continue
+            occupiable = self._attr_truthy(obj, "occupiable")
+            if not holders & set(obj.chain):
+                if occupiable:
+                    lines.append(
+                        f"'{name}' is occupiable but neither a container nor "
+                        f"a supporter, so nobody can get in or on it")
+                continue
+            if occupiable or in_play:
+                continue
+            if awaits(obj):
+                lines.append(
+                    f"'{name}' handles the player getting in or out, but is "
+                    f"not `occupiable`, so ENTER refuses it")
+                continue
+            for k in obj.chain:
+                kind = w.kinds.get(k)
+                if kind is not None and kind.origin == "game" \
+                        and k not in silent_kinds and awaits(kind):
+                    silent_kinds.add(k)
+                    lines.append(
+                        f"kind '{k}' handles the player getting in or out, "
+                        f"but '{name}' is not `occupiable`, so ENTER refuses it")
+        for line in lines[:5]:
+            print(f"arcc: note: {line}", file=sys.stderr)
+        if len(lines) > 5:
+            print(f"arcc: note: ({len(lines) - 5} more like these)",
                   file=sys.stderr)
 
     def _lint_self_perform(self) -> None:

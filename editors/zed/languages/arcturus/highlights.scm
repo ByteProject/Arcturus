@@ -35,7 +35,7 @@
   (#any-of? @attribute
     "fixed" "scenery" "hidden" "concealed" "wearable" "worn" "lit"
     "edible" "named" "switchable" "binary" "active" "glow" "openable"
-    "open" "lockable" "locked" "visited" "clear" "seen" "moved" "animate"
+    "occupiable" "open" "lockable" "locked" "visited" "clear" "seen" "moved" "animate"
     "an" "feminine" "neutral" "pluribus" "beyond" "scored" "component"
     "shiftable" "restless"))
 

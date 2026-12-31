@@ -29,7 +29,7 @@ from actaea.vm import VM
 GAME = (
     'game\n    title "M"\n    start paddock\n'
     'room paddock\n    name "Paddock"\n    desc "A sunlit paddock."\n'
-    'thing mare of supporter in paddock\n    name "grey mare"\n'
+    'thing mare of supporter in paddock\n    occupiable\n    name "grey mare"\n'
     '    words mare, grey, horse\n'
     'thing key in paddock\n    name "iron key"\n    words key, iron\n'
     'thing saddlebag of container in mare\n    name "saddlebag"\n'

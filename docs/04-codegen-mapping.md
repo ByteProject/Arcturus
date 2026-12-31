@@ -460,11 +460,12 @@ movement), and `arcc --extract` shows every use of the rest.
 | `any_doors` | any_doors(): the compile-time door flag (1 or 0), consumed by the go handler's static `if any_doors() is 1`; a plain constant otherwise. |
 | `any_duals` | any_duals(): 1 when a verb word doubles as a noun. |
 | `any_edible` | any_edible(): 1 when any object or kind declares edible, so the eat handler's consume branch folds away in a game with no food. |
-| `any_enterable` | any_enterable(): 1 when any object is a supporter or container by kind, so the nested-location suffix folds away otherwise. |
+| `any_enterable` | any_enterable(): 1 when the player can be in or on something (_any_enterable), so the code for that folds away otherwise. |
 | `any_exposed` | any_exposed(): 1 when a thing is `exposed`. |
 | `any_exposed_line` | any_exposed_line(): 1 unless the game writes constant exposed_line = false (the automatic belongings sentence after EXAMINE on a character). |
 | `any_firstperson` | any_firstperson(): 1 when the game narrates in the first person (constant first_person = 1); the language layer's person branches fold on it. |
 | `any_grains` | any_grains(): the compile-time grains flag (1 or 0), so find_scenery folds its chain walker away in a game with no grains. |
+| `any_holder` | any_holder(): 1 when any object is a container or supporter by kind, so the gate against putting a thing in itself folds away otherwise. |
 | `any_images` | any_images(): the compile-time image flag (1 or 0), so describe_room folds its whole picture path away in a game with no arc_image. |
 | `any_indefinites` | any_indefinites(): 1 when an object sets `indefinite`. |
 | `any_lighttopology` | any_lighttopology(): 1 when the light-level granule is summoned; the core's visibility seams (light_dims) fold away otherwise. |

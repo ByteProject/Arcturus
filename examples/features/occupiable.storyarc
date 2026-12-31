@@ -1,0 +1,83 @@
+// occupiable.storyarc
+// part of Arcturus, a programming language and compiler for the Infocom Z-machine.
+// Copyright (c) 2026, Stefan Vogt.
+// https://github.com/ByteProject/Arcturus
+//
+// THE WAITING ROOM. A showcase for `occupiable` (docs/01 chapter 6): what the
+// PLAYER can get in or on. A container or a supporter holds things; it takes
+// the player only when it is occupiable. So the bench and the phone booth
+// have the word, and the counter and the litter bin do not. Compile and run:
+//
+//   arcc examples/features/occupiable.storyarc -o occupiable.z5
+//   frotz occupiable.z5
+//
+// Try: SIT ON COUNTER (refused). ENTER BIN (refused). SIT ON BENCH. LOOK
+// (the title says where you are). STAND. ENTER BOOTH (its door is shut).
+// OPEN BOOTH. ENTER BOOTH. EXIT. SIT ON CASE (too full to sit on). TAKE
+// COAT. SIT ON CASE.
+
+summon.statusline
+
+game
+    title  "The Last Bus"
+    headline "An occupiable showcase"
+    author "Stefan Vogt"
+    start  waiting_room
+
+room waiting_room
+    name "Waiting Room"
+    desc "Green tiles and one buzzing lamp. The last bus is late."
+
+// A kind can be occupiable, and then everything of the kind is.
+kind seat of supporter
+    occupiable
+    fixed
+
+thing bench of seat in waiting_room
+    name "bench"
+    words bench, >wooden
+    desc "Forty years of coats have polished it."
+
+// A supporter without the word: it carries the bell, never the player.
+thing counter of supporter in waiting_room
+    name "ticket counter"
+    words counter, ticket
+    fixed
+
+thing bell in counter
+    name "brass bell"
+    words bell, >brass
+
+// A container works the same way: get in when it is open, out again after.
+thing booth of container in waiting_room
+    name "phone booth"
+    words booth, phone
+    desc "The receiver is long gone."
+    openable
+    occupiable
+    fixed
+
+thing bin of container in waiting_room
+    name "litter bin"
+    words bin, litter
+    fixed
+
+// The word can come and go in play. The suitcase is too full to sit on
+// until the coat is out of it.
+thing suitcase of supporter in waiting_room
+    name "suitcase"
+    words suitcase, case
+    desc block
+        if self is occupiable
+            say "Flat enough for a seat now."
+        else
+            say "The lid bulges over your winter coat."
+
+thing coat in suitcase
+    name "winter coat"
+    words coat, >winter
+    wearable
+    on after take
+        now suitcase is occupiable
+        say "The suitcase sinks shut under its own weight."
+        continue

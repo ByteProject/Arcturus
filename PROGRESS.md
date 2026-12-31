@@ -13200,3 +13200,24 @@ has vocabulary `fixed`, unless the author wrote otherwise, so TAKE gives
 its ordinary fixed answer. No bytes. PURLOIN still fetches a room: a debug
 verb ignores the rules by design. The handbook's claim that a room's name
 is never a noun is corrected.
+
+## occupiable: the player gets in or on what says so (2026-12-31)
+
+Two adopters found that every container and supporter took the player: a
+coffee tin could be entered, a shelf sat on, and each one had to be
+forbidden by hand. One asked for a warning in the handbook, the other for
+the distinction itself. STEFAN'S RULING: a very fair point, and the
+distinction is made, opt-in, although it breaks existing games. The WORD
+is his as well: `enterable`, the usual one, was refused because nobody
+enters a supporter, `boardable` was refused outright, and `occupiable`
+covers a chair, a bed, a wardrobe and a boat alike.
+
+Only what the player types asks for it; a story's own `move player to` and
+`teleport` seat the player anywhere. A supporter's refusal has its own
+message (msg_cant_get_on, English, German and Spanish approved by Stefan).
+The refusal now comes before the player leaves the seat they are in. The
+machinery for being inside something compiles only where it can happen: a
+game with holders and no seats loses about 800 to 1000 bytes (Cloak of
+Darkness 23072 to 22032), a game with seats grows by about 50. The compiler
+notes holders whose handlers wait for a player who can no longer get in,
+and points `enterable` to the right word.

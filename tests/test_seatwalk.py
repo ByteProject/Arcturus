@@ -24,7 +24,7 @@ EN = (
     'game\n    title "EN"\n    start hall\n%s'
     'room hall\n    name "Hallway"\n    desc "A hall."\n    north yard\n'
     'room yard\n    name "Yard"\n    desc "A yard."\n'
-    'thing bench of supporter in hall\n    name "bench"\n    words bench\n'
+    'thing bench of supporter in hall\n    occupiable\n    name "bench"\n    words bench\n'
     '    fixed\n'
     '    on enter\n        say "Ahhh, nice to sit here..."\n        continue\n'
     '    on exit\n        say "You stretch as you rise."\n        continue\n'
@@ -34,7 +34,7 @@ DE = (
     'game\n    title "DE"\n    start halle\nsummon.language "german"\n%s'
     'room halle\n    name "Halle"\n    desc "Eine Halle."\n    north hof\n'
     'room hof\n    name "Hof"\n    desc "Ein Hof."\n'
-    'thing bank of supporter in halle\n    die\n    name "Bank"\n'
+    'thing bank of supporter in halle\n    occupiable\n    die\n    name "Bank"\n'
     '    words bank\n    fixed\n'
     '    on enter\n        say "ENTER GEFEUERT"\n        continue\n'
     '    on exit\n        say "EXIT GEFEUERT"\n        continue\n'
@@ -110,9 +110,9 @@ def test_german_reports_the_posture_typed():
     src = (
         'game\n    title "DE"\n    start halle\nsummon.language "german"\n'
         'room halle\n    name "Halle"\n    desc "Eine Halle."\n'
-        'thing bank of supporter in halle\n    die\n    name "Bank"\n'
+        'thing bank of supporter in halle\n    occupiable\n    die\n    name "Bank"\n'
         '    words bank\n    fixed\n'
-        'thing kiste of container in halle\n    die\n    name "Kiste"\n'
+        'thing kiste of container in halle\n    occupiable\n    die\n    name "Kiste"\n'
         '    words kiste\n    fixed\n    open\n'
     )
     out = _play(src, [
@@ -136,7 +136,7 @@ def test_posture_speaks_in_every_language():
     en = (
         'game\n    title "T"\n    start hall\n'
         'room hall\n    name "Hallway"\n    desc "A hall."\n'
-        'thing bench of supporter in hall\n    name "bench"\n'
+        'thing bench of supporter in hall\n    occupiable\n    name "bench"\n'
         '    words bench\n    fixed\n'
     )
     out = _play(en, ["sit on bench", "get off bench", "mount bench",
@@ -149,7 +149,7 @@ def test_posture_speaks_in_every_language():
     es = (
         'game\n    title "ES"\n    start sala\nsummon.language "spanish"\n'
         'room sala\n    name "Sala"\n    desc "Una sala."\n'
-        'thing banca of supporter in sala\n    name "banca"\n'
+        'thing banca of supporter in sala\n    occupiable\n    name "banca"\n'
         '    words banca\n    fixed\n'
     )
     out = _play(es, ["siéntate en la banca", "sal de la banca",
@@ -162,7 +162,7 @@ def test_posture_speaks_in_every_language():
     de = (
         'game\n    title "DE"\n    start halle\nsummon.language "german"\n'
         'room halle\n    name "Halle"\n    desc "Eine Halle."\n'
-        'thing bank of supporter in halle\n    die\n    name "Bank"\n'
+        'thing bank of supporter in halle\n    occupiable\n    die\n    name "Bank"\n'
         '    words bank\n    fixed\n'
     )
     out = _play(de, ["setz dich auf die bank", "verlasse die bank",

@@ -62,6 +62,7 @@ thing stool of supporter in larder
     words stool
     desc "Three legs, one wobble."
     fixed
+    occupiable
     on enter
         now jar is not beyond
         continue
@@ -110,6 +111,7 @@ thing seat of supporter in yard
     words seat, >cart, bench
     desc "A plank bench a full fathom up. Deliveries wait for no ladder."
     fixed
+    occupiable
     on after enter
         now player is beyond
         change player.beyond_why to "Not from up here. The yard is a

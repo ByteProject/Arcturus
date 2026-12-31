@@ -1820,6 +1820,13 @@ block msg_cant_enter()
         return 0
     say "You can't get inside ${the noun}."
 
+// A supporter the player cannot get on (it is not `occupiable`).
+block msg_cant_get_on()
+    if any_firstperson is 1
+        say "I can't get on ${the noun}."
+        return 0
+    say "You can't get on ${the noun}."
+
 block msg_already_there()
     if any_firstperson is 1
         say "I'm already there."

@@ -1210,45 +1210,57 @@ on enter
     if player in noun
         msg_already_there
         stop
-    // Boarding something else while on or in a seat leaves the seat
-    // FIRST, for real, exactly as a walk does (the 2026-08-24 ruling
-    // extended; auraes's locked wardrobe passed through its lid,
-    // 2026-09-15): each level runs the true exit, so the lid seam rules
-    // (core refuses, foresight opens with its promises) and a refusal
-    // anywhere ends the turn, its own words standing. The loop stops a
-    // level early when the target IS the enclosing seat (entering the
-    // table you sit on via the box on it: one exit, no re-board).
+    // Only what is `occupiable` takes the player (Stefan's ruling,
+    // 2026-12-31): a hook and a coffee tin hold things, never people. Asked
+    // before the seat is left, so a refusal leaves the player sitting. In a
+    // game where the player is never in or on anything, only the refusal
+    // is compiled.
     if any_enterable is 1
-        while parent_of(player) is not here and parent_of(player) is not noun
-            change implicit_leave to parent_of(player)
-            seat_left_note(implicit_leave)
-            perform("exit", parent_of(player))
-            if refused is 1
+        if noun is occupiable
+            // Boarding something else while on or in a seat leaves the seat
+            // FIRST, for real, exactly as a walk does (the 2026-08-24 ruling
+            // extended; auraes's locked wardrobe passed through its lid,
+            // 2026-09-15): each level runs the true exit, so the lid seam
+            // rules (core refuses, foresight opens with its promises) and a
+            // refusal anywhere ends the turn, its own words standing. The
+            // loop stops a level early when the target IS the enclosing seat
+            // (entering the table you sit on via the box on it: one exit, no
+            // re-board).
+            while parent_of(player) is not here and parent_of(player) is not noun
+                change implicit_leave to parent_of(player)
+                seat_left_note(implicit_leave)
+                perform("exit", parent_of(player))
+                if refused is 1
+                    change implicit_leave to nothing
+                    stop
+                if parent_of(player) is implicit_leave
+                    change implicit_leave to nothing
+                    stop
                 change implicit_leave to nothing
+            // The language layer notes the typed posture while the trigger
+            // still holds the word (see board_report above).
+            posture_note
+            if noun is supporter
+                move player to noun
+                board_report
                 stop
-            if parent_of(player) is implicit_leave
-                change implicit_leave to nothing
+            if noun is container
+                if noun is not open
+                    // A shut lid is the reason, and the line says so (auraes,
+                    // 2026-10-12): the same sentence a shut door speaks, not
+                    // the flat "can't get inside" of a thing nobody could
+                    // enter.
+                    change refused to 1
+                    msg_door_shut(noun)
+                    stop
+                move player to noun
+                board_report
                 stop
-            change implicit_leave to nothing
-    // The language layer notes the typed posture while the trigger still
-    // holds the word (see board_report above).
-    posture_note
-    if noun is supporter
-        move player to noun
-        board_report
-        stop
-    if noun is container
-        if noun is not open
-            // A shut lid is the reason, and the line says so (auraes,
-            // 2026-10-12): the same sentence a shut door speaks, not the
-            // flat "can't get inside" of a thing nobody could enter.
-            change refused to 1
-            msg_door_shut(noun)
-            stop
-        move player to noun
-        board_report
-        stop
     change refused to 1
+    if any_holder is 1
+        if noun is supporter
+            msg_cant_get_on
+            stop
     msg_cant_enter
 
 // The shut lid on the way OUT (auraes's wardrobe, 2026-09-13): leaving a
@@ -1457,11 +1469,13 @@ on look_under
 on climb
     // Climbing something you can stand on IS boarding it: CLIMB STOOL
     // lands you on the stool through the full enter pipeline, the stool's
-    // own handlers included. Folds away with nothing to stand on.
+    // own handlers included. A supporter that is not `occupiable` is not
+    // for climbing. Folds away with nothing to stand on.
     if any_enterable is 1
         if noun is supporter
-            perform("enter", noun)
-            stop
+            if noun is occupiable
+                perform("enter", noun)
+                stop
     change refused to 1
     msg_cant_climb
 

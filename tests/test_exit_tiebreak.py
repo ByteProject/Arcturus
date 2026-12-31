@@ -33,8 +33,8 @@ def _run(src, cmds):
 EN = (
     'game\n    title "T"\n    start dojo\n'
     'room dojo\n    name "Dojo"\n    desc "Mats."\n'
-    'thing lmat of supporter in dojo\n    name "left mat"\n    words mat, >left\n'
-    'thing rmat of supporter in dojo\n    name "right mat"\n    words mat, >right\n'
+    'thing lmat of supporter in dojo\n    occupiable\n    name "left mat"\n    words mat, >left\n'
+    'thing rmat of supporter in dojo\n    occupiable\n    name "right mat"\n    words mat, >right\n'
     'thing hat in dojo\n    name "hat"\n    words hat\n    wearable\n'
 )
 
@@ -70,8 +70,8 @@ DE = (
     'summon.language "german"\n'
     'game\n    title "T"\n    start dojo\n'
     'room dojo\n    name "Dojo"\n    desc "Matten."\n'
-    'thing lmat of supporter in dojo\n    name "Strohmatte"\n    words matte, strohmatte, >stroh\n    die\n'
-    'thing rmat of supporter in dojo\n    name "Gummimatte"\n    words matte, gummimatte, >gummi\n    die\n'
+    'thing lmat of supporter in dojo\n    occupiable\n    name "Strohmatte"\n    words matte, strohmatte, >stroh\n    die\n'
+    'thing rmat of supporter in dojo\n    occupiable\n    name "Gummimatte"\n    words matte, gummimatte, >gummi\n    die\n'
 )
 
 
@@ -88,9 +88,9 @@ ES = (
     'summon.language "spanish"\n'
     'game\n    title "T"\n    start dojo\n'
     'room dojo\n    name "Dojo"\n    desc "Esterillas."\n'
-    'thing lmat of supporter in dojo\n    name "esterilla izquierda"\n'
+    'thing lmat of supporter in dojo\n    occupiable\n    name "esterilla izquierda"\n'
     '    words esterilla, >izquierda\n    feminine\n'
-    'thing rmat of supporter in dojo\n    name "esterilla derecha"\n'
+    'thing rmat of supporter in dojo\n    occupiable\n    name "esterilla derecha"\n'
     '    words esterilla, >derecha\n    feminine\n'
 )
 

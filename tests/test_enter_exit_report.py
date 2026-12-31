@@ -20,8 +20,8 @@ from actaea.vm import VM
 GAME = (
     'game\n    title "T"\n    start hall\n'
     'room hall\n    name "Hall"\n    desc "A bare hall."\n'
-    'thing stool of supporter in hall\n    name "wooden stool"\n    words stool\n'
-    'thing barrel of container in hall\n    name "oak barrel"\n    words barrel\n'
+    'thing stool of supporter in hall\n    occupiable\n    name "wooden stool"\n    words stool\n'
+    'thing barrel of container in hall\n    occupiable\n    name "oak barrel"\n    words barrel\n'
     '    open\n'
 )
 
@@ -60,7 +60,7 @@ def test_a_kind_supporter_boards_and_reports():
     src = (
         'game\n    title "T"\n    start hall\n'
         'room hall\n    name "Hall"\n    desc "x."\n'
-        'thing crate of supporter in hall\n    name "crate"\n    words crate\n'
+        'thing crate of supporter in hall\n    occupiable\n    name "crate"\n    words crate\n'
     )
     out = _run(src, ["enter crate", "exit"])
     assert "You get on the crate." in out

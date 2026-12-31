@@ -22,7 +22,7 @@ GAME = (
     'game\n    title "Soi"\n    start salon\n'
     'player.words soi, "soi-meme"\n'
     'room salon\n    name "Salon"\n    desc "A salon."\n'
-    'thing fauteuil of supporter in salon\n    name "fauteuil"\n'
+    'thing fauteuil of supporter in salon\n    occupiable\n    name "fauteuil"\n'
     '    words fauteuil\n    fixed\n    desc "Velvet."\n'
     'verb "asseoir"\n    enter soi sur noun\n'
 )

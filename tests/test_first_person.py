@@ -25,7 +25,7 @@ GAME = (
     'summon.extendedverbs\n'
     'room cabin\n    name "Cabin"\n    desc "Snug."\n'
     'thing lamp in cabin\n    name "brass lamp"\n    words brass, lamp\n'
-    'thing stool of supporter in cabin\n    name "stool"\n    words stool\n'
+    'thing stool of supporter in cabin\n    occupiable\n    name "stool"\n    words stool\n'
     '    fixed\n'
 )
 

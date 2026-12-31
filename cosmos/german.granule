@@ -1960,6 +1960,10 @@ block msg_no_direction()
 block msg_cant_enter()
     say "In ${the:acc noun} kommst du nicht hinein."
 
+// A supporter the player cannot get on (it is not `occupiable`).
+block msg_cant_get_on()
+    say "Auf ${the:acc noun} kommst du nicht hinauf."
+
 block msg_already_there()
     say "Du bist schon hier."
 

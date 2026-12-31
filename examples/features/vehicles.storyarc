@@ -50,6 +50,7 @@ thing boat of container in jetty
     desc "Weathered, but it floats."
     open
     fixed
+    occupiable
 
 thing oar in boat
     name "oar"

@@ -230,7 +230,7 @@ def test_entering_a_shut_container_names_the_lid():
     src = (
         'game\n    title "E"\n    start r\n'
         'room r\n    name "Somewhere"\n    desc "x"\n'
-        'thing crate of container in r\n    name "crate"\n    words crate\n'
+        'thing crate of container in r\n    occupiable\n    name "crate"\n    words crate\n'
         '    openable\n    open false\n    fixed\n'
         'thing rock in r\n    name "rock"\n    words rock\n'
     )

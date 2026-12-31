@@ -25,7 +25,7 @@ GAME = (
     'room dock\n    name "Dock"\n    desc "Planks."\n    south reach\n'
     'room reach\n    name "Reach"\n    desc "Water."\n    south delta\n'
     'room delta\n    name "Delta"\n    desc "Reeds."\n'
-    'thing boat of container in dock\n    name "boat"\n    open\n    fixed\n'
+    'thing boat of container in dock\n    occupiable\n    name "boat"\n    open\n    fixed\n'
     'thing oar in boat\n    name "oar"\n'
     'verb "go2"\n    go2\n'
     'on go2\n    change adrift to true\n    say "Off."\n'
@@ -71,7 +71,7 @@ def test_convey_folds_away_unused():
     )
     convey = plain + (
         'room reach\n    name "Reach"\n    desc "W."\n'
-        'thing boat of container in dock\n    name "boat"\n    open\n    fixed\n'
+        'thing boat of container in dock\n    occupiable\n    name "boat"\n    open\n    fixed\n'
         'verb "go2"\n    go2\n'
         'on go2\n    convey(boat, reach)\n'
     )

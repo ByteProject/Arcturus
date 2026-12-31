@@ -311,7 +311,7 @@
     "attributes": {
       "comment": "Standard Cosmos boolean attributes (docs/01 chapter 3).",
       "name": "support.type.attribute.storyarc",
-      "match": "\\b(fixed|scenery|hidden|concealed|wearable|worn|lit|edible|named|switchable|binary|active|glow|openable|open|lockable|locked|visited|clear|seen|moved|animate|an|feminine|neutral|pluribus|beyond|scored|component|shiftable|restless)\\b"
+      "match": "\\b(fixed|scenery|hidden|concealed|wearable|worn|lit|edible|named|switchable|binary|active|glow|occupiable|openable|open|lockable|locked|visited|clear|seen|moved|animate|an|feminine|neutral|pluribus|beyond|scored|component|shiftable|restless)\\b"
     },
     "properties": {
       "comment": "Standard Cosmos value properties and the topic modifiers.",

@@ -21,7 +21,7 @@ GAME = (
     'game\n    title "T"\n    start hold\n'
     'room hold\n    name "Cargo Hold"\n    desc "Crates."\n    north deck\n'
     'room deck\n    name "Deck"\n    desc "Open air."\n'
-    'thing trunk of container in hold\n    name "steamer trunk"\n'
+    'thing trunk of container in hold\n    occupiable\n    name "steamer trunk"\n'
     '    words steamer, trunk\n    openable\n    open\n    lockable\n'
     '    unseal_with stamp\n'
     'thing stamp in player\n    name "brass stamp"\n    words brass, stamp\n'
@@ -67,7 +67,7 @@ def test_boarding_something_else_leaves_the_seat_first():
     # locked container onto a table, state untouched, no promises): now
     # boarding unnests through the REAL exits, the walk's own rule, so
     # the lid seam governs every way out of a seat.
-    game2 = GAME.replace('room hold', 'thing bench of supporter in hold\n'
+    game2 = GAME.replace('room hold', 'thing bench of supporter in hold\n    occupiable\n'
                          '    name "bench"\n    words bench\n    fixed\n'
                          'room hold')
     out = _run(["enter trunk", "close trunk", "sit on bench"], game=game2)

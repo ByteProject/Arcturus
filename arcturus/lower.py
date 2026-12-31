@@ -113,11 +113,12 @@ INTRINSICS = frozenset({
     # any_noiseprep folds the combined noise+boundary flag tests away in
     # a game whose noise words never double as prepositions or particles.
     "any_noiseprep",
-    # any_enterable is 1 when any object is a supporter or a container (by
-    # kind chain), so the nested-location suffix on the room title and the
-    # status bar ("Crypt (on the altar)") folds away in a game the player
-    # can never climb into anything in.
-    "any_enterable",
+    # any_enterable is 1 when the player can be in or on something (an
+    # `occupiable` holder, or code that seats them), so the nested-location
+    # suffix on the room title and the status bar ("Crypt (on the altar)")
+    # folds away in every other game.
+    # any_holder is 1 when there is any container or supporter at all.
+    "any_enterable", "any_holder",
     # any_components is 1 when anything declares `component` (a lever in a
     # machine), so the part-of scope rule, the take answer, and the listing
     # exclusion fold away otherwise.
@@ -2048,11 +2049,14 @@ def _intrinsic(rt, ctx, call: ast.Call, dest):
         # listing hook folds away otherwise.
         _place(rt, Const(1 if any("tag" in o.props for o in ctx.world.objects.values()) else 0), dest)
     elif name == "any_enterable":
-        # any_enterable(): 1 when any object is a supporter or container by
-        # kind, so the nested-location suffix folds away otherwise.
-        _place(rt, Const(1 if any(
-            "supporter" in o.chain or "container" in o.chain
-            for o in ctx.world.objects.values()) else 0), dest)
+        # any_enterable(): 1 when the player can be in or on something
+        # (_any_enterable), so the code for that folds away otherwise.
+        _place(rt, Const(_any_enterable(ctx.world)), dest)
+    elif name == "any_holder":
+        # any_holder(): 1 when any object is a container or supporter by
+        # kind, so the gate against putting a thing in itself folds away
+        # otherwise.
+        _place(rt, Const(_any_holder(ctx.world)), dest)
     elif name == "any_components":
         # any_components(): 1 when anything declares `component` (object or
         # kind default), so the part-of hooks fold away otherwise.
@@ -3552,6 +3556,22 @@ def _any_concealed(world) -> int:
     return 1 if found else 0
 
 
+def _any_holder(world) -> int:
+    """1 when any object is a container or a supporter by its kind."""
+    return 1 if any("supporter" in o.chain or "container" in o.chain
+                    for o in world.objects.values()) else 0
+
+
+def _any_enterable(world) -> int:
+    """1 when the player can be in or on something: there is a holder, and
+    either the game uses `occupiable` or its own code seats the player
+    (sema's _nests_player). The nested title, the implicit exits, and the
+    rest of the machinery for being inside a thing fold on this."""
+    return 1 if _any_holder(world) and (
+        _any_attr(world, "occupiable")
+        or getattr(world, "nests_player", False)) else 0
+
+
 def _any_components(world) -> int:
     """1 when any object or kind declares `component` at all, or a `now
     ... is component` sets it in play: the part-of hooks (scope, take,
@@ -4882,8 +4902,9 @@ def _static_value(ctx, expr):
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_tagged":
         return 1 if any("tag" in o.props for o in ctx.world.objects.values()) else 0
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_enterable":
-        return 1 if any("supporter" in o.chain or "container" in o.chain
-                        for o in ctx.world.objects.values()) else 0
+        return _any_enterable(ctx.world)
+    if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_holder":
+        return _any_holder(ctx.world)
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_components":
         return _any_components(ctx.world)
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_appearance":

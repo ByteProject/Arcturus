@@ -22,10 +22,10 @@ from actaea.vm import VM
 GAME = (
     'game\n    title "T"\n    start station\n'
     'room station\n    name "Station"\n    desc "A platform."\n'
-    'thing engine of container in station\n'
+    'thing engine of container in station\n    occupiable\n'
     '    name "engine"\n    words engine, locomotive\n'
     '    open\n    scenery\n'
-    'thing bench of supporter in station\n'
+    'thing bench of supporter in station\n    occupiable\n'
     '    name "bench"\n    words bench\n    scenery\n'
 )
 

@@ -695,7 +695,8 @@ can see and reach into it when the container is `open`, is `clear`
 (see-through, a glass jar), or has no lid at all (not `openable`), like a
 bowl or a basket. Declare `openable` (and `open false`) for a box with a
 lid that must be opened; the kind itself sets nothing, by the bowl rule
-above. An optional `item_cap N` bounds what fits (chapter 6). The library
+above. An optional `item_cap N` bounds what fits (chapter 6). The player
+gets inside one only when it is `occupiable` (chapter 6). The library
 answers OPEN,
 CLOSE, and PUT IN, lists a container inline with its state and visible
 contents ("a pine box (closed)", "an iron box (contains a gold ring)"),
@@ -707,8 +708,9 @@ contents the player has `seen`, and never the ones they have not (chapter
 
 A thing whose children sit on top of it, always in scope: a table hides
 nothing. An optional `item_cap N` bounds what fits (chapter 6); the
-library answers PUT ON, and contents ride along in listings. Chapter 6
-covers supporters beside containers.
+library answers PUT ON, and contents ride along in listings. The player
+gets on one only when it is `occupiable`: a chair is, a shelf is not.
+Chapter 6 covers supporters beside containers.
 
 #### door
 
@@ -1193,6 +1195,7 @@ touches an attribute pays nothing for it.
 | <a id="ix-pluribus"></a>`pluribus` | Grammatical number: ONE object that is grammatically plural (the scissors, the boots; e pluribus unum, many speaking through one). The articles read it ("some scissors"; German's bare indefinite plural and die/die/den/der by case; Spanish los/las, unos/unas), `${is x}` agrees (is/are, ist/sind, está/están), and the core messages conjugate ("The scissors stay exactly where they are."). A typed THEM names the last pluribus thing mentioned, in every language (English files it under the them slot as German always did). NOT the plurals granule, whose group words sweep several distinct singular objects ("take coins"). Costs nothing in a game that never sets it. |
 | <a id="ix-binary"></a>`binary` | A two-state device: a lamp, a lever, a valve, a machine. The library owns the state the way it owns open/shut: switching it on sets `active` and reports; switching it off clears it; asking for the state it already holds is refused ("is already on/off") before any handler runs. A binary that also declares `lit` is a GLOW thing: the default flip carries the light with it, so a working lamp is these two lines and no code. An author's own `on switch_on` / `on switch_off` handler overrides the default for flavor and then owns the flip (`now self is active`, plus `now self is lit` on a glow thing): validation stays with the library, the response is yours, the same split as everywhere in the pipeline. `switchable` is accepted as a compatibility spelling of `binary`. |
 | <a id="ix-active"></a>`active` | The binary state, tested like any attribute (`if noun is active`) and flipped by the library's switch defaults, or by your flavor handlers. |
+| <a id="ix-occupiable"></a>`occupiable` | The player can get in or on it: a chair, a bed, a boat, a wardrobe. For containers and supporters; without it ENTER, SIT ON, STAND ON and CLIMB are refused ("You can't get on the shelf.", "You can't get inside the tin."; msg_cant_get_on, msg_cant_enter). May sit on a kind (`kind chair of supporter`) and change in play (`now crate is occupiable`). Chapter 6, "Getting in and on". Costs nothing unused. Worked example: [examples/features/occupiable.storyarc](../examples/features/occupiable.storyarc). |
 | <a id="ix-openable"></a>`openable` | Can be opened and closed; the `open` / `close` verbs apply. |
 | <a id="ix-open"></a>`open` | Currently open (a container or door). Set by `open`, cleared by `close`. A closed container hides its contents from scope. |
 | <a id="ix-clear"></a>`clear` | A see-through container (a glass jar): its contents are in scope and referable even when closed. An open or `clear` container exposes its contents; a closed opaque one shields them. |
@@ -1279,6 +1282,54 @@ scenery, a character, a thing shut behind glass), and they refuse in
 the take's own words, so the couch that "stays exactly where it is"
 answers the same whether the player tries to lift it or to stuff it
 into a chest.
+
+### Getting in and on: occupiable
+
+A container or a supporter holds things. It takes the player only when you
+say so, with `occupiable`:
+
+```
+thing armchair of supporter in study
+    name "armchair"
+    occupiable
+
+thing wardrobe of container in study
+    name "wardrobe"
+    openable
+    occupiable
+
+thing shelf of supporter in study      // things only, never the player
+    name "shelf"
+```
+
+SIT ON ARMCHAIR now works, and so does ENTER WARDROBE once it is open. SIT
+ON SHELF is refused: "You can't get on the shelf.", and for a container
+"You can't get inside the tin." The refusal comes before the player leaves
+the seat they are in. The words are `msg_cant_get_on` and `msg_cant_enter`,
+overridable like any message; a single thing answers for itself with its own
+`on enter`.
+
+For a whole family of seats, put it on the kind; `occupiable false` on one
+of them takes it back:
+
+```
+kind chair of supporter
+    occupiable
+    fixed
+```
+
+It can change in play: `now crate is occupiable`.
+
+`occupiable` is about what the player types. Your own code may put the
+player anywhere: `move player to couch` and `teleport(crate)` work with or
+without it, and EXIT, STAND and walking away lead out again as usual.
+
+A game where the player is never in or on anything leaves out all the code
+for it, about a kilobyte. The compiler prints a note when a holder has
+an `on exit`, an `on after enter`, or an `on enter` that continues, but is
+not `occupiable`: such a handler was written for a player who gets in.
+Worked example:
+[examples/features/occupiable.storyarc](../examples/features/occupiable.storyarc).
 
 ### Carrying, three ways
 
@@ -1974,7 +2025,8 @@ cannot do is refresh `here`, the player's cached room, and scope then
 still answers for the room left behind (the vehicle trap). `convey`
 moves the vehicle, updates `here` when the player is aboard, and
 describes the arrival, so a self-driving boat is one line in
-`on each_turn`: `convey(boat, here.south)`. See
+`on each_turn`: `convey(boat, here.south)`. The vehicle needs `occupiable`,
+or the player cannot board it (chapter 6). See
 [examples/features/vehicles.storyarc](../examples/features/vehicles.storyarc).
 
 <a id="ix-perform"></a>The general form is `perform`: run any action as part of the current turn,
@@ -3382,7 +3434,7 @@ The world verbs:
 | `take_off` | REMOVE, DOFF, DISROBE, SHED, TAKE OFF | `take_off noun`; TAKE plus the off particle raises the same action. |
 | `inventory` | INVENTORY, I, INV | `inventory`. |
 | `go` | GO, WALK, RUN, or a bare direction word | `go`, `go noun`; the noun slot is the direction and rides `way` (chapter 8). |
-| `enter` | ENTER, BOARD, MOUNT, SIT (ON/IN), REST | `enter noun`; sitting is boarding. |
+| `enter` | ENTER, BOARD, MOUNT, SIT (ON/IN), REST | `enter noun`; sitting is boarding. The thing must be `occupiable` (chapter 6). |
 | `exit` | EXIT, LEAVE, OUT, STAND (UP) | `exit`, `exit noun`; STAND ON X boards instead. In English a bare GET OUT, GET DOWN or GET OFF while in or on something is an exit too, and GET OFF X leaves X when the player is on it. Of two alike things, EXIT X means the one the player is in or on (chapter 14). A closed container's lid gates the way out as it gates the way in, on every path (a walk's implicit exit and boarding something else included; ENTER leaves the current seat first, for real, as a walk does): "The trunk is shut." The foresight granule opens it first instead ("(opening the trunk first)"); a locked lid speaks the open's refusal. |
 | `open` | OPEN, UNCOVER, UNWRAP | `open noun`, `open noun with noun`. |
 | `close` | CLOSE, SHUT, COVER | `close noun`. |
@@ -3393,7 +3445,7 @@ The world verbs:
 | `push` | PUSH, PRESS, SHOVE, NUDGE | `push noun`; "You give X a bit of a push." unless handled; PUSH X NORTH moves a `shiftable` thing. |
 | `pull` | PULL, DRAG, YANK | `pull noun`; "You yank at X but nothing noteworthy happens." |
 | `turn` | TURN, ROTATE, TWIST, SCREW, UNSCREW | `turn noun`; same default. |
-| `climb` | CLIMB, SCALE | `climb noun`. |
+| `climb` | CLIMB, SCALE | `climb noun`; on an `occupiable` supporter it is `enter`, otherwise "X isn't for climbing." |
 | `give` | GIVE, OFFER, FEED, PAY | `give noun to noun` (also GIVE X Y reversed). |
 | `show` | SHOW, DISPLAY, PRESENT | `show noun to noun` (also reversed). |
 | `talk` | TALK TO, TALK, GREET | `talk noun`; the conversation action (below). Talking to yourself: "Nothing you hear surprises you." |
@@ -3530,9 +3582,9 @@ title and the status bar both say where: "Crypt (on the altar)", "Cellar
 block (English on/in; German auf/in with the dative article through
 art_the; Spanish sobre/en), so a language pack or a story overrides the
 phrasing like any other line_* block. The whole feature rides the
-compile-time `any_enterable` flag (1 when any object is a supporter or a
-container by kind): a game with nothing to climb into folds it away and
-its story file is byte-identical. The same flag guards the rule that the
+compile-time `any_enterable` flag (1 when a container or supporter is
+`occupiable`, or the story's own code can put the player in or on one): a
+game where that never happens folds it away. The same flag guards the rule that the
 player never appears in a holder's contents listing ("an altar (contains
 yourself)" never prints).
 
@@ -6033,8 +6085,9 @@ with every synonym, and each default line, is the granule source itself
   player who curses gets a dry line back instead of "unknown word"
   (reskin msg_swear for your own tone; select it or leave it out like
   any family). (`sit`/`rest` and `stand` are STANDARD verbs riding
-  enter and exit: SIT ON THE CHAIR boards it, STAND or STAND UP leaves
-  it, STAND ON THE STOOL boards too, in every game, no summon needed.)
+  enter and exit: SIT ON THE CHAIR boards an `occupiable` chair, STAND or
+  STAND UP leaves it, STAND ON THE STOOL boards too, in every game, no
+  summon needed.)
 
 (Conversation is not this granule's business: ask/tell/answer are STANDARD
 verbs, and the two topic presentations are their own granules, conversations
@@ -6658,7 +6711,8 @@ it, so a player who is `beyond` (on horseback) still swaps, and so does a
 body inside a shut wardrobe or a beyond holder. The swap re-points the
 player: scope, light, inventory, and the self words all follow. A body
 sitting on the sofa or standing in the wardrobe is taken over right
-there, still seated, in its room. The body you LEAVE freezes exactly where and
+there, still seated, in its room (the sofa needs no `occupiable` for that,
+only for a player who sits down on it). The body you LEAVE freezes exactly where and
 as it was, holding what it held, wearing what it wore, listed in its
 room like anyone standing there, examinable in third person, until you
 take it over again. The mind travels: score, turns, and every global are
@@ -7671,7 +7725,8 @@ Standard kinds: `thing`, `room`, `container`, `supporter`, `door`, `character`.
 
 Standard boolean properties: `fixed`, `scenery`, `hidden`, `concealed`,
 `wearable`, `worn`, `lit`, `edible`, `named`, `an`, `clear`, `seen`, `binary`, `active`,
-`openable`, `open`, `lockable`, `locked`, `visited`, `moved`, `animate`. The full
+`occupiable`, `openable`, `open`, `lockable`, `locked`, `visited`, `moved`,
+`animate`. The full
 table with each one's usage is in chapter 5.
 
 Standard value properties: `name`, `words`, `desc`, `item_cap`, `unseal_with`,
@@ -8024,6 +8079,7 @@ links follow the text wherever it moves.
 **O**
 
 - object tree: [chapter 6](#chapter-6-containers-supporters-and-the-object-tree)
+- `occupiable`: [chapter 5, Standard attributes](#ix-occupiable), [chapter 6, Getting in and on: occupiable](#getting-in-and-on-occupiable)
 - `on`: [chapter 11](#chapter-11-handlers-and-events)
 - `on after`: [chapter 13, The action pipeline](#ix-on-after)
 - `on each_turn`: [chapter 11](#ix-life-cycle-events)

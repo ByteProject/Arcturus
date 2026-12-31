@@ -47,3 +47,4 @@ thing bunk of supporter in cabin
     name "bunk"
     words bunk
     fixed
+    occupiable

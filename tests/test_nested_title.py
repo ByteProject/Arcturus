@@ -16,14 +16,15 @@ import pytest
 
 from arcturus import cosmos
 from arcturus.codegen import generate
+from arcturus.lower import _any_enterable
 from arcturus.parser import parse
 from arcturus.sema import analyze
 
 CRYPT = (
     'game\n    title "Nest"\n    start crypt\n'
     'room crypt\n    name "Crypt"\n    desc "Cold stone."\n'
-    'thing altar of supporter in crypt\n    name "altar"\n    fixed\n'
-    'thing crate of container in crypt\n    name "crate"\n    open\n    fixed\n'
+    'thing altar of supporter in crypt\n    occupiable\n    name "altar"\n    fixed\n'
+    'thing crate of container in crypt\n    occupiable\n    name "crate"\n    open\n    fixed\n'
 )
 
 
@@ -68,8 +69,8 @@ def test_german_dative_and_spanish_wording(tmp_path):
     de = (
         'game\n    title "Nest"\n    start krypta\nsummon.language "german"\n'
         'room krypta\n    name "Krypta"\n    desc "Kalter Stein."\n'
-        'thing altar of supporter in krypta\n    name "Altar"\n    fixed\n'
-        'thing kiste of container in krypta\n    name "Kiste"\n    die\n'
+        'thing altar of supporter in krypta\n    occupiable\n    name "Altar"\n    fixed\n'
+        'thing kiste of container in krypta\n    occupiable\n    name "Kiste"\n    die\n'
         '    open\n    fixed\n'
     )
     story = tmp_path / "de.z5"
@@ -82,8 +83,8 @@ def test_german_dative_and_spanish_wording(tmp_path):
     es = (
         'game\n    title "Nido"\n    start cripta\nsummon.language "spanish"\n'
         'room cripta\n    name "Cripta"\n    desc "Piedra fria."\n'
-        'thing altar of supporter in cripta\n    name "altar"\n    fixed\n'
-        'thing caja of container in cripta\n    name "caja"\n    open\n    fixed\n'
+        'thing altar of supporter in cripta\n    occupiable\n    name "altar"\n    fixed\n'
+        'thing caja of container in cripta\n    occupiable\n    name "caja"\n    open\n    fixed\n'
     )
     story = tmp_path / "es.z5"
     story.write_bytes(_build(es))
@@ -93,10 +94,9 @@ def test_german_dative_and_spanish_wording(tmp_path):
 
 
 def test_the_fold_sees_enterables():
-    # any_enterable folds on the kind chains: a game with nothing to climb
-    # into reports 0 (and the static-if machinery drops the suffix code,
-    # the same fold path every any_* flag rides), a supporter or container
-    # anywhere reports 1. Kind-derived objects count through their chain.
+    # any_enterable: a game with nothing to climb into reports 0 (and the
+    # static-if machinery drops the suffix code, the same fold path every
+    # any_* flag rides), an occupiable supporter or container reports 1.
     plain = (
         'game\n    title "Nest"\n    start crypt\n'
         'room crypt\n    name "Crypt"\n    desc "Cold stone."\n'
@@ -105,8 +105,7 @@ def test_the_fold_sees_enterables():
 
     def nestable(src):
         world = analyze(cosmos.combined_program(parse(src)))
-        return any("supporter" in o.chain or "container" in o.chain
-                   for o in world.objects.values())
+        return _any_enterable(world)
 
     assert not nestable(plain)
     assert nestable(CRYPT)
