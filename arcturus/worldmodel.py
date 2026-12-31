@@ -640,5 +640,6 @@ def room_names_are_words(world) -> bool:
     """Room names become vocabulary only where a verb must reach a room by
     its name: GO TO in the pathfinding granule, and the debug verbs (GONEAR
     GARDEN; auraes's report, 2026-10-25). Elsewhere a room's name is never a
-    noun. Rooms stay out of scope either way, so ordinary play is unchanged."""
+    noun. The room the player stands in is in scope, so there it answers to
+    EXAMINE; a room with vocabulary is emitted `fixed`, so nobody takes it."""
     return has_summon(world, "pathfinding") or has_summon(world, "debug")

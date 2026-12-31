@@ -717,6 +717,15 @@ def _emit_table(world: wm.World, layout: Layout) -> None:
         if derive_gender and fem_num is not None and "feminine" not in eff:
             if _derive_feminine(eff.get("name")):
                 table[entry + fem_num // 8] |= 0x80 >> (fem_num % 8)
+        # A room the player can name (its own `words`, or its name under the
+        # pathfinding and debug granules) is a noun while they stand in it.
+        # It is nothing to carry off (EdwardianDuck's report: GET PLATEAU
+        # pocketed the plateau), so it is fixed unless the author says
+        # otherwise; a room without vocabulary stays as it was.
+        if obj.category == "room" and "fixed" not in eff and (
+                "words" in eff or wm.room_names_are_words(world)):
+            fix_num = layout.attr_number["fixed"]
+            table[entry + fix_num // 8] |= 0x80 >> (fix_num % 8)
         # Kind-membership attributes: one for each kind in the object's chain.
         for kname in obj.chain:
             katt = layout.kind_attr.get(kname)
@@ -1164,8 +1173,8 @@ def object_words(eff: dict, is_room: bool = False, room_names: bool = False,
     """An object's matchable vocabulary: its explicit `words`, then any new words
     from its `name` (so `name "rusted lever"` makes lever and rusted match even
     with no `words` line). Rooms contribute only explicit words, not their name,
-    so a room name is not a noun the player can take or examine; the pathfinding
-    granule flips room_names on (GO TO CHURCHYARD must resolve the churchyard),
+    so a room name is not a noun; the pathfinding and debug granules
+    flip room_names on (GO TO CHURCHYARD must resolve the churchyard),
     and an explicit `words` on a room then narrows it, exactly as on a thing."""
     words: list = []
     if "words" in eff:

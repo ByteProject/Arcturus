@@ -1041,9 +1041,14 @@ A thing's vocabulary is its `words` line plus the significant words of
 its printed `name`, always and additively. `name "rusted lever"` with no
 `words` line answers to LEVER and RUSTED; `name "brass lantern"` with
 `words lantern` still answers to BRASS. Articles and other short words of
-the name are left out. Rooms are the exception: a room's name is never a
-noun the player can take or examine (the pathfinding granule turns room
-names into destinations, chapter 22). The rule means no object is ever
+the name are left out. Rooms are the exception: a room's name is print-only.
+A room answers to words when you give it a `words` line, or when the game
+summons pathfinding or debug, whose verbs reach rooms by name (GO TO
+PLATEAU, GONEAR PLATEAU; chapter 22). The room the player stands in is then
+a noun like any other: EXAMINE PLATEAU prints its description. Such a room
+is `fixed` without your writing it, so TAKE PLATEAU is refused ("The
+Mountain plateau stays exactly where it is."); an `on take` on the room
+words that its own way. The rule means no object is ever
 unreferable and a name is never typed twice; its cost is that a printed
 name is always typeable, so a name chosen for prose alone ("something
 small") answers to its words too, and each distinct name word is a
@@ -6415,7 +6420,8 @@ exactly as unknown as a place that does not exist.
 
 Summoning the granule turns every room's `name` words into that room's
 vocabulary, so GO TO CHURCHYARD works with no declarations; `words` on a
-room overrides, exactly as on a thing.
+room overrides, exactly as on a thing. A named room is still nothing to
+carry: it is `fixed` by itself (chapter 5, Name words are vocabulary).
 
 THE WALK. A GO TO or FIND performs each step as an ordinary go action,
 doors, refusals, `on enter`, and alter lines all behaving, and every

@@ -13187,3 +13187,16 @@ The handbook promises the two spellings are the same turn. STEFAN'S GO on
 the fix: a bound object out of scope refuses like a typed one, and a verb
 declared `anywhere` is the declared exception, AGAIN included. 36 bytes in
 a game with a bound line, nothing elsewhere.
+
+## A room is nothing to carry (2026-12-31)
+
+Field report: GET PLATEAU, typed while standing on the plateau, took it.
+A room is a noun when it has `words`, or by its name under pathfinding and
+debug, and the current room is in scope; nothing in TAKE minded. In a game
+with nothing enterable the room went into the inventory and could be
+dropped in another room; with foresight the player was moved out of the
+room into nothing first. STEFAN'S GO: the compiler marks every room that
+has vocabulary `fixed`, unless the author wrote otherwise, so TAKE gives
+its ordinary fixed answer. No bytes. PURLOIN still fetches a room: a debug
+verb ignores the rules by design. The handbook's claim that a room's name
+is never a noun is corrected.
