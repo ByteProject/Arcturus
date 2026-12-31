@@ -13221,3 +13221,17 @@ game with holders and no seats loses about 800 to 1000 bytes (Cloak of
 Darkness 23072 to 22032), a game with seats grows by about 50. The compiler
 notes holders whose handlers wait for a player who can no longer get in,
 and points `enterable` to the right word.
+
+## yes_no asks again (2026-12-31)
+
+An adopter asked for a yes/no question a story can put to the player.
+`yes_no` was there, serving QUIT and RESTART, but the handbook never
+mentioned it. STEFAN asked for a look at other libraries first, to have
+both the syntax and the level of features right. The syntax stood: nearly
+everywhere the author prints the question and then calls a condition. One
+thing was missing: PunyInform, Inform 6, Inform 7, Dialog and ZILF all ask
+again after an unclear answer, where ours took everything but a y for a
+no. STEFAN'S GO: ask again, keep the test on the first letter alone, and
+his yes to the wording of msg_yes_or_no in English, German and Spanish. 48
+bytes in English games. Documented in chapter 15, with the choice between
+`yes_no` and `on yes` / `on no` spelled out.

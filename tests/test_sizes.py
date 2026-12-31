@@ -216,76 +216,76 @@ EXAMPLES = os.path.join(os.path.dirname(__file__), "..", "examples")
 # chain); a held thing skips the probe, the floor-to-container shortcut
 # still moves takeable things in one command.
 CEILINGS = {
-    "features/yes-no.storyarc": 19028,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/press-any-key.storyarc": 19916,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/shiftable.storyarc": 19412,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/enhance-redefine.storyarc": 19772,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/consult-about.storyarc": 19928,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/session-verbs.storyarc": 19484,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/vary.storyarc": 21436,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/foresight.storyarc": 21088,  # 2026-12-31 repriced (-1016): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/beyond.storyarc": 23116,  # 2026-12-31 repriced (+48): occupiable: the attribute and a refusal of its own for supporters
-    "features/alter.storyarc": 20208,  # 2026-12-31 repriced (-908): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/catalogs.storyarc": 20032,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/matrix.storyarc": 20368,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/direction-grammar.storyarc": 19444,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/scenery-contents.storyarc": 20100,  # 2026-12-31 repriced (-864): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/prefer.storyarc": 18876,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/trigger.storyarc": 19132,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/adjectives.storyarc": 19768,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/nautical.storyarc": 19920,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/npcengine.storyarc": 22208,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/maniacswap.storyarc": 20416,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "beispiel-deutsch.storyarc": 28828,  # 2026-12-31 repriced (-924): the player gets in or on only what is occupiable; without that the code for it folds away
-    "brass-lantern.storyarc": 20820,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "cloak-of-darkness.storyarc": 22032,  # 2026-12-31 repriced (-1040): the player gets in or on only what is occupiable; without that the code for it folds away
-    "ejemplo-espanol.storyarc": 25528,  # 2026-12-31 repriced (-824): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/computed-properties.storyarc": 19124,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/containers.storyarc": 19760,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/daemons-and-timers.storyarc": 21356,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/doors-and-locks.storyarc": 19792,  # 2026-12-31 repriced (-264): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/appearance.storyarc": 20160,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/as-player.storyarc": 20412,  # 2026-12-31 repriced (-868): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/components.storyarc": 19396,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/whistle.storyarc": 18776,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/lighttopology.storyarc": 20944,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/pathfinding.storyarc": 21768,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/perform.storyarc": 19096,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/grains.storyarc": 18884,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/handlers.storyarc": 20296,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/first-person.storyarc": 20096,  # 2026-12-31 repriced (+52): occupiable: the attribute and a refusal of its own for supporters
-    "features/word-lists.storyarc": 19528,  # 2026-12-31 repriced (-248): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/grammar-bind.storyarc": 19872,  # 2026-12-31 repriced (-840): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/grammar.storyarc": 19200,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/introproperty.storyarc": 20916,  # 2026-12-31 repriced (-868): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/kinds-and-inheritance.storyarc": 19092,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/occupiable.storyarc": 21036,  # 2026-12-31 set: the occupiable showcase
-    "features/on-other.storyarc": 18972,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/zcolor.storyarc": 19420,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/text-styles.storyarc": 19220,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/advanced-scope.storyarc": 21816,  # 2026-12-31 repriced (-860): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/computed-name.storyarc": 19108,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/scoring.storyarc": 21384,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/spans.storyarc": 19260,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/vehicles.storyarc": 20964,  # 2026-12-31 repriced (+48): occupiable: the attribute and a refusal of its own for supporters
-    "features/success.storyarc": 19940,  # 2026-12-31 repriced (-292): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/edible.storyarc": 19588,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "features/text-slot.storyarc": 20132,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/carryweight.storyarc": 19752,  # 2026-12-31 repriced (-864): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/ambience.storyarc": 21004,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/conversations.storyarc": 20968,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/extended-verbs.storyarc": 22128,  # 2026-12-31 repriced (-836): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/infocom-interrogation.storyarc": 22384,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/quotes.storyarc": 19156,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/take-all.storyarc": 21756,  # 2026-12-31 repriced (-864): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/plurals.storyarc": 20068,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/statusline.storyarc": 19128,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
-    "granules/verbose-exits.storyarc": 19068,  # 2026-12-31 repriced (-276): the player gets in or on only what is occupiable; without that the code for it folds away
+    "features/yes-no.storyarc": 19532,  # 2026-12-31 repriced (+504): yes_no asks again until the answer is yes or no; the showcase gained a second scene
+    "features/press-any-key.storyarc": 19964,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/shiftable.storyarc": 19460,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/enhance-redefine.storyarc": 19820,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/consult-about.storyarc": 19976,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/session-verbs.storyarc": 19532,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/vary.storyarc": 21484,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/foresight.storyarc": 21136,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/beyond.storyarc": 23164,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/alter.storyarc": 20256,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/catalogs.storyarc": 20080,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/matrix.storyarc": 20416,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/direction-grammar.storyarc": 19492,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/scenery-contents.storyarc": 20148,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/prefer.storyarc": 18924,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/trigger.storyarc": 19180,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/adjectives.storyarc": 19816,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/nautical.storyarc": 19968,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/npcengine.storyarc": 22256,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/maniacswap.storyarc": 20464,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "beispiel-deutsch.storyarc": 28884,  # 2026-12-31 repriced (+56): yes_no asks again until the answer is yes or no
+    "brass-lantern.storyarc": 20868,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "cloak-of-darkness.storyarc": 22080,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "ejemplo-espanol.storyarc": 25576,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/computed-properties.storyarc": 19172,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/containers.storyarc": 19808,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/daemons-and-timers.storyarc": 21404,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/doors-and-locks.storyarc": 19840,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/appearance.storyarc": 20208,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/as-player.storyarc": 20460,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/components.storyarc": 19444,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/whistle.storyarc": 18824,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/lighttopology.storyarc": 20992,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/pathfinding.storyarc": 21816,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/perform.storyarc": 19144,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/grains.storyarc": 18932,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/handlers.storyarc": 20344,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/first-person.storyarc": 20144,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/word-lists.storyarc": 19576,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/grammar-bind.storyarc": 19920,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/grammar.storyarc": 19248,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/introproperty.storyarc": 20964,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/kinds-and-inheritance.storyarc": 19140,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/occupiable.storyarc": 21084,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/on-other.storyarc": 19020,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/zcolor.storyarc": 19468,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/text-styles.storyarc": 19268,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/advanced-scope.storyarc": 21864,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/computed-name.storyarc": 19156,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/scoring.storyarc": 21432,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/spans.storyarc": 19308,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/vehicles.storyarc": 21012,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/success.storyarc": 19988,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/edible.storyarc": 19636,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/text-slot.storyarc": 20180,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/carryweight.storyarc": 19800,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/ambience.storyarc": 21052,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/conversations.storyarc": 21016,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/extended-verbs.storyarc": 22176,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/infocom-interrogation.storyarc": 22432,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/quotes.storyarc": 19204,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/take-all.storyarc": 21804,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/plurals.storyarc": 20116,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/statusline.storyarc": 19176,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/verbose-exits.storyarc": 19116,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
 }
 
 # The z8 build of the same game: only the header version byte, the file-length
 # scale, and the packed-address unit differ, so its size moves with the z5 one.
-CLOAK_Z8_CEILING = 22744  # 2026-12-31 repriced (-1064): the code for being in or on something folds away
+CLOAK_Z8_CEILING = 22792  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
 
 # The PunyInform-equivalent Cloak of Darkness build (standard verb set only) is
 # about 27K; staying strictly under it is the charter's fairness benchmark.

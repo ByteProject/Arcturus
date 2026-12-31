@@ -253,6 +253,7 @@ TERMS = [
     ("messages, library", ["see standard responses"]),
     ("`compact_rooms`", ["p:A room description is its own paragraph"]),
     ("`press_any_key`", ["t:press_any_key"]),
+    ("`yes_no`", ["h:Asking yes or no: yes_no"]),
     ("daemons and timers", ["h:Chapter 16: Daemons, timers, and background performers"]),
     ("`after`, `every`", ["h:Chapter 16: Daemons, timers, and background performers"]),
     ("`first`", ["h:The first placement: the top of the turn"]),

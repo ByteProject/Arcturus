@@ -2376,17 +2376,28 @@ block msg_wrong_class()
     else
         say "${The noun} solo acepta letras."
 
-// Read a yes/no answer; returns 1 for an answer that starts with y or Y. The
-// caller prints the question first, so this is shared by every confirmation. The
-// yes test (a leading 'y') is English, so it lives in the language layer.
+// Read a yes/no answer: 1 for yes, 0 for no. The first letter decides (s or
+// n, either case); anything else, an empty line included, is no answer, so
+// the question stays open and the player is asked again. The caller prints the
+// question first, so this is shared by every confirmation and by stories. The
+// letters are the language's own, so the block lives in the language layer.
 block yes_no()
-    let term = read_input
-    let c = text_char(0)
-    if c is 115
-        return 1
-    if c is 83
-        return 1
-    return 0
+    while true
+        let term = read_input
+        let c = text_char(0)
+        if c is 115
+            return 1
+        if c is 83
+            return 1
+        if c is 110
+            return 0
+        if c is 78
+            return 0
+        msg_yes_or_no
+
+// The answer to a yes_no question was neither yes nor no.
+block msg_yes_or_no()
+    say "Basta con un sí o un no."
 
 // Ask the player to confirm quitting; returns 1 for yes.
 block confirm_quit()

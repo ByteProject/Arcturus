@@ -3205,6 +3205,10 @@ YES and NO are ordinary in-world actions: a game that asks the player
 something reads the reply with `on yes` / `on no` (a `when` guard scopes
 the question to its moment), and untended they get a flat flavor line.
 They are never meta: answering is speech, and it happens in the story.
+The player is free to ignore such a question and type any other command. A
+question that has to be answered before the game goes on is asked with
+`yes_no` ([chapter 15](#ix-yes-no)).
+
 LIGHT is a switch_on synonym (LIGHT THE TORCH, LIGHT THE CANDLE), so
 lamp-game phrasing works everywhere the switch does; the packs carry
 their own words for all of these (ja/nein, sí/no, zünde an, prender).
@@ -4151,9 +4155,9 @@ A handler that omits it simply never stops a chain, which is the right default
 for handlers that succeed. `again` after a chained line repeats only the LAST
 command of the line (the loop replays the resolved command it already
 remembers, so replaying the whole line would re-fire every side effect).
-Rewinding play cancels the queue: undo, and a mid-turn line read (the quit and
-restart confirmations, and the disambiguation ask, claim the same typed-text
-buffer), and a restore, all drop whatever was still queued.
+Rewinding play cancels the queue: undo, and a mid-turn line read (`yes_no`,
+the quit and restart confirmations included, and the disambiguation ask claim
+the same typed-text buffer), and a restore, all drop whatever was still queued.
 
 The mechanics reuse the typed line itself as the queue: the parser truncates
 the buffer's length byte at the first chain word (the tail stays where it was
@@ -4687,6 +4691,57 @@ everywhere, translation-free, and overridable like any message block. A
 device that speaks in its own voice calls `read_key` directly instead;
 the worked example (examples/features/press-any-key.storyarc) shows the
 gate, the custom prompt, and the specific-key catch side by side.
+
+### Asking yes or no: yes_no
+
+<a id="ix-yes-no"></a>`yes_no` reads the player's answer to a question. Print the question, then
+use `yes_no` as the condition:
+
+```
+thing bell in taproom
+    name "brass bell"
+    words bell, >brass
+
+    on push
+        say "It is the middle of the night. Really ring it? (yes or no)"
+        if yes_no
+            say "Upstairs, a dozen sleepers curse you."
+        else
+            say "You leave the bell alone."
+```
+
+The game waits right there, in the middle of the turn. The answer is typed
+on a plain line, without the `>` of the command prompt:
+
+```
+>push bell
+It is the middle of the night. Really ring it? (yes or no)
+perhaps
+A simple yes or no will do.
+no
+You leave the bell alone.
+```
+
+- The first letter decides, in either case: y is yes, n is no. YES, YEAH,
+  and YES PLEASE are all a yes; N and NOPE are a no.
+- Any other answer, an empty line included, prints `msg_yes_or_no` ("A
+  simple yes or no will do.") and the player is asked again. The handler
+  goes on only after a yes or a no.
+- In a German game the letters are j and n (ja, nein), in a Spanish game
+  s and n (sí, no).
+- `say` puts the answer on the line below the question. To have it on the
+  same line, print the question with `show` and end it with a space:
+  `show("Really ring it? ")`.
+- The question is part of the turn that asked it. Answering takes no turn
+  of its own, and AGAIN repeats the command, so it asks again.
+
+QUIT and RESTART ask for their confirmation with `yes_no` too.
+
+`yes_no` insists on an answer. When a character asks and the player may
+just as well ignore the question and do something else, use `on yes` and
+`on no` instead ([chapter 12](#typed-answers-and-lighting-things)). Worked
+example with both:
+[examples/features/yes-no.storyarc](../examples/features/yes-no.storyarc).
 
 ### Naming, articles, daemons, and timers
 
@@ -7815,6 +7870,8 @@ The screen and the session:
   for anything that spans the screen.
 - `press_any_key`: hold for a keypress (the staged-opening idiom, with
   `banner false` and `print_banner`).
+- `yes_no`: read the answer to a yes or no question, 1 for yes and 0 for
+  no; asks again until it is one of the two (chapter 15).
 - `print_banner`: the release banner on demand.
 - `status_bar`: the one seam the status line hangs on; override it and
   the statusline granule's bar steps aside.
@@ -8212,5 +8269,6 @@ links follow the text wherever it moves.
 **Y**
 
 - yes and no: [chapter 12, Typed answers, and lighting things](#typed-answers-and-lighting-things)
+- `yes_no`: [chapter 15, Asking yes or no: yes_no](#asking-yes-or-no-yes_no)
 - `you`, `reply`: [chapter 17](#chapter-17-topics-and-conversation)
 <!-- index:end -->

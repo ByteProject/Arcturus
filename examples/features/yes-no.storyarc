@@ -3,13 +3,21 @@
 // Copyright (c) 2026, Stefan Vogt.
 // https://github.com/ByteProject/Arcturus
 //
-// A showcase for typed answers (docs/01 chapter 12): YES and NO are
-// ordinary in-world actions. A game that asks the player something reads
-// the reply with `on yes` / `on no`, and a `when` guard scopes each
-// question to its moment, so several questions can live in one game
-// without ever answering for each other. Untended, YES and NO get a dry
-// flavor line; they are never meta, answering is speech, and it happens
-// in the story. Compile and run:
+// A showcase for yes and no, in its two manners:
+//
+// 1. THE OPEN QUESTION (docs/01 chapter 12): YES and NO are ordinary
+//    in-world actions. A game that asks the player something reads the
+//    reply with `on yes` / `on no`, and a `when` guard scopes each
+//    question to its moment, so several questions can live in one game
+//    without ever answering for each other. The player may ignore the
+//    question and do something else. Untended, YES and NO get a dry
+//    flavor line; they are never meta, answering is speech, and it
+//    happens in the story.
+// 2. THE QUESTION THAT INSISTS (docs/01 chapter 15): `yes_no` stops the
+//    turn and reads the answer on the spot. Anything that is neither yes
+//    nor no is asked again.
+//
+// Compile and run:
 //
 //   arcc examples/features/yes-no.storyarc -o yes-no.z5
 //   frotz yes-no.z5
@@ -22,6 +30,11 @@
 //   yes                  the guarded `on yes` this time: a room is yours
 //   talk to innkeeper    he has nothing further to ask
 //   yes                  back to the flavor line: no question is open
+//   push bell            manner 2: the game waits for the answer
+//   perhaps              neither yes nor no, so it asks again
+//   no                   the bell stays silent
+//   push bell            and once more
+//   y                    one letter is enough
 
 game
     title  "The Last Room"
@@ -59,3 +72,16 @@ on yes when asking_room
 on no when asking_room
     change asking_room to false
     say "\"Suit yourself.\" He goes back to his polishing."
+
+thing bell in taproom
+    name "brass bell"
+    words bell, >brass
+    fixed
+    desc "It hangs over the counter, big enough for a ship."
+
+    on push
+        say "It is the middle of the night. Really ring it? (yes or no)"
+        if yes_no
+            say "Upstairs, a dozen sleepers curse you."
+        else
+            say "You leave the bell alone."
