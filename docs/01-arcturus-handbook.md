@@ -2279,7 +2279,34 @@ compiles to equality tests, cheapest when the values are dictionary words
 
 ### Expressions and operators
 
-Arithmetic on numbers: `+`, `-`, `*`, `/` (integer), `mod`.
+Arithmetic on numbers: `+`, `-`, `*`, `/` (integer division), and `mod` (the
+remainder, also called modulo):
+
+```
+global coins = 47
+
+let stacks = coins / 10
+let rest = coins mod 10
+say "${stacks} stacks of ten, and ${rest} left over."
+```
+
+This prints "4 stacks of ten, and 7 left over." An expression works inside a
+string and in a condition as well:
+
+```
+say "That is ${coins / 12} dozen."
+
+if turns mod 3 is 0
+    say "The lighthouse beam sweeps over you."
+```
+
+- `*`, `/`, and `mod` are worked out before `+` and `-`. Parentheses change
+  the order: `(coins + 5) / 10`.
+- Division cuts the result off, it does not round: 47 / 10 is 4. With
+  negative numbers, -47 / 10 is -4, and -47 mod 10 is -7.
+- Dividing by zero, with `/` or with `mod`, stops the game with an
+  interpreter error. When the divisor can become zero, test it first.
+
 Comparison: `<`, `>`, `<=`, `>=`.
 Equality and identity: `is`, `is not`, for numbers, booleans, objects.
 Boolean property test: `<obj> is <property>` and `<obj> is not <property>`
@@ -7959,6 +7986,7 @@ links follow the text wherever it moves.
 - `arc_image`: [chapter 5, Standard value properties](#ix-arc-image), [chapter 20](#chapter-20-pictures-arc_image)
 - `arc_image_dark`: [chapter 20](#ix-arc-image-dark)
 - `arc_mode`: [chapter 20](#ix-arc-mode)
+- arithmetic: [chapter 9, Expressions and operators](#expressions-and-operators)
 - `article`: [chapter 5, Standard value properties](#ix-article)
 - articles: [chapter 15, Strings, line breaks, and interpolation](#ix-interpolation), [chapter 15, Naming, articles, daemons, and timers](#ix-articles)
 - `as player`: [chapter 13, Rules for what the player does: as player](#rules-for-what-the-player-does-as-player), [chapter 22, maniacswap](#ix-as-player)
@@ -8024,6 +8052,7 @@ links follow the text wherever it moves.
 - `direction` grammar slot: [chapter 12](#ix-direction-grammar-slot)
 - directions: [chapter 8](#chapter-8-movement-and-directions)
 - disambiguation: [chapter 14](#ix-disambiguation)
+- division: [chapter 9, Expressions and operators](#expressions-and-operators)
 - `door`: [chapter 3, door](#door)
 - dual-role words: [chapter 18, Dual-role words](#dual-role-words)
 
@@ -8112,6 +8141,7 @@ links follow the text wherever it moves.
 - messages, library: see standard responses
 - `meta`: [chapter 12](#ix-meta)
 - `mod`: [chapter 9, Expressions and operators](#expressions-and-operators)
+- modulo: see `mod`
 - `move`: [chapter 9](#ix-move)
 - `moved`: [chapter 5, Standard attributes](#ix-moved)
 - movement: [chapter 8](#chapter-8-movement-and-directions)
