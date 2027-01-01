@@ -1251,8 +1251,8 @@ feature, which declares a global boolean, not an object attribute.)
 | <a id="ix-item-cap"></a>`item_cap` | number | The holder's ceiling: how many things fit in a container or on a supporter, nested contents counted, refusing past it with the right preposition (chapter 6). On the game block's level, `constant item_cap = N` is the player's carry limit instead. Unset means bottomless, deliberately. |
 | <a id="ix-untouchable"></a>`untouchable` | places | `untouchable from gallery, tower`, optionally followed by the text a refused touch speaks (`untouchable from gallery "It is ten feet below."`; the beyond line otherwise): in scope at each named place (a room, or an object meaning wherever it is in scope) and out of reach there, its contents with it as far as the eye sees in; an ordinary thing at home. Set at run time with `make_untouchable(x, place)`, cleared with `change x.untouchable to nothing` (chapter 7). |
 | <a id="ix-adjacent"></a>`adjacent` | places | `adjacent to parlor`: in scope AND within reach at each named place, the same shape as `untouchable`; `make_adjacent(x, place)` at run time (chapter 7). |
-| <a id="ix-article"></a>`article` | text | The DEFINITE article, verbatim, when derivation cannot reach it: `article "las"` (las tijeras), `article "el"` (el agua). Real definite articles only; a measure phrase belongs in `indefinite`, because the definite of a cloud of gnats is still "the gnats". Store it lowercase; the compiler bakes the capital, so the object opens a sentence correctly ("Las tijeras no está en el menú."). |
-| <a id="ix-indefinite"></a>`indefinite` | text | The INDEFINITE article, verbatim: `indefinite "unas"`, an English mass noun with `indefinite "some"` ("You can see some water here."), or a measure phrase (`indefinite "a cloud of"` on gnats). Listings and first sightings use it; the definite slots ("The gnats are...") stay derived and correct. Lowercase, with the capital baked for sentence starts. |
+| <a id="ix-article"></a>`article` | text | The DEFINITE article, the one that replaces "the", verbatim, when derivation cannot reach it: `article "las"` (las tijeras), `article "el"` (el agua). Real definite articles only; a measure phrase belongs in `indefinite`, because the definite of a cloud of gnats is still "the gnats". Store it lowercase; the compiler bakes the capital, so the object opens a sentence correctly ("Las tijeras no está en el menú."). |
+| <a id="ix-indefinite"></a>`indefinite` | text | The INDEFINITE article, the one that replaces "a", verbatim: `indefinite "unas"`, an English mass noun with `indefinite "some"` ("You can see some water here."), or a measure phrase (`indefinite "a cloud of"` on gnats). Listings and first sightings use it; the definite slots ("The gnats are...") stay derived and correct. Lowercase, with the capital baked for sentence starts. |
 | <a id="ix-unseal-with"></a>`unseal_with` | object | The opener that locks and unlocks this one (for `lockable` things): a key, a keycard, a code object, whatever fits the fiction. It must be HELD to work. Omit it for a keyless lock only the story can spring. |
 | <a id="ix-arc-image"></a>`arc_image` | number | Optional. A room's picture, named by its resource id (`arc_image 8`, or a constant that folds to one). Shown on an aware interpreter, ignored on a standard one. Chapter 20. |
 
@@ -4574,12 +4574,31 @@ raised, the compiler keeping a capitalized twin for exactly the lowercase
 ones, so "the cat is beyond your reach" never happens.
 Their full behavior is later in this chapter. Escapes: `\"`, `\\`, `\$`, and `\n`.
 
-An object may override its articles outright with the `article` (definite) and
-`indefinite` properties, for the cases derivation cannot reach: `article
-"las"` and `indefinite "unas"` for las tijeras, `article "el"` for el agua,
-`indefinite "some"` for an English mass noun. The stored text prints verbatim,
-so keep it lowercase and prefer messages that keep such objects mid-sentence:
-a hand-set article does not capitalize itself at a sentence start.
+An object can set its own articles, for the cases derivation cannot reach.
+There are two properties, one for each form:
+
+- `indefinite` replaces "a" or "an". Inventories and room listings print it,
+  and so does `${a noun}`.
+- `article` replaces "the". Messages about the thing print it, and so does
+  `${the noun}`.
+
+```
+thing shorts in wardrobe
+    name "shorts"
+    indefinite "a pair of"
+    pluribus
+```
+
+The inventory now lists "a pair of shorts", and a message still says "You take
+the shorts with you.", which is right. In English, `indefinite` is nearly
+always the one you want, because "the" fits every noun. `article` is there for
+languages with more than one definite article: `article "las"` and `indefinite
+"unas"` for las tijeras, `article "el"` for el agua. When an English game sets
+an `article` that begins with "a", "an", or "some", the compiler prints a note
+that points to `indefinite`.
+
+Write both in lowercase. `${A noun}` and `${The noun}` raise the first letter
+at the start of a sentence ("A pair of shorts").
 
 An article may carry a grammatical-case tag after a colon, `${the:acc noun}` or
 `${a:dat noun}`, for a language whose article inflects for case (German

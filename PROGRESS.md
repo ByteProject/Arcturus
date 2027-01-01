@@ -13235,3 +13235,16 @@ no. STEFAN'S GO: ask again, keep the test on the first letter alone, and
 his yes to the wording of msg_yes_or_no in English, German and Spanish. 48
 bytes in English games. Documented in chapter 15, with the choice between
 `yes_no` and `on yes` / `on no` spelled out.
+
+## The compiler tells the two articles apart (2027-01-01)
+
+An adopter set `article "a pair of"` and reported that the inventory
+ignored it. `article` replaces "the"; what an inventory prints is
+`indefinite`. Nothing was broken, but the name `article` does not say
+which of the two it is. STEFAN'S GO: an English game whose `article`
+begins with "a", "an" or "some" gets a compiler note that points to
+`indefinite`, so the next author does not fall into it. Other languages
+are left alone, where the same letters can be a true definite article. No
+bytes in the story file. Chapter 15 now explains the two side by side, and
+its outdated claim that a hand-set article cannot open a sentence with a
+capital is gone.

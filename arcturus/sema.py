@@ -69,6 +69,9 @@ class Analyzer:
         # right side of an is-test): the unread-property note compares the
         # set props against it (see _lint_unread_props).
         self.prop_reads: set = set()
+        # (owner, text) of every hand-set `article`, as written: the property
+        # itself is stored without its first letter (see _lint_article).
+        self.article_texts: list = []
         # player.<prop> augmentations, applied to the seeded player object in
         # the properties pass.
         self._player_decls: list = []
@@ -178,6 +181,7 @@ class Analyzer:
         self._resolve_bodies()
         self._scan_awards()
         self._lint_unread_props()
+        self._lint_article()
         self._lint_alter_without_continue()
         self._lint_nautical_land_start()
         self._resolve_subjects()
@@ -2303,6 +2307,8 @@ class Analyzer:
                             and v.parts[0].text:
                         from . import zstring
                         text = v.parts[0].text
+                        if m.name == "article":
+                            self.article_texts.append((owner, text))
 
                         def _zcode(ch):
                             if ord(ch) < 128:
@@ -3236,6 +3242,23 @@ class Analyzer:
                     )
         if noted > 5:
             print(f"arcc: note: ({noted - 5} more unread properties)",
+                  file=sys.stderr)
+
+    def _lint_article(self) -> None:
+        """`article` replaces "the", and the name alone does not say so: an
+        author who writes `article "a pair of"` wants the inventory's "a",
+        which is `indefinite`. English only: in another language the same
+        letters can be a true definite article (Portuguese "a")."""
+        if wm.has_summon(self.world, "language"):
+            return
+        hits = [(o, t) for o, t in self.article_texts
+                if t.split(" ")[0].lower() in ("a", "an", "some")]
+        for owner, text in hits[:5]:
+            print(f"arcc: note: `article` on '{owner}' replaces \"the\"; to "
+                  f"say \"{text}\" in inventories and room listings, use "
+                  f"`indefinite`", file=sys.stderr)
+        if len(hits) > 5:
+            print(f"arcc: note: ({len(hits) - 5} more like these)",
                   file=sys.stderr)
 
     def _lint_occupiable(self) -> None:

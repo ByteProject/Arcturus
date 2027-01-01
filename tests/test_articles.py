@@ -229,3 +229,60 @@ def test_article_override_and_closed_qualifier_on_frotz(tmp_path):
     # The combined sentence carries the override and the qualifier inline.
     assert "You can see some water and a pine box (closed)." in out
     assert "You can see some water and a pine box here." in out  # after: gone
+
+
+# `article` replaces "the", `indefinite` replaces "a" (docs/01 chapter 15). The
+# compiler points an English author who mixed them up to the right one
+# (improvmonster's report, Stefan's ruling, 2027-01-01).
+SHORTS = (
+    'game\n    title "P"\n    start hall\n'
+    'room hall\n    name "The Hall"\n    desc "A hall."\n'
+    'thing shorts in player\n    name "shorts"\n    words shorts\n'
+)
+
+
+@pytest.mark.parametrize("text", ["a pair of", "an", "some", "A bag of"])
+def test_an_indefinite_in_the_article_slot_is_noted(text, capsys):
+    analyze(cosmos.combined_program(parse(SHORTS + f'    article "{text}"\n')))
+    err = capsys.readouterr().err
+    assert "`article` on 'shorts'" in err
+    assert f'to say "{text}"' in err and "use `indefinite`" in err
+
+
+@pytest.mark.parametrize("line", [
+    'article "the"', 'article "those"', 'article "another"',
+    'indefinite "a pair of"', 'indefinite "the"'])
+def test_a_proper_article_is_not_noted(line, capsys):
+    analyze(cosmos.combined_program(parse(SHORTS + f"    {line}\n")))
+    assert "`article`" not in capsys.readouterr().err
+
+
+def test_a_kind_is_noted_once(capsys):
+    src = SHORTS + ('kind pairs\n    article "a pair of"\n'
+                    'thing gloves of pairs in hall\n    name "gloves"\n'
+                    'thing socks of pairs in hall\n    name "socks"\n')
+    analyze(cosmos.combined_program(parse(src)))
+    assert capsys.readouterr().err.count("`article` on 'pairs'") == 1
+
+
+def test_another_language_is_left_alone(capsys):
+    src = 'summon.language "spanish"\n' + SHORTS + '    article "a"\n'
+    analyze(cosmos.combined_program(parse(src)))
+    assert "`article`" not in capsys.readouterr().err
+
+
+def test_the_two_forms_in_play():
+    from actaea.io import CaptureIO
+    from actaea.loader import load
+    from actaea.vm import VM
+    src = SHORTS + ('    indefinite "a pair of"\n    pluribus\n'
+                    '    on push\n        say "${A shorts}, ${the shorts}."\n')
+    io = CaptureIO(script=["i", "push shorts", "drop shorts", "take shorts"])
+    try:
+        VM(load(generate(analyze(cosmos.combined_program(parse(src))))), io).run(
+            max_steps=20_000_000)
+    except IndexError:
+        pass  # script exhausted at the next prompt
+    assert " a pair of shorts" in io.text
+    assert "A pair of shorts, the shorts." in io.text
+    assert "You take the shorts with you." in io.text
