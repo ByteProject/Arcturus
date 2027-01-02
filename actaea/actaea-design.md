@@ -243,15 +243,12 @@ only a real screen can show.
 ## 12. Repository layout
 
 Actaea lives inside the existing Arcturus repository as the `actaea/` subtree,
-added to the project Claude Code is already working in. There is no separate
-repo and no separate CLAUDE.md; the existing Arcturus CLAUDE.md has a short
-Actaea entry, this design record lives beside the code as
+not as a separate repository. This design record lives beside the code as
 `actaea/actaea-design.md`, and the official user documentation is
 `docs/06-actaea.md`.
 
 ```
 (arcturus repo root)
-  CLAUDE.md                with an Actaea section
   docs/
     06-actaea.md           the official Actaea documentation
   arcturus/                the compiler package

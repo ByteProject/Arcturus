@@ -72,3 +72,6 @@ arc_image/scratchpad/
 # Private working notes (recipes, rulings for internal procedures such as the
 # Discord-only interpreter preview packs). Never committed.
 /notes/
+
+# Local working instructions for the development tools, not part of the project.
+/CLAUDE.md

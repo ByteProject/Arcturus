@@ -3,8 +3,8 @@
 # Copyright (c) 2026, Stefan Vogt.
 # https://github.com/ByteProject/Arcturus
 
-"""The word-to-owners index (lever 4 of the Varuna cycle finding,
-performance_eval.md): the compiler emits, for every vocabulary word, the
+"""The word-to-owners index (lever 4 of the Varuna cycle finding):
+the compiler emits, for every vocabulary word, the
 chain of objects owning it, keyed by DICTIONARY ADDRESS (words sharing a
 nine-z-char prefix collapse to one entry and their owners union into one
 chain), and the noun matcher scores each typed word's few owners instead of

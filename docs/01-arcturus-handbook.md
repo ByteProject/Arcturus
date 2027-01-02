@@ -7465,7 +7465,7 @@ Representative compile-time errors:
 ### The tuned abbreviation set
 
 Most of a story file is text, so the compiler compresses it against the
-Z-machine's abbreviation table (docs/00 section 5). This asks nothing of you:
+Z-machine's abbreviation table. This asks nothing of you:
 every build already applies a standard abbreviation set, computed once from the
 Cosmos library text and baked into `arcc`.
 

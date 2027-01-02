@@ -1,8 +1,8 @@
 # Arcturus progress
 
-A living log of where the project stands, maintained as work proceeds. The
-authoritative plan is `docs/00-roadmap.md` (milestones B0 to B13); this file
-tracks status against it and records decisions made during implementation.
+A living log of where the project stands, maintained as work proceeds. It
+tracks the milestones (B0 to B13) and records the decisions made during
+implementation.
 
 How this project is governed, so the log reads in context: every design,
 naming, wording, and scope decision in Arcturus is made by Stefan Vogt.
@@ -13258,3 +13258,13 @@ GO on all of it: the AGAIN fix, a compile error when a number stands where
 no noun to name (msg_wrong_class, three languages), and the handbook
 saying plainly that a number over 9999 arrives as 0 and that a phone
 number belongs in `anychar`.
+
+## The repository holds what the project needs (2027-01-02)
+
+STEFAN'S DECISION: working papers leave the public repository. The
+roadmap, a performance study, a handful of probe scripts and the working
+instructions for the development tools are kept privately; two scratch
+scripts in the root are deleted. The training pictures of arc_image stay.
+Earlier entries in this log still cite `docs/00`, which is the roadmap.
+No change to the compiler or the library beyond comments, so the versions
+stay as they are.

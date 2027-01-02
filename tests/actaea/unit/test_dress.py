@@ -8,7 +8,7 @@ shapes, the process claims its identity without raising anywhere, and
 --install-app writes stubs that hold no logic (the core stays with the
 other Arcturus tools; arcc --update keeps it current, the stub follows).
 The macOS menu bar rename itself was proven live on the target machine
-(probes/macdress_probe.py) before any of this was written; these tests
+before any of this was written; these tests
 guard the plumbing around it."""
 
 import os

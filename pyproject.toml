@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Stefan" }]
 # The compiler runtime depends on the Python standard library only. No runtime
-# dependencies, so `arcturus` runs on a bare interpreter (see CLAUDE.md).
+# dependencies, so `arcturus` runs on a bare interpreter.
 dependencies = []
 
 [project.optional-dependencies]

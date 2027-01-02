@@ -13,8 +13,8 @@ character into A1 and A2 respectively; there is no shift lock. A character in
 no alphabet is written with the A2 escape (Z-char 6) followed by its 10-bit
 ZSCII value in two halves.
 
-Abbreviation compression (the Z-chars 1 to 3) is the B6 size lever (docs/00
-section 5). An abbreviation reference is two Z-characters: a shift (1, 2, or 3,
+Abbreviation compression (the Z-chars 1 to 3) is the B6 size lever.
+An abbreviation reference is two Z-characters: a shift (1, 2, or 3,
 selecting the bank) followed by an index 0..31, so the three banks address 96
 abbreviations, matching the table the header points at (storyfile.H_ABBREV). The
 table and the abbreviation strings are laid out by codegen; this module decides,

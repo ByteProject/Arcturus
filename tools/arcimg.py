@@ -10,7 +10,7 @@ An arc_image id is a resource slot: a room says `arc_image 8`, and an aware
 interpreter loads picture 8. This tool turns an author's source art into the
 numbered picture files that back those slots, and packs them for distribution.
 
-Two picture shapes (docs/00, the graphics plan):
+Two picture shapes:
 
   infocom   320x72   9 rows, the upper third, the classic Arthur look
   daad      320x96   12 rows, the upper half, the Rabenstein look

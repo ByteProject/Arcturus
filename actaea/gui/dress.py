@@ -13,8 +13,7 @@
 #    exists, the process takes its own name: on macOS the menu bar shows
 #    the CFBundleName of the hosting bundle (bare Python's says Python),
 #    and that name is rewritten in memory through ctypes/objc, proven on
-#    the target machine before this module was written (probes/
-#    macdress_probe.py). On Windows the taskbar identity is claimed with
+#    the target machine before this module was written. On Windows the taskbar identity is claimed with
 #    an AppUserModelID. Once the window exists, it wears Stefan's star:
 #    the Dock icon on macOS, the title-bar/taskbar icon everywhere.
 #
@@ -131,8 +130,8 @@ def predress() -> None:
 def _take_name_mac() -> None:
     """Rewrite CFBundleName in the hosting bundle's in-memory info
     dictionary, so the menu bar reads Actaea instead of Python. Not
-    documented API, but proven on the target machine (probes/
-    macdress_probe.py: Homebrew Python.app's dictionary is a mutable
+    documented API, but proven on the target machine
+    (Homebrew Python.app's dictionary is a mutable
     __NSDictionaryM, and the menu bar followed); every step is guarded,
     and a machine where the dictionary is immutable simply keeps the
     old name. The write must precede the first Tk root."""

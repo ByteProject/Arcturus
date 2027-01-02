@@ -405,7 +405,7 @@ block phrase_score(obj, lo, hi)
     // is INLINE and the words property is fetched once per OBJECT, not once
     // per typed word through has_word: this block and the sweeps that call
     // it were three quarters of a verb turn on an 8-bit machine (the Varuna
-    // cycle evaluation, performance_eval.md), so it is written for the
+    // cycle evaluation), so it is written for the
     // cycle counter. has_word stays for the callers that test one word.
     let s = 0
     let addr = words_addr(obj)
@@ -459,7 +459,7 @@ block probe_noun(lo, hi)
     let obj = 1
     while obj <= object_count
         if obj is not hidden
-            // Scope BEFORE score (the Varuna finding, performance_eval.md):
+            // Scope BEFORE score (the Varuna finding):
             // the two tests were one AND, and scoring walked every word of
             // every object in the game only to discard the elsewhere ones
             // here. in_scope's early-outs are a fraction of a words walk,
@@ -1027,8 +1027,8 @@ block phrase_named(lo, hi)
 // scope matches at all, the closed-container knowledge gets its chance
 // (shut_search), so naming the coin you know is in the shut chest still
 // answers "you'll have to open it first" rather than "you can't see it".
-// The owner index (lever 4 of the Varuna cycle finding,
-// performance_eval.md): the chain of objects owning this dictionary word,
+// The owner index (lever 4 of the Varuna cycle finding):
+// the chain of objects owning this dictionary word,
 // or 0 when none does. Binary search over the (word address, chain
 // address) table build_story emits after the dictionary, sorted by word
 // address. Addresses live in static memory, far below the signed-compare

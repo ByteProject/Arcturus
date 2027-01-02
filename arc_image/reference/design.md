@@ -628,8 +628,8 @@ method). Naming: R for retro.
   graphics). The Agon dither-depth probe (Canopus's request) joins
   the round as its own item.
   Done-test: probes green both modes on every remaining target.
-- R6. Close: arcimg 2.0 released (amalgam, README, versions), docs/00
-  and PROGRESS synced, the size ledger final (measured, below).
+- R6. Close: arcimg 2.0 released (amalgam, README, versions),
+  PROGRESS synced, the size ledger final (measured, below).
   The "public interpreter-contract document, the Vezza-facing cut" this
   line once promised is RETIRED as a deliverable (2026-08-18): it was
   R0-era wording from before docs/08 existed in its present form, when

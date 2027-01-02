@@ -2425,7 +2425,7 @@ def _references_routine(routines: list, name: str) -> bool:
 
 def _prune_unreachable(entry: Routine, routines: list, layout) -> list:
     """Whole-program dead-code elimination: drop every routine the running story
-    can never reach (docs/00 section 5, the first size lever).
+    can never reach (the first size lever).
 
     The reachability sweep walks the call graph from a set of roots, following
     only `call` fixups (the static "this routine calls that one" edges). The
@@ -2518,7 +2518,7 @@ def generate(world: wm.World, version: int = 5, stats=None) -> bytes:
         # site the print_ret-merge loss and the copy its alignment slack), so
         # a chosen text is a guaranteed win. PASS 2 rebuilds with the choices
         # in force. Compile time doubles; smallest possible z-code is the
-        # charter (docs/00 section 5).
+        # charter.
         from . import lower as lower_mod
         saved_log = assembler.TEXT_LOG
         saved_pool = lower_mod.POOLED_TEXTS

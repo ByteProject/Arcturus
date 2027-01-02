@@ -3,8 +3,8 @@
 # Copyright (c) 2026, Stefan Vogt.
 # https://github.com/ByteProject/Arcturus
 
-"""The size-regression gate. Smallest possible z-code is a charter objective
-(docs/00 section 5), so every example's story-file size is pinned here as a
+"""The size-regression gate. Smallest possible z-code is a charter objective,
+so every example's story-file size is pinned here as a
 ceiling. A build that comes in SMALLER passes (lower the ceiling when an
 improvement lands, so the win is locked in); a build that comes in LARGER fails,
 and the ceiling may only be raised consciously, in the same commit as the change
@@ -13,7 +13,7 @@ keeps size regressions from landing silently, the same way the walkthrough tests
 keep behavior regressions out.
 
 The two conformance games are additionally checked against the PunyInform
-benchmark (docs/00 section 5; the Puny Cloak of Darkness build is ~27K,
+benchmark (the Puny Cloak of Darkness build is ~27K,
 standard verb set only)."""
 
 import os
@@ -328,7 +328,7 @@ def test_cloak_z8_size_ceiling():
 
 
 def test_cloak_beats_the_punyinform_benchmark():
-    # The charter check (docs/00 section 5): the golden game stays strictly under
+    # The charter check: the golden game stays strictly under
     # its PunyInform-equivalent build.
     assert len(_compile("cloak-of-darkness.storyarc")) < PUNY_CLOAK_BYTES
 

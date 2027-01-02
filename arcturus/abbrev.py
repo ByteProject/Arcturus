@@ -3,7 +3,7 @@
 # Copyright (c) 2026, Stefan Vogt.
 # https://github.com/ByteProject/Arcturus
 
-"""Abbreviation selection, the B6 text-compression lever (docs/00 section 5).
+"""Abbreviation selection, the B6 text-compression lever.
 
 Most of a story file is text. The Z-machine lets a string reference one of 96
 abbreviations with two Z-characters (a bank shift 1..3 then an index 0..31), so a

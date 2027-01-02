@@ -414,7 +414,7 @@ class Routine:
 
     def relax(self) -> None:
         """Tighten this routine's intra-routine control flow (B6.3, the dense-
-        codegen size lever, docs/00 section 5), then settle every branch and jump
+        codegen size lever), then settle every branch and jump
         offset, leaving only the inter-routine call and string-ref fixups for
         link(), repositioned to match the shortened code. Three peepholes apply:
 

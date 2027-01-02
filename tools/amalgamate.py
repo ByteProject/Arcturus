@@ -7,7 +7,7 @@
 """Build a single standalone `arcc` script from the arcturus/ package.
 
 The compiler is developed as clean, separate modules (lexer, parser, ast,
-semantic analysis, codegen, cli), as CLAUDE.md requires. For distribution to
+semantic analysis, codegen, cli). For distribution to
 the interactive-fiction community it must instead be one self-contained file
 that runs on a bare Python interpreter with no installation and no package
 directory: `python3 arcc game.storyarc`.

@@ -217,7 +217,7 @@ when topics exist, because the table references them.
 The library is compiled in full, but a given game reaches only a fraction of it,
 so codegen runs a whole-program reachability sweep over the routine call graph
 and drops every routine the running story can never enter (`codegen.
-_prune_unreachable`, the first size lever of docs/00 section 5).
+_prune_unreachable`, the first size lever).
 
 The sweep marks from a set of roots, following only `call` fixups (the static
 "this routine calls that one" edges left by `RoutineRef` operands). The catch is
@@ -247,7 +247,7 @@ comparison is measured against.
 ## 10. Abbreviation text compression (B6)
 
 Most of a story file is text, so the encoder packs strings against the Z-machine's
-96-entry abbreviation table (the second size lever, docs/00 section 5). An
+96-entry abbreviation table (the second size lever). An
 abbreviation reference is two Z-characters, a bank shift (1, 2, or 3) then an index
 0..31, so the three banks address abbreviations 0..95, matching the table the
 header points at (storyfile.H_ABBREV). At encode time `zstring.encode` walks each
@@ -299,7 +299,7 @@ large ones want their own tuned set regardless of language.
 
 ## 11. Dense code generation (B6)
 
-The third size lever (docs/00 section 5) tightens the emitted code, through one
+The third size lever tightens the emitted code, through one
 emit-point peephole, the relaxation pass, and a lowering-level dead-code pass.
 
 At the emit point, a `ret 0` / `ret 1` (the two-byte 1OP form) is written as the
@@ -409,8 +409,7 @@ readable spec. The internal ARCC_CLASSIC_MATCH environment escape compiles
 the classic sweep instead, and the conformance tests play the two matchers
 against each other on identical seeded scripts.
 
-Measured on Hibernated 2's opening ten commands (the Varuna cycle
-evaluation's session, probes/zi_count.py): the session fell from 53,385
+Measured on the opening ten commands of a large game, the session fell from 53,385
 executed z-instructions to 20,110, the worst verb turn from 10,272 to
 1,733, with verb turns landing below the movement turns. The price is the
 index itself: a few hundred bytes on an example-sized game, 2.9K on
