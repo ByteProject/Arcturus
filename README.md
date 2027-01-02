@@ -310,7 +310,13 @@ source is under [editors/zed/](editors/zed/).
 
 ## How Arcturus is built
 
-I want to be very open about how this project. Many of you know me: you played my games, like the *Hibernated* series, *Ghosts of Blackwood Manor*, or *The Curse of Rabenstein*, or maybe used one of my tools for your own interactive fiction games. The language design, the syntax, Cosmos, and the compiler are my work, and Arcturus is a human-driven project. I use Anthropic's Claude Code as a coding assistant. It doesn't do anything I couldn't do myself. Python is my language of choice, and I use it daily in my role as regional head of a department at a global software company. Arcturus is a serious effort and I build it the way any engineer would build a project of this scope today. I know some of you have mixed feelings or objections about AI, and I take that seriously. For me, a coding assistant buys the time and the efficiency that make a project of this scope possible for the community, and what it enables in the end are new opportunities for interactive fiction and new, wonderful human-made stories. That is what matters most to me. The repository keeps a full log of my design decisions and the code I made along the way. This is not another Sunday-afternoon-vibe-coding-experiment but a thoughtfully crafted product with a full-featured roadmap and quality assessment through regression tests, where the human factor in the loop makes the difference.
+I want to be very open about how this project is built. Many of you know me: you played my games, like the *Hibernated* series, *Ghosts of Blackwood Manor*, or *The Curse of Rabenstein*, or maybe used one of my tools for your own interactive fiction.
+
+Arcturus is predominantly a work of human creativity. I had wanted a language shaped like this for years, and I knew what it should look like before the first line of code existed. What the language can do, how its syntax reads, what things are called, how the library behaves, and what stays out: every creative decision in this project is mine. The people who write games in Arcturus shape it too, with their reports and ideas on Discord.
+
+That being said, I use Anthropic's Claude as an assistant for coding and various other tasks. Python is my language of choice, and I use it daily as Global Head of an engineering department at a software company. Every change has to pass a large suite of regression tests, and [PROGRESS.md](PROGRESS.md) keeps the full log of my decisions and the reasons behind them.
+
+I know some of you have mixed feelings or objections about AI, and I take that seriously. For me, the assistant buys the time that makes a project of this scope possible next to a day job. What I hope comes out of it are new, wonderful stories, written by humans. That is what matters most to me.
 
 The compiler is developed as a clean, modular Python package under
 [arcturus/](arcturus/) (lexer, parser, AST, and the later semantic and code
