@@ -87,7 +87,7 @@ def test_the_st_text_contract():
 def test_wrong_shape_is_refused(tmp_path):
     bad = tmp_path / "9.png"
     arcimg._write_png(str(bad), [[(1, 2, 3)] * 100 for _ in range(50)])
-    with pytest.raises(ValueError, match="320x72 or 320x96"):
+    with pytest.raises(ValueError, match="only 320x72 .* and 320x96 "):
         arcimg.convert_master(str(bad), "AMI")
 
 

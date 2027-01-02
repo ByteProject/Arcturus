@@ -544,3 +544,41 @@ def test_a_zblorb_still_needs_a_story_from_somewhere(tmp_path):
     pack, _story = _pack_fixture(tmp_path)
     out = tmp_path / "game.zblorb"
     assert arcimg.main(["pack", str(pack), "-o", str(out)]) == 2
+
+
+def _convert(tmp_path, *shapes, extra=()):
+    """Run convert over flat masters of the given shapes, numbered from 1."""
+    art = tmp_path / "art"
+    art.mkdir(exist_ok=True)
+    for n, (w, h) in enumerate(shapes, 1):
+        _make_png(str(art / f"{n}.png"), w, h)
+    return arcimg.main(["convert", str(art), "--target", "C64", "--serial",
+                        "-o", str(tmp_path / "c64"), *extra])
+
+
+def test_convert_names_the_mode_the_game_needs(tmp_path, capsys):
+    # convert never sees the game, so it says which arc_mode the pictures
+    # need, also on a run where every picture is already current.
+    assert _convert(tmp_path, (320, 72)) == 0
+    out = capsys.readouterr().out
+    assert out.count("320x72 pictures need arc_mode = 9 in the game") == 1
+    assert "arc_mode = 12" not in out
+    assert _convert(tmp_path, (320, 72)) == 0
+    assert "need arc_mode = 9" in capsys.readouterr().out
+
+
+def test_convert_names_both_modes_for_a_mixed_set(tmp_path, capsys):
+    assert _convert(tmp_path, (320, 72), (320, 96)) == 0
+    out = capsys.readouterr().out
+    assert "320x72 pictures need arc_mode = 9 in the game" in out
+    assert "320x96 pictures need arc_mode = 12 in the game" in out
+
+
+def test_convert_refuses_another_size_and_names_both(tmp_path, capsys):
+    assert _convert(tmp_path, (640, 400)) == 2
+    got = capsys.readouterr()
+    assert "this is 640x400; only 320x72 (arc_mode = 9) and 320x96 " \
+           "(arc_mode = 12) convert for the retro machines" in got.err
+    assert got.err.count("1.png") == 1
+    assert "pictures need" not in got.out
+    assert not list((tmp_path / "c64").glob("*.C64"))

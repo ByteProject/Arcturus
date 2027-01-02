@@ -82,7 +82,7 @@ import sys
 import zipfile
 import zlib
 
-__version__ = "2.3.1"
+__version__ = "2.3.2"
 
 # The build fingerprint, in the manner of arcc and actaea: __version__ names the
 # intended release, and __build__ is a short content hash the amalgamator bakes
@@ -4449,7 +4449,8 @@ def convert_master(path: str, tag: str):
     w, h = len(rows[0]), len(rows)
     if (w, h) not in ((320, 72), (320, 96)):
         raise ValueError(
-            f"{path}: a master is 320x72 or 320x96, this is {w}x{h}")
+            f"{path}: this is {w}x{h}; only 320x72 (arc_mode = 9) and "
+            f"320x96 (arc_mode = 12) convert for the retro machines")
     if tag not in _CONVERTERS:
         raise ValueError(
             f"no converter for target {tag} yet (wave order, arc_image/reference/design.md); "
@@ -5932,7 +5933,9 @@ def _convert_job(job):
         mode, native = convert_master(path, tag)
         blob = encode_native(tag, mode, iid, native, codec)
     except (ValueError, RuntimeError) as exc:
-        return f"{path}: {exc}"
+        # A size refusal already opens with the path; never say it twice.
+        text = str(exc)
+        return text if text.startswith(path) else f"{path}: {text}"
     with open(dest, "wb") as f:
         f.write(blob)
     if preview:
@@ -5940,7 +5943,24 @@ def _convert_job(job):
     return (iid, dest, len(blob), mode)
 
 
+def _mode_notes(sizes) -> list:
+    """Which arc_mode the game needs for the band sizes just converted, one
+    line per size. convert sees only pictures, never the game, so it cannot
+    check the game's mode: it tells the author every time instead."""
+    return [f"arcimg: {w}x{h} pictures need arc_mode = {h // 8} in the game"
+            for w, h in MODES.values() if (w, h) in sizes]
+
+
 def cmd_convert(args) -> int:
+    args.band_sizes = set()
+    rc = _convert_all_or_one(args)
+    if rc == 0:
+        for line in _mode_notes(args.band_sizes):
+            print(line)
+    return rc
+
+
+def _convert_all_or_one(args) -> int:
     # --all: one command, every machine (the design's own promise,
     # section 4, delivered on a field request: no shell loop, no target
     # list to know). Each target writes <out>/<tag>/<id>.<TAG>, with
@@ -5977,6 +5997,7 @@ def _convert_target(args) -> int:
     if not entries:
         print("arcimg: no <number>.png masters to convert", file=sys.stderr)
         return 2
+    args.band_sizes.update(_png_size(p) for p in entries.values())
     os.makedirs(args.out, exist_ok=True)
     if args.preview:
         os.makedirs(args.preview, exist_ok=True)

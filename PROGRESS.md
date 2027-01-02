@@ -13268,3 +13268,11 @@ scripts in the root are deleted. The training pictures of arc_image stay.
 Earlier entries in this log still cite `docs/00`, which is the roadmap.
 No change to the compiler or the library beyond comments, so the versions
 stay as they are.
+
+## convert names the mode the pictures need (arcimg 2.3.2, 2027-01-02)
+
+STEFAN'S DESIGN: `arcimg convert` is where a picture set meets the retro
+machines, so that is where the author hears about the band. Every run now
+ends with the mode the game has to use, arc_mode 9 for 320x72 and 12 for
+320x96, and the refusal of any other size names both. It is a message and
+not a stop, because convert sees the pictures and never the game.

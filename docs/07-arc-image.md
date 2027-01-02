@@ -149,6 +149,18 @@ file stays authoritative either way. Previews land beside the
 conversions so you judge every one without an emulator. Pictures
 convert in parallel, and only what changed reconverts on the next run.
 
+Only two sizes convert: 320x72 and 320x96. Anything else is refused with
+an error that names both. `convert` sees your pictures but not your game,
+so at the end of every run it tells you which mode the game has to use:
+
+```
+arcimg: 320x72 pictures need arc_mode = 9 in the game
+arcimg: 320x96 pictures need arc_mode = 12 in the game
+```
+
+You see the line for the size you converted. In the game, that is
+`constant arc_mode = 9` or `constant arc_mode = 12`.
+
 What the converter does for you, per machine: the right resolution and
 palette, the machine's color-cell constraints resolved, dithering only
 where it helps, your hinted moons and suns kept visible.
