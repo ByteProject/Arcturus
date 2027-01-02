@@ -208,8 +208,8 @@ is needed. Everything else is built in.
 | The web (Proteus) | PLAYS TODAY (`proteus mygame.zblorb -o mygame.html`) |
 | Modern (Gargoyle) | implemented; ships with the next Gargoyle release |
 | DOS (VGA) | blueprint proven; interpreter support planned |
-| Amiga (OCS/ECS) | PLAYS TODAY (Eris) |
-| Atari ST(E) | PLAYS TODAY (Eris) |
+| Amiga (OCS/ECS) | blueprint proven; interpreter support planned (Eris) |
+| Atari ST(E) | blueprint proven; interpreter support planned (Eris) |
 | Commodore 64 | blueprint proven; interpreter support planned |
 | Commodore 128 | blueprint proven (the same pictures as the C64: an interpreter uses the machine's extra memory with VIC-IIe graphics) |
 | ZX Spectrum +3 | PLAYS TODAY (Triton); b/w conversion ships, color is the author's (see above) |
