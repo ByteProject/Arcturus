@@ -13307,3 +13307,11 @@ unchanged; the retro conversion stays PNG only.
 
 Found on the way and fixed: making the window smaller at the prompt hid
 the prompt below its edge, in every game.
+
+## Proteus shows mode 0 (proteus 1.1.0, 2027-01-02)
+
+The same rules on the web page: two thirds of the page at most, 8 lines of
+text kept, whole steps, centered. JPEG already worked there. Measured in
+headless Chrome at two page sizes; before this a small portrait filled the
+page and pushed the text off it. The bands 9 and 12 are unchanged to the
+pixel.

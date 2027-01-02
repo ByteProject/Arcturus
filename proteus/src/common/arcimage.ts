@@ -24,6 +24,40 @@ import type {Blorb} from '../upstream/asyncglk/src/index-browser.js'
 
 export type ArcImageDraw = (id: number, mode: number) => void
 
+/** Mode 0 (docs/08 point 2a): the lines of text that always stay visible
+ * below the status line, whatever the picture's shape. */
+const TEXT_LINES = 8
+
+/** The size a mode 0 picture is shown at: in its own proportions, enlarged
+ * in whole steps only (pixel art stays crisp), shrunk as a whole when it
+ * does not fit. Undefined when there is no room for it. */
+export function free_size(iw: number, ih: number, max_w: number, max_h: number): [number, number] | undefined {
+    if (Math.min(iw, ih, max_w, max_h) < 1) {
+        return undefined
+    }
+    const whole = Math.floor(Math.min(max_w / iw, max_h / ih))
+    const scale = whole >= 1 ? whole : Math.min(max_w / iw, max_h / ih)
+    return [Math.max(1, Math.floor(iw * scale)), Math.max(1, Math.floor(ih * scale))]
+}
+
+/** The tallest a mode 0 picture may be: two thirds of the page, and never so
+ * tall that the status line and the lines of text below it go short. */
+function height_limit(): number {
+    const page = document.body.clientHeight
+    const buffer = document.querySelector('.BufferWindow')
+    let line = 24
+    let padding = 0
+    if (buffer) {
+        const style = getComputedStyle(buffer)
+        line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5 || line
+        padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0)
+    }
+    const grid = document.querySelector('.GridWindow')
+    const status = Math.max(line, grid ? grid.getBoundingClientRect().height : 0)
+    const limit = Math.min(page * 2 / 3, page - status - padding - TEXT_LINES * line)
+    return limit >= line ? limit : 0
+}
+
 /** When the Blorb declares arc_image pictures (the ARCI chunk), build
  * the band above the gameport and return the draw handler the engine
  * forwards EXT:0x80 to. Returns undefined otherwise, in which case the
@@ -64,13 +98,35 @@ export function setup_arc_image(blorb?: Blorb): ArcImageDraw | undefined {
         setTimeout(scroll_to_prompt, 120)
         setTimeout(scroll_to_prompt, 400)
     }
-    img.addEventListener('load', settle)
+    // Mode 0 takes the size from the picture, so it is known only once the
+    // picture has loaded, and it follows the page through every resize. Modes
+    // 9 and 12 stay with the stylesheet: the width of the page, as always.
+    let free = false
+    const fit = () => {
+        if (!free || !img.naturalWidth) {
+            return
+        }
+        const width = Math.min(document.body.clientWidth, parseFloat(getComputedStyle(band).maxWidth) || Infinity)
+        const size = free_size(img.naturalWidth, img.naturalHeight, width, height_limit())
+        band.style.display = size ? '' : 'none'
+        if (size) {
+            img.style.width = `${size[0]}px`
+            img.style.height = `${size[1]}px`
+            img.style.imageRendering = size[0] < img.naturalWidth ? 'auto' : ''
+        }
+    }
+    img.addEventListener('load', () => {
+        fit()
+        settle()
+    })
+    window.addEventListener('resize', fit)
     if (window.ResizeObserver) {
         new ResizeObserver(settle).observe(band)
     }
 
-    return (id: number, _mode: number) => {
+    return (id: number, mode: number) => {
         if (id === 0) {
+            free = false
             band.style.display = 'none'
             img.removeAttribute('src')
             settle()
@@ -78,8 +134,18 @@ export function setup_arc_image(blorb?: Blorb): ArcImageDraw | undefined {
         }
         const url = blorb.get_image_url(id)
         if (url) {
+            free = mode === 0
+            band.classList.toggle('free', free)
+            if (!free) {
+                img.removeAttribute('style')
+            }
+            // A mode 0 picture shows once its size is known (fit, on load);
+            // until then the page keeps its layout.
+            band.style.display = free ? 'none' : ''
             img.src = url
-            band.style.display = ''
+            if (free && img.complete) {
+                fit()
+            }
             settle()
         }
     }

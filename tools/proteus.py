@@ -38,7 +38,7 @@ import struct
 import sys
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __build__ = None
 
 # The amalgamation replaces this with the gzipped, base64-coded template;

@@ -17,3 +17,8 @@
     height: auto;
     image-rendering: pixelated;
 }
+
+/* Mode 0: the picture's own size, set by arcimage.ts, centered. */
+#arc-image-band.free img {
+    margin: 0 auto;
+}

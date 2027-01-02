@@ -23,10 +23,10 @@ follows below.
 - **Pictures of any size, for modern games.** With `constant arc_mode = 0`
   a game for modern systems uses pictures of any shape, PNG or JPEG, and
   the interpreter takes the size from the picture. Actaea shows them in
-  its window, and `arcimg pack` packs them. The band modes 9 and 12 remain
+  its window, Proteus on the web page, and `arcimg pack` packs them. The band modes 9 and 12 remain
   the choice for pictures that should reach every supported retro machine
-  as well (arcc 2.50.0, Actaea 2.3.0, arcimg 2.4.0; handbook chapter 20,
-  docs/08 point 2a).
+  as well (arcc 2.50.0, Actaea 2.3.0, arcimg 2.4.0, proteus 1.1.0;
+  handbook chapter 20, docs/08 point 2a).
 - **Questions and typed input.** `yes_no` asks the player a question and
   insists on an answer: `if yes_no` after the question, asked again until
   it is a yes or a no. What the player types into a `number`, `letters`,

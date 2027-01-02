@@ -46,6 +46,11 @@ too: to create a zblorb you provide the story file, always.
   crisply to the window (the masters are pixel art), pictures swapped
   by the game, cleared on id 0, and absent entirely for a game without
   them. The band follows the browser window through resizes and zoom.
+- Pictures of any size, PNG or JPEG, in a game for modern systems
+  (`constant arc_mode = 0`, handbook chapter 20). Each is shown in its
+  own proportions and centered, at most two thirds of the page tall,
+  with at least 8 lines of text below the status line. Small ones are
+  enlarged in whole steps. JPEG needs nothing extra in a browser.
 - Z-machine colors: text colors flow through, and the game's
   background paints the window and the page (the Gargoyle manner), so
   a black-screen game is black to the page edges. The statusline's
