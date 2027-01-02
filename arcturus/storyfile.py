@@ -57,6 +57,14 @@ OOPS_PARSE_BYTES = PARSE_BUFFER_BYTES
 # and then weave it back into the saved command (docs/01 chapter 14).
 ASK_TEXT_ADDR = OOPS_PARSE_ADDR + OOPS_PARSE_BYTES
 ASK_TEXT_BYTES = TEXT_BUFFER_BYTES
+# What the player typed into a grammar line's input slot, kept for AGAIN and
+# for a yes_no question asked mid-turn, both of which overwrite the line the
+# handlers read it from (parser.prelude, slot_keep and slot_back). A count of
+# words, a count of characters, a parse entry per word, the characters.
+# Appended only in a game with such a slot (lower._any_slot_memory), so this
+# address may only be used behind that flag.
+SLOT_KEEP_ADDR = ASK_TEXT_ADDR + ASK_TEXT_BYTES
+SLOT_KEEP_BYTES = 2 + PARSE_BUFFER_MAX * 4 + TEXT_BUFFER_MAX
 
 # File-length scale by version: the stored length is the real length divided by
 # this (section 11.1.6).

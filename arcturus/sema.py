@@ -2984,6 +2984,8 @@ class Analyzer:
                 self._check_expr(a, locals_)
             if expr.name == "perform" and expr.args:
                 self._check_perform_action(expr.args[0], locals_, expr.line)
+                for a in expr.args[1:]:
+                    self._check_perform_operand(a, locals_, expr.line)
             return
         if isinstance(expr, ast.Unary):
             self._check_expr(expr.operand, locals_)
@@ -3022,6 +3024,32 @@ class Analyzer:
             raise self._error(
                 'perform needs an action: a quoted name, perform("take", '
                 'book), or the running one, perform(action, statue)', line)
+
+    def _check_perform_operand(self, arg, locals_: set, line: int) -> None:
+        """What follows the action is an object (or go's direction). A number
+        there becomes the noun, and the machine reads past the object table:
+        small numbers hit some object by luck, larger ones end the story
+        (the field report: perform("dial_on", number, phone)). Only what is
+        a number on its face is refused; a global or a local may hold an
+        object."""
+        if isinstance(arg, ast.Name) \
+                and arg.ident in ("number", "letters", "anychar") \
+                and arg.ident not in locals_ \
+                and arg.ident not in self.world.globals \
+                and arg.ident not in self.world.constants \
+                and arg.ident not in self.world.objects:
+            raise self._error(
+                f"perform takes an action and then objects, and `{arg.ident}` "
+                f"is what the player typed; leave it out, the performed "
+                f"action's handler reads `{arg.ident}` by itself", line)
+        if (isinstance(arg, ast.Number) and arg.value != 0) \
+                or (isinstance(arg, ast.Unary) and arg.op != "not") \
+                or (isinstance(arg, ast.Binary)
+                    and arg.op in ("+", "-", "*", "/", "mod")):
+            raise self._error(
+                "perform takes an action and then objects, not a number; to "
+                "hand the action's handler a number, put it in a global "
+                "before the perform", line)
 
     def _resolve_is(self, expr: ast.IsTest, locals_: set) -> None:
         self._check_expr(expr.left, locals_)

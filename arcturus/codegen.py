@@ -1193,6 +1193,9 @@ def build_story(
     sf.append(bytes(parse_buf))  # lands at PARSE_BUFFER_ADDR
     sf.append(bytes(storyfile.OOPS_PARSE_BYTES))  # lands at OOPS_PARSE_ADDR
     sf.append(bytes(storyfile.ASK_TEXT_BYTES))  # lands at ASK_TEXT_ADDR
+    from .lower import _any_slot_memory
+    if _any_slot_memory(world):
+        sf.append(bytes(storyfile.SLOT_KEEP_BYTES))  # lands at SLOT_KEEP_ADDR
     if layout is not None:
         objects_addr = sf.append(bytes(layout.table))
         # Make the property-table pointers absolute now the base is known.

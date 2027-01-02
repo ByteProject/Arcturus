@@ -2037,6 +2037,8 @@ and messages included (Inform's `<<take book>>`, Dialog's `(try ...)`):
 perform("take", book)         // the full TAKE, report line and all
 perform("go", west)           // a real move; a direction rides the way slot
 perform("give", coin, bob)    // two nouns
+perform("dial_on", phone)     // the typed number is not passed along: the
+                              // handler reads `number` itself (chapter 14)
 perform("drive", cart, way)   // an object and a direction: the cart is the
                               // noun, the direction rides way, for any verb
                               // with a direction slot (chapter 12)
@@ -4348,8 +4350,10 @@ The facts, exactly:
 - `letters` accepts one or more words of letters through and through, the
   accented range included, so Spanish and German input passes. `anychar`
   accepts one or more words of anything. `number` accepts exactly one
-  word, digits through and through, up to four of them (9999 is the
-  honest ceiling of the Z-machine's word).
+  word, digits through and through. It can hold up to 9999; a longer one
+  arrives as 0. For anything that is a string of digits rather than an
+  amount, such as a phone number or a long code, use `anychar`: it takes
+  DIAL 5551234 and DIAL 555-1234 alike.
 - `letters is "..."` and `anychar is "..."` compare the absorbed words
   against the literal as raw typed text: one to three words, in order,
   case never matters. The compiler adds the literal's words to the
@@ -4365,15 +4369,21 @@ The facts, exactly:
 - Input of the wrong class means the LINE does not match, so another
   line can still take it (the routing above). When no line does, the
   parser resolves the machine anyway and answers in its name: "The dial
-  only accepts numbers." / "The terminal only accepts letters."
-  (msg_wrong_class, overridable like every message, in all three
-  languages). An EMPTY slot marks the command incomplete and the loop's
+  only accepts numbers." / "The terminal only accepts letters." A line
+  without a noun (`dial number`) has no machine to name and says "That only
+  works with a number." (msg_wrong_class, overridable like every message, in
+  all three languages). An EMPTY slot marks the command incomplete and the loop's
   central ask answers. Either way your handler only ever sees input of
   the declared class.
+- AGAIN repeats the input with the command: after DIAL 42 INTO SAFE, AGAIN
+  dials 42. The input also survives a `yes_no` question asked in the handler.
+- An action started with `perform` reads the same input. Pass the objects
+  only, never the input: `perform("dial_on", phone)`, and `on dial_on` reads
+  `number` by itself. Passing `number` is a compile error.
 - One absorbing slot per line (`text` included): two would fight over
   the same input, and the compiler says so.
-- A story data name spelled `letters`, `number`, or `anychar` (a global,
-  a local) wins over the reading in its scope, the same most-specific
+- A story data name spelled like a slot (a global `letters` or `anychar`, a
+  local with any of the three names) wins over the reading in its scope, the same most-specific
   rule as everywhere; and an object with no handler for your verb falls
   through to the ordinary refusal chain, so SET STATUE TO 1 answers
   without a line of your code.

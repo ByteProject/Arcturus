@@ -13248,3 +13248,19 @@ are left alone, where the same letters can be a true definite article. No
 bytes in the story file. Chapter 15 now explains the two side by side, and
 its outdated claim that a hand-set article cannot open a sentence with a
 capital is gone.
+
+## The typed input outlives its line (2027-01-02)
+
+An adopter's phone (DIAL number, DIAL number ON noun) lost its number on
+AGAIN and crashed on longer numbers. Two causes. AGAIN was our bug:
+`number`, `letters` and `anychar` are read from the typed line, and after
+AGAIN that line says "again". GO TO a room had it as well. The input is
+now kept with the command, and a `yes_no` question in the handler no
+longer loses it either. About 650 bytes, more than the 300 to 400 first
+estimated, paid only by games with such a slot. The crash came from
+`perform("dial_on", number, phone)`: the number became the noun. STEFAN'S
+GO on all of it: the AGAIN fix, a compile error when a number stands where
+`perform` takes an object, his yes to the wording for a slot line that has
+no noun to name (msg_wrong_class, three languages), and the handbook
+saying plainly that a number over 9999 arrives as 0 and that a phone
+number belongs in `anychar`.

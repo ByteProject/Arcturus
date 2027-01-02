@@ -91,7 +91,7 @@ FAMILIES = [
         "zc_input", "print_banner", "press_any_key", "read_key", "wait_key"}),
     ("The parser buffer", lambda n: n in {
         "read_line", "word_count", "word_dict", "word_len", "word_pos", "text_char",
-        "text_addr", "parse_addr", "oops_addr", "ask_addr", "tokenise_at", "retokenize",
+        "text_addr", "parse_addr", "oops_addr", "ask_addr", "slot_addr", "tokenise_at", "retokenize",
         "dict_entry", "verb_trigger", "copy_bytes"}),
     ("Memory", lambda n: n in {"peek_byte", "peek_word", "poke_byte", "poke_word",
                                "scan_table", "band", "bor", "catalogs_base",

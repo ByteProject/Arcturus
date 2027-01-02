@@ -493,6 +493,7 @@ movement), and `arcc --extract` shows every use of the rest.
 | `any_scored` | any_scored(): 1 when anything declares `scored`, so the award hooks in take and go fold away in a scoreless game. |
 | `any_sealed` | any_sealed(): 1 if any openable container exists, so the sealed gate (a shut lid between the hand and the thing) folds away otherwise. |
 | `any_shiftable` | any_shiftable(): 1 if anything can be pushed between rooms, so the push-travel path folds away otherwise. |
+| `any_slot_memory` | any_slot_memory(): 1 when a handler reads words the player typed into a slot, so they are kept for AGAIN and across a yes_no. |
 | `any_spans` | any_spans(): the compile-time spans flag (1 or 0). |
 | `any_swap` | any_swap(): 1 when the maniacswap granule is summoned. |
 | `any_tables` | any_tables(): the compile-time positional-grammar flag (1 or 0), so the grammar-table matcher and the packs' tabled-verb branches fold away in a game whose verbs all fit the flag model. |
@@ -549,6 +550,7 @@ movement), and `arcc --extract` shows every use of the rest.
 | `parse_addr` | parse_addr(): the address of the live parse buffer. |
 | `read_line` | read_line(): read a line from the player into the text buffer; returns the terminating character. |
 | `retokenize` | retokenize(): re-run the interpreter's tokenizer over the (possibly patched) text buffer, refilling the parse buffer. |
+| `slot_addr` | slot_addr(): the address of the kept input slot (slot_keep), which exists only where any_slot_memory is 1. |
 | `text_addr` | text_addr(): the typed-text buffer's address (its first character is at text_addr() + 2, and word_pos offsets are relative to the buffer). |
 | `text_char` | text_char(i): the i-th character typed on the last input line. |
 | `tokenise_at` | tokenise_at(text, parse): the interpreter's tokenizer over explicit buffers (S 15, tokenise). |

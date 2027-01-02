@@ -788,6 +788,10 @@ block run_turn(act)
             change reached to last_reached
         if any_verb_read is 1
             change verb_trigger to last_trigger
+        // What was typed into an input slot stands behind "again" now, so a
+        // handler reads the same number or words as the first time.
+        if any_slot_memory is 1
+            slot_back
     // The bare-command ask (the verbs overhaul, completed): a command whose
     // grammar wanted a noun that was never typed refuses HERE, library-owned,
     // before any handler and before the undo checkpoint, custom verbs and
@@ -852,6 +856,8 @@ block run_turn(act)
     // A noun list in a two-noun command ("put coin and nail in box"): the
     // second is bound, the items run one by one, each a full turn.
     if list_pos is not 0
+        if any_slot_memory is 1
+            slot_keep
         run_noun_list(act)
         return 0
     // Remember whether the player stood in darkness BEFORE the action, so a
@@ -898,6 +904,11 @@ block run_turn(act)
     if any_sealed is 1
         if check_sealed(act) is 1
             return 0
+    // Nothing refused the command, so it is the one AGAIN will repeat: keep
+    // what its input slot holds. A meta command repeats nothing.
+    if any_slot_memory is 1
+        if act < meta_floor
+            slot_keep
     dispatch(act)
     // The after phase: the action ran; if nothing refused it, the `on after`
     // handlers walk the same chain under the action's synthetic after number

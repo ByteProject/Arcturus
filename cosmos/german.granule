@@ -2702,6 +2702,13 @@ block msg_extra_words()
 // A typed input slot refused the input's class (docs/01 chapter 14); the
 // machine names what it takes. Nominative subject, so the plain the-form.
 block msg_wrong_class()
+    // A line of nothing but the slot (DIAL 42) names no machine.
+    if noun is nothing
+        if class_fault is 8
+            say "Das geht nur mit einer Zahl."
+        else
+            say "Das geht nur mit Buchstaben."
+        return 0
     if class_fault is 8
         say "${The noun} akzeptiert nur Zahlen."
     else
@@ -2716,6 +2723,9 @@ block yes_no()
     while true
         let term = read_input
         let c = text_char(0)
+        // The answer overwrote the command; its input slot stays readable.
+        if any_slot_memory is 1
+            slot_back
         if c is 106
             return 1
         if c is 74

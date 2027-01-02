@@ -2371,6 +2371,13 @@ block msg_extra_words()
 // A typed input slot refused the input's class (docs/01 chapter 14); the
 // machine names what it takes.
 block msg_wrong_class()
+    // A line of nothing but the slot (DIAL 42) names no machine.
+    if noun is nothing
+        if class_fault is 8
+            say "Eso solo funciona con un número."
+        else
+            say "Eso solo funciona con letras."
+        return 0
     if class_fault is 8
         say "${The noun} solo acepta números."
     else
@@ -2385,6 +2392,9 @@ block yes_no()
     while true
         let term = read_input
         let c = text_char(0)
+        // The answer overwrote the command; its input slot stays readable.
+        if any_slot_memory is 1
+            slot_back
         if c is 115
             return 1
         if c is 83

@@ -162,7 +162,7 @@ INTRINSICS = frozenset({
     # grammar needs a table, docs/01 chapter 14): the packs and the matcher
     # guard on it, so a game whose verbs all fit the flag model folds the whole
     # table path away and its story file is byte-identical.
-    "any_tables", "any_typed_slots",
+    "any_tables", "any_typed_slots", "any_slot_memory",
     # any_swap is the compile-time flag for the reversed prepositional line
     # (`fill noun with noun reverse`, the pour phrasing): 1 if any flag-model
     # verb carries one. The packs guard the summary-bit decode and the
@@ -308,7 +308,7 @@ INTRINSICS = frozenset({
     # text_addr gives the text buffer, and retokenize re-runs the tokenizer over
     # it, so a pack can rewrite the typed text and re-analyze (the Spanish
     # infinitive retry: "comer" -> "come").
-    "parse_addr", "oops_addr", "ask_addr", "text_addr", "retokenize",
+    "parse_addr", "oops_addr", "ask_addr", "slot_addr", "text_addr", "retokenize",
     # object_count gives the number of declared objects, so the debug granule can
     # scan every object by number (not just those in scope).
     "object_count",
@@ -1365,6 +1365,10 @@ def _intrinsic(rt, ctx, call: ast.Call, dest):
         # ask_addr(): the address of the text-buffer backup the disambiguation
         # ask uses to keep the command while the answer claims the live buffer.
         _place(rt, Const(storyfile.ASK_TEXT_ADDR), dest)
+    elif name == "slot_addr":
+        # slot_addr(): the address of the kept input slot (slot_keep), which
+        # exists only where any_slot_memory is 1.
+        _place(rt, Const(storyfile.SLOT_KEEP_ADDR), dest)
     elif name == "object_count":
         # object_count(): how many objects the program declares (1..N), so the
         # debug granule can scan them all by number (the parser reaches only those
@@ -1762,6 +1766,10 @@ def _intrinsic(rt, ctx, call: ast.Call, dest):
         # branch and slot_class_ok fold away in every other game and the
         # story file does not grow by a byte.
         _place(rt, Const(_any_typed_slots(ctx)), dest)
+    elif name == "any_slot_memory":
+        # any_slot_memory(): 1 when a handler reads words the player typed
+        # into a slot, so they are kept for AGAIN and across a yes_no.
+        _place(rt, Const(_any_slot_memory(ctx.world)), dest)
     elif name == "any_swap":
         _place(rt, Const(_any_swap(ctx)), dest)
     elif name == "dir_name":
@@ -3446,6 +3454,22 @@ def _any_typed_slots(ctx) -> int:
     return 0
 
 
+def _any_slot_memory(world) -> int:
+    """1 when any grammar line hands its handler words as the player typed
+    them: a typed input slot, or a `text` slot (GO TO a room, FIND, CONSULT,
+    a game's own). ASK's two lines do not count: every game has them, and the
+    conversation layer replays a subject on its own."""
+    for verb in world.verbs:
+        for line in verb.grammar:
+            for it in line.items:
+                if isinstance(it, ast.Slot) and (
+                        it.kind in ("letters", "number", "anychar")
+                        or (it.kind == "text"
+                            and line.action not in ("ask", "ask_for"))):
+                    return 1
+    return 0
+
+
 def _carry_limit(ctx) -> int:
     """The game's carry limit (constant item_cap = N), or 0 for none."""
     c = ctx.world.constants.get("item_cap")
@@ -4806,6 +4830,8 @@ def _static_value(ctx, expr):
         return _any_owner_index(ctx)
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_typed_slots":
         return _any_typed_slots(ctx)
+    if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_slot_memory":
+        return _any_slot_memory(ctx.world)
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_tables":
         return _any_tables(ctx)
     if isinstance(expr, ast.Call) and not expr.args and expr.name == "any_swap":

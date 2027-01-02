@@ -220,7 +220,7 @@ CEILINGS = {
     "features/press-any-key.storyarc": 19964,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/shiftable.storyarc": 19460,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/enhance-redefine.storyarc": 19820,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
-    "features/consult-about.storyarc": 19976,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/consult-about.storyarc": 20580,  # 2027-01-02 repriced (+604): what was typed into an input slot is kept for AGAIN and across a yes_no
     "features/session-verbs.storyarc": 19532,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/vary.storyarc": 21484,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/foresight.storyarc": 21136,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
@@ -249,12 +249,12 @@ CEILINGS = {
     "features/components.storyarc": 19444,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "granules/whistle.storyarc": 18824,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "granules/lighttopology.storyarc": 20992,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
-    "features/pathfinding.storyarc": 21816,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/pathfinding.storyarc": 22420,  # 2027-01-02 repriced (+604): what was typed into an input slot is kept for AGAIN and across a yes_no
     "features/perform.storyarc": 19144,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/grains.storyarc": 18932,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/handlers.storyarc": 20344,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/first-person.storyarc": 20144,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
-    "features/word-lists.storyarc": 19576,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/word-lists.storyarc": 20180,  # 2027-01-02 repriced (+604): what was typed into an input slot is kept for AGAIN and across a yes_no
     "features/grammar-bind.storyarc": 19920,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/grammar.storyarc": 19248,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/introproperty.storyarc": 20964,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
@@ -270,11 +270,11 @@ CEILINGS = {
     "features/vehicles.storyarc": 21012,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/success.storyarc": 19988,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "features/edible.storyarc": 19636,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
-    "features/text-slot.storyarc": 20180,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "features/text-slot.storyarc": 20832,  # 2027-01-02 repriced (+652): what was typed into an input slot is kept for AGAIN and across a yes_no
     "granules/carryweight.storyarc": 19800,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "granules/ambience.storyarc": 21052,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "granules/conversations.storyarc": 21016,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
-    "granules/extended-verbs.storyarc": 22176,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
+    "granules/extended-verbs.storyarc": 22780,  # 2027-01-02 repriced (+604): what was typed into an input slot is kept for AGAIN and across a yes_no
     "granules/infocom-interrogation.storyarc": 22432,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "granules/quotes.storyarc": 19204,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
     "granules/take-all.storyarc": 21804,  # 2026-12-31 repriced (+48): yes_no asks again until the answer is yes or no
