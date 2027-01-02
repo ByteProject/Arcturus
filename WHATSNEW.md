@@ -1,53 +1,49 @@
 # What's new in Arcturus, and the feature roadmap
 
 The most significant recent additions and achievements, newest work
-first. The five most recent entries are kept here; history beyond that
-lives in the commit log. The feature roadmap follows below.
+first, with a breaking change always at the top. Five entries are kept
+here; history beyond that lives in the commit log. The feature roadmap
+follows below.
 
 ## What's new
 
-- **Each body its own ways: `as player`.** In a maniacswap game, a
-  handler on a character answers for what is done to it; what a body
-  does while you drive it is now written on the body: `on jump as
-  player`, `on take as player`. It runs only while that character is
-  you, so BECOME switches the behavior with the body, and it runs
-  first, so a body's limits ("you won't lift anything that heavy") gate
-  everything after them. Games without it compile byte for byte as
-  before (arcc 2.36.0, Cosmos 1.51.0).
-- **Computed values: a number or an object can be a block.** A property
-  that was text-only when computed now takes a block returning a number
-  or an object, decided when it is read: `reading block` with `return 3`
-  in a storm, `return 9` otherwise, while every other gauge keeps its
-  plain `reading 7`. Once any object declares a property as a block, that
-  property is computed everywhere, at about 3 bytes per read site; every
-  other property costs nothing. A property declared only as a block takes
-  its type from its returns (arcc 2.35.0).
-- **Lists for every verb, and the lid stops the hand.** TAKE APPLE AND
-  KEY is now one command with two items, swept and labeled exactly like
-  PUT KEY AND APPLE IN VITRINE ("apple: You take the apple with you."),
-  no paragraph break between them, stopping at the first refusal; a
-  verb after "and" still chains. And a shut lid now stops every touching
-  action, not only TAKE: a closed clear vitrine shows its lantern and
-  SWITCH ON answers "You'll have to open the vitrine first."; EXAMINE
-  still looks. Container games reprice; games without an openable
-  container are byte-identical on the gate (arcc 2.30.0, Cosmos 1.49.0).
-- **A performed direction rides `way` for any action.** The vehicle
-  redirect, "while aboard, a bare direction means driving", is one
-  handler: `on go` with `perform("drive", cart, way)`. The direction
-  used to ride `way` only for go and was cleared for every other
-  action; now a direction-typed argument reaches `way` whatever the
-  action, the object staying the noun, so a verb with a `direction`
-  grammar line receives a performed direction exactly as a typed one.
-  Games without such a perform compile byte for byte as before (arcc
-  2.29.0, Cosmos 1.48.0).
-- **The game's own say in a tie: `prefer`.** Three coins answer to
-  "coin", and PAY COIN asked which although the story knew the fare
-  was the florin. A game now overrides the `prefer` seam, a block the
-  matcher asks once per tied candidate with `action` already set:
-  answer true for the one the story means and it is bound silently,
-  after a typed trigger and before the held tiebreak. None or several
-  preferred leave the question as it was. Games that leave the seam
-  alone compile byte for byte as before (arcc 2.28.0, Cosmos 1.47.0).
+- **BREAKING: the player gets in or on only what is `occupiable`.** Until
+  now every container could be entered and every supporter sat on, the
+  coffee tin and the bookshelf included. Now a chair, a bed, a boat, or a
+  wardrobe says so with one word, `occupiable`, on the thing or on its
+  kind. **What to do in an existing game:** add `occupiable` to everything
+  the player should get in or on; without it, SIT ON ARMCHAIR answers
+  "You can't get on the armchair." An `on enter` written only to keep the
+  player out can go. A story's own `move player to` and `teleport` work
+  as before. The compiler notes a holder whose handlers wait for a player
+  who can no longer get in; a plain chair gets no note, so look through
+  your containers and supporters. Games where nobody gets in or on
+  anything lose up to 1,000 bytes (arcc 2.47.0, Cosmos 1.60.0; handbook
+  chapter 6).
+- **Questions and typed input.** `yes_no` asks the player a question and
+  insists on an answer: `if yes_no` after the question, asked again until
+  it is a yes or a no. What the player types into a `number`, `letters`,
+  or `anychar` slot now stays with the command, so AGAIN dials the same
+  number again. And `perform` refuses a number where an object belongs,
+  which used to end the story (arcc 2.48.0 to 2.49.0, Cosmos 1.61.0 to
+  1.62.0; chapters 14 and 15).
+- **Rules for what the player does: `as player`, in any game.**
+  `on take as player` stands free and runs before the thing's, the room's,
+  and the story's own handlers, which is what a tutorial needs: `on other
+  as player` catches everything the player tries. In a maniacswap game the
+  same words on a character give each body its own ways (arcc 2.36.0 to
+  2.46.1, Cosmos 1.51.0 to 1.59.3; chapter 13).
+- **The room description has a fixed order.** First the room, then what
+  stands on and in the scenery, then the things with a paragraph of their
+  own, then the sentence that lists the rest, and the characters last. An
+  `intro` on a thing in or on something else is now told as well (arcc
+  2.43.0 to 2.45.0, Cosmos 1.57.0 to 1.59.0; chapter 7).
+- **Seen from elsewhere: `untouchable from` and `adjacent to`.** A thing,
+  a whole holder, or a room names the places it can be seen from: the
+  workshop below the gallery is in view and out of reach, and the shelf in
+  the hatch can be reached from both rooms. The refused touch speaks a
+  sentence of your own (arcc 2.41.0, Cosmos 1.55.0; chapter 7).
+
 ## Feature roadmap
 
 Considered and coming, in no particular order; each lands the Arcturus

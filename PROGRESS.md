@@ -6,19 +6,13 @@ tracks status against it and records decisions made during implementation.
 
 How this project is governed, so the log reads in context: every design,
 naming, wording, and scope decision in Arcturus is made by Stefan Vogt.
-AI is used as the implementing engineer under those rulings, on a standing
-mandate for the adopter support queue (diagnose against invented content,
-fix, test, ship) and on explicit instruction for everything else; design
-questions end in a discussion and wait for Stefan's ruling before a line
-of code moves. Entries below record both the rulings, in Stefan's voice
+AI is used as an assistant for coding and various other tasks, under those
+rulings: design questions end in a discussion and wait for Stefan's ruling
+before a line of code moves. Entries below record both the rulings, in Stefan's voice
 where possible, and the engineering that followed them. Where an entry
 names a decision, it is his.
 
-Last updated: 2026-07-18.
-
-Model handover: `HANDOVER.md` (repo root) is a holistic orientation written at
-the switch to Anthropic's Fable model, with an assessment task to run before B8.
-Read it alongside this log.
+Last updated: 2027-01-02.
 
 >>> B8 DAY-TWO HANDOVER CHECKPOINT (2026-07-03, written for compaction) <<<
 
