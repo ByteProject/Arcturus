@@ -20,18 +20,18 @@ Arcturus itself. The full project and its documentation live at
 - A TextMate grammar for Arcturus source: comments, strings with `${...}`
   interpolation, articles and escapes, numbers, UUID literals, declaration heads
   (`game`, `room`, `thing`, `kind`, `verb`, `block`, `topic`), the three `summon`
-  forms, the standard Cosmos vocabulary (kinds such as `container` and `person`,
-  attributes such as `wearable` and `openable`, properties such as `desc` and
-  `intro`), the conversation sugar (`topic`, `you`, `reply`, `reveal`, `hide`),
+  forms, the standard Cosmos vocabulary (kinds such as `container` and `character`,
+  attributes such as `wearable` and `occupiable`, properties such as `desc` and
+  `appearance`, the directions), the conversation sugar (`topic`, `you`, `reply`, `reveal`, `hide`),
   keywords, operators, and built-in references.
 - A language configuration: the `//` line comment, bracket matching, and
   indentation rules for the indentation-based block structure.
 
 It activates for the three Arcturus source extensions:
 
-- `.storyarc` — a story (an Arcturus game).
-- `.prelude` — a Cosmos library file.
-- `.granule` — an Arcturus extension.
+- `.storyarc`: a story (an Arcturus game).
+- `.prelude`: a Cosmos library file.
+- `.granule`: an Arcturus extension.
 
 ## Installing
 
@@ -48,6 +48,9 @@ of two ways:
 
 This works the same on macOS, Windows, and Linux. After installing, open any
 `.storyarc`, `.prelude`, or `.granule` file and highlighting is active.
+
+An extension installed from a file does not update itself. When a new version
+appears here, install it the same way; it replaces the old one.
 
 To rebuild the `.vsix` from source after editing the grammar, run
 `python3 tools/build_vsix.py` from the repository root.

@@ -28,7 +28,8 @@
     "zcolor" "par" "to" "from" "award" "you" "reply" "reveal"
     "hide" "grains" "ranks" "ambience" "matrix" "catalog" "game" "list"
     "start"
-    "is" "not" "and" "or" "holds" "in" "within" "of" "mod"))
+    "is" "not" "and" "or" "holds" "in" "into" "within" "of" "mod"
+    "each_turn" "anywhere" "silence"))
 
 ; Standard Cosmos boolean attributes (docs/01 chapter 5).
 ((identifier) @attribute
@@ -37,7 +38,7 @@
     "edible" "named" "switchable" "binary" "active" "glow" "openable"
     "occupiable" "open" "lockable" "locked" "visited" "clear" "seen" "moved" "animate"
     "an" "feminine" "neutral" "pluribus" "beyond" "scored" "component"
-    "shiftable" "restless"))
+    "shiftable" "restless" "exposed" "npc" "opens_doors" "playable"))
 
 ; Standard value properties, game metadata, and topic modifiers.
 ((identifier) @property
@@ -46,14 +47,15 @@
     "indefinite" "tag" "arc_image" "title" "headline" "author" "copyright"
     "release" "serial" "UUID" "scoring" "banner" "once" "idle" "about"
     "order" "at" "percent" "points" "meta" "timers" "weight" "item_cap"
-    "untouchable" "adjacent"))
+    "untouchable" "adjacent" "needs_light" "patrol" "territory" "pursue"))
 
 ; Builtin references (docs/01 chapter 2).
 ((identifier) @variable.special
   (#any-of? @variable.special
     "self" "player" "here" "noun" "second" "turns" "score" "max_score"
     "way" "grain" "refused" "ambience_rate" "action" "verb_trigger"
-    "meta_turn" "carry_limit" "carry_weight"))
+    "meta_turn" "carry_limit" "carry_weight" "notify" "ordered"
+    "ordered_noun" "light_default"))
 
 ; Language constants.
 ((identifier) @constant
@@ -69,7 +71,9 @@
     "press_any_key" "yes_no" "action_id" "clear_screen" "screen_width"
     "screen_height" "print_banner" "status_bar" "confirm_quit" "do_quit"
     "do_restart" "do_save" "do_restore" "list_contents" "reveal_contents"
-    "content_listable" "quote_line" "quote_done" "say_weight"))
+    "content_listable" "quote_line" "quote_done" "say_weight"
+    "describe_room" "object_count" "in_scope" "see_into" "is_lit"
+    "light_level"))
 
 ; Standard kinds and grammar-line slots.
 ((identifier) @type
@@ -87,7 +91,49 @@
 ((identifier) @constant
   (#any-of? @constant
     "north" "south" "east" "west" "northeast" "northwest" "southeast"
-    "southwest" "up" "down" "out"))
+    "southwest" "up" "down" "out" "fore" "aft" "port" "starboard"))
+
+; ---- words that are syntax in one position only --------------------------
+; Ordinary names everywhere else (a thing named `row`, a variable `first`),
+; so each is matched together with its neighbor. The neighbor's capture
+; carries its own color (keyword.of reads as keyword), so it keeps it.
+
+; on take as player (docs/01 chapter 11).
+((identifier) @keyword . (player_augmentation)
+  (#eq? @keyword "as"))
+
+; on each_turn first, after 6 turns first do x (docs/01 chapter 16).
+((identifier) @keyword.clock . (identifier) @keyword
+  (#any-of? @keyword.clock "each_turn" "turns")
+  (#eq? @keyword "first"))
+
+; on other, on after other, on go other (docs/01 chapters 8 and 11).
+((identifier) @keyword.event . (identifier) @keyword
+  (#any-of? @keyword.event "on" "after")
+  (#eq? @keyword "other"))
+((identifier) @function . (identifier) @keyword
+  (#eq? @function "go")
+  (#eq? @keyword "other"))
+
+; requires noun carried (docs/01 chapter 12).
+((identifier) @variable.special.slot . (identifier) @type
+  (#any-of? @variable.special.slot "noun" "second")
+  (#eq? @type "carried"))
+
+; matrix costs 3 by 3 of byte, and its seed rows (docs/01 chapter 2).
+((number) . (identifier) @keyword . (number)
+  (#eq? @keyword "by"))
+((identifier) @keyword.of . (identifier) @type
+  (#eq? @keyword.of "of")
+  (#any-of? @type "object" "byte"))
+((identifier) @keyword . (number)
+  (#eq? @keyword "row"))
+
+; light 1 (summon.lighttopology), body henrik (the game block).
+((identifier) @property . (number)
+  (#eq? @property "light"))
+((identifier) @property . (identifier)
+  (#eq? @property "body"))
 
 ; ---- tokens --------------------------------------------------------------
 

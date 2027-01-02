@@ -7,6 +7,9 @@
       "include": "#comments"
     },
     {
+      "include": "#contextual"
+    },
+    {
       "include": "#declarations"
     },
     {
@@ -35,6 +38,9 @@
     },
     {
       "include": "#keywords"
+    },
+    {
+      "include": "#directions"
     },
     {
       "include": "#services"
@@ -143,7 +149,7 @@
           }
         },
         {
-          "match": "^\\s*(game|verb|grains|ranks|ambience)\\b",
+          "match": "^\\s*(game|verb|grains|ambience)\\b",
           "captures": {
             "1": {
               "name": "keyword.declaration.storyarc"
@@ -152,7 +158,7 @@
         },
         {
           "comment": "Language-layer declarations: words the parser reads (docs/01 chapters 14 and 21).",
-          "match": "^\\s*(direction|particle|pronoun|chain|noise|fold|all|language|catalog)\\b",
+          "match": "^\\s*(direction|particle|pronoun|chain|noise|fold|all|language)\\b",
           "captures": {
             "1": {
               "name": "keyword.declaration.storyarc"
@@ -197,7 +203,7 @@
         },
         {
           "comment": "catalog/matrix <name>: the declaration head and its name.",
-          "match": "^\\s*(catalog|matrix|ranks)\\s+([A-Za-z][A-Za-z0-9_]*)?",
+          "match": "^\\s*(catalog|matrix|ranks)\\b(?:\\s+([A-Za-z][A-Za-z0-9_]*))?",
           "captures": {
             "1": {
               "name": "keyword.declaration.storyarc"
@@ -272,19 +278,179 @@
       "name": "constant.numeric.storyarc",
       "match": "\\b-?[0-9]+(\\.[0-9])?\\b"
     },
+    "contextual": {
+      "comment": "Words that are syntax in one position only and ordinary names everywhere else (first, other, light, body, row). Each is matched with its surroundings, so a thing named `row` keeps its plain look.",
+      "patterns": [
+        {
+          "comment": "The possession guard: on take as player (docs/01 chapter 11).",
+          "match": "\\b(as)\\s+(player)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.storyarc"
+            },
+            "2": {
+              "name": "variable.language.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "The turn clock at the top of the turn: on each_turn first, after 6 turns first do x (docs/01 chapter 16).",
+          "match": "\\b(each_turn|turns)\\s+(first)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.storyarc"
+            },
+            "2": {
+              "name": "keyword.control.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "The catch-all event and the blocked direction: on other, on after other, on go other (docs/01 chapters 8 and 11).",
+          "match": "^\\s*(on)\\s+(?:(after)\\s+)?(?:(go)\\s+)?(other)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.storyarc"
+            },
+            "2": {
+              "name": "keyword.control.storyarc"
+            },
+            "4": {
+              "name": "keyword.control.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "stop all timers (docs/01 chapter 16).",
+          "match": "\\b(stop)\\s+(all)\\s+(timers)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.storyarc"
+            },
+            "2": {
+              "name": "keyword.control.storyarc"
+            },
+            "3": {
+              "name": "keyword.control.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "The silent variant of a vary, alone on its line (docs/01 chapter 15).",
+          "match": "^\\s*(silence)\\s*(?=$|//)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.statement.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "What a verb requires of its nouns: requires noun carried, requires give second animate (docs/01 chapter 12).",
+          "match": "^\\s*(requires)\\s+(?:([A-Za-z][A-Za-z0-9_]*)\\s+)?(noun|second)\\s+([A-Za-z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "support.type.slot.storyarc"
+            },
+            "2": {
+              "name": "entity.name.function.storyarc"
+            },
+            "3": {
+              "name": "variable.language.storyarc"
+            },
+            "4": {
+              "name": "support.class.kind.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "A matrix head: matrix costs 3 by 3 of byte, matrix notes capacity 10 of object (docs/01 chapter 2).",
+          "match": "^\\s*(matrix)\\s+([A-Za-z][A-Za-z0-9_]*)\\s+(?:(capacity)\\s+)?([0-9]+)(?:\\s+(by)\\s+([0-9]+))?(?:\\s+(of)\\s+(object|byte|number|direction))?",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.storyarc"
+            },
+            "2": {
+              "name": "entity.name.type.storyarc"
+            },
+            "3": {
+              "name": "keyword.control.storyarc"
+            },
+            "4": {
+              "name": "constant.numeric.storyarc"
+            },
+            "5": {
+              "name": "keyword.operator.word.storyarc"
+            },
+            "6": {
+              "name": "constant.numeric.storyarc"
+            },
+            "7": {
+              "name": "keyword.operator.word.storyarc"
+            },
+            "8": {
+              "name": "storage.type.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "A seed row of a two-dimensional matrix.",
+          "match": "^\\s*(row)(?=\\s+[^\\s=])",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "A named word list at file level or in a block: list pronoms = se, lui (docs/01 appendix D).",
+          "match": "^\\s*(list)\\s+([A-Za-z][A-Za-z0-9_]*)\\s*(?==)",
+          "captures": {
+            "1": {
+              "name": "storage.type.storyarc"
+            },
+            "2": {
+              "name": "entity.name.type.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "The body the player starts in, a line of the game block (docs/01 chapter 4).",
+          "match": "^\\s*(body)\\s+(?=[A-Za-z][A-Za-z0-9_]*\\s*(?:$|//))",
+          "captures": {
+            "1": {
+              "name": "support.type.metadata.storyarc"
+            }
+          }
+        },
+        {
+          "comment": "A light level (summon.lighttopology): light 1.",
+          "match": "^\\s*(light)(?=\\s+[0-9])",
+          "captures": {
+            "1": {
+              "name": "support.type.property.storyarc"
+            }
+          }
+        }
+      ]
+    },
+    "directions": {
+      "comment": "The directions, so exits read at a glance. `in` stays the operator it usually is. The last four are the nautical granule's.",
+      "name": "constant.language.direction.storyarc",
+      "match": "\\b(north|south|east|west|northeast|northwest|southeast|southwest|up|down|out|fore|aft|port|starboard)\\b"
+    },
     "constants": {
       "name": "constant.language.storyarc",
       "match": "\\b(true|false|nothing|no_weight)\\b"
     },
     "builtins": {
       "name": "variable.language.storyarc",
-      "match": "\\b(self|player|here|noun|second|turns|score|max_score|way|grain|refused|ambience_rate|action|verb_trigger|meta_turn|carry_limit|carry_weight)\\b"
+      "match": "\\b(self|player|here|noun|second|turns|score|max_score|way|grain|refused|ambience_rate|action|verb_trigger|meta_turn|carry_limit|carry_weight|notify|ordered|ordered_noun|light_default)\\b"
     },
     "kinds": {
       "patterns": [
         {
-          "comment": "Standard Cosmos kinds, highlighted only in kind position (after `of`).",
-          "match": "\\b(of)\\s+(thing|room|container|supporter|door|character)\\b",
+          "comment": "Standard Cosmos kinds, highlighted only in kind position (after `of`, `is` and `is not`).",
+          "match": "\\b(of|is|not)\\s+(thing|room|container|supporter|door|character)\\b",
           "captures": {
             "1": {
               "name": "keyword.operator.word.storyarc"
@@ -311,14 +477,14 @@
     "attributes": {
       "comment": "Standard Cosmos boolean attributes (docs/01 chapter 3).",
       "name": "support.type.attribute.storyarc",
-      "match": "\\b(fixed|scenery|hidden|concealed|wearable|worn|lit|edible|named|switchable|binary|active|glow|occupiable|openable|open|lockable|locked|visited|clear|seen|moved|animate|an|feminine|neutral|pluribus|beyond|scored|component|shiftable|restless)\\b"
+      "match": "\\b(fixed|scenery|hidden|concealed|wearable|worn|lit|edible|named|switchable|binary|active|glow|occupiable|openable|open|lockable|locked|visited|clear|seen|moved|animate|an|feminine|neutral|pluribus|beyond|scored|component|shiftable|restless|exposed|npc|opens_doors|playable)\\b"
     },
     "properties": {
       "comment": "Standard Cosmos value properties and the topic modifiers.",
       "patterns": [
         {
           "name": "support.type.property.storyarc",
-          "match": "\\b(name|desc|intro|appearance|words|capacity|spans|unseal_with|article|indefinite|tag|plural|arc_image|weight|item_cap|untouchable|adjacent)\\b"
+          "match": "\\b(name|desc|intro|appearance|words|capacity|spans|unseal_with|article|indefinite|tag|plural|arc_image|weight|item_cap|untouchable|adjacent|needs_light|patrol|territory|pursue)\\b"
         },
         {
           "comment": "Topic, ambience, and rank header modifiers (docs/01 chapters 19, 17, and 22).",
@@ -330,8 +496,23 @@
     "keywords": {
       "patterns": [
         {
+          "comment": "Dot-modifier chains, three scopes (Stefan's policy, 2026-07-04): the KEYWORD (say, zcolor, par), the MODIFIER chain (.par, .yellow, .font - one scope, dots included), and the trailing VALUE (the color word of a zcolor line). say.yellow.par, par.say, zcolor.font white all show three colors. show.<color> is the inline colored show (2026-07-29).",
+          "match": "\\b(zcolor|say|par|show)((?:\\.(?:font|background|statusline|input|default|black|red|green|yellow|blue|magenta|cyan|white|bold|italic|par|say))+)\\b(?:[ \\t]+(default|black|red|green|yellow|blue|magenta|cyan|white)\\b)?",
+          "captures": {
+            "1": {
+              "name": "keyword.other.statement.storyarc"
+            },
+            "2": {
+              "name": "storage.modifier.storyarc"
+            },
+            "3": {
+              "name": "support.constant.color.storyarc"
+            }
+          }
+        },
+        {
           "name": "keyword.control.storyarc",
-          "match": "\\b(if|else|while|for|each|switch|case|when|return|stop|continue|finish|death|alter|do|on|after|every|append|insert|clear|load|swapping|capacity|checked|vary|sequence|mutate|loop)\\b"
+          "match": "\\b(if|else|while|for|each|switch|case|when|return|stop|continue|finish|death|alter|do|on|after|every|append|insert|clear|load|swapping|capacity|checked|vary|sequence|mutate|loop|each_turn|anywhere)\\b"
         },
         {
           "name": "keyword.other.statement.storyarc",
@@ -352,21 +533,6 @@
             },
             "4": {
               "name": "entity.name.tag.pool.storyarc"
-            }
-          }
-        },
-        {
-          "comment": "Dot-modifier chains, three scopes (Stefan's policy, 2026-07-04): the KEYWORD (say, zcolor, par), the MODIFIER chain (.par, .yellow, .font - one scope, dots included), and the trailing VALUE (the color word of a zcolor line). say.yellow.par, par.say, zcolor.font white all show three colors. show.<color> is the inline colored show (2026-07-29).",
-          "match": "\\b(zcolor|say|par|show)((?:\\.(?:font|background|statusline|input|default|black|red|green|yellow|blue|magenta|cyan|white|par|say))+)\\b(?:[ \\t]+(default|black|red|green|yellow|blue|magenta|cyan|white)\\b)?",
-          "captures": {
-            "1": {
-              "name": "keyword.other.statement.storyarc"
-            },
-            "2": {
-              "name": "storage.modifier.storyarc"
-            },
-            "3": {
-              "name": "support.constant.color.storyarc"
             }
           }
         },
@@ -404,7 +570,7 @@
       "patterns": [
         {
           "name": "keyword.operator.word.storyarc",
-          "match": "\\b(is|not|and|or|holds|in|within|of|mod)\\b"
+          "match": "\\b(is|not|and|or|holds|in|into|within|of|mod)\\b"
         },
         {
           "name": "keyword.operator.storyarc",
@@ -415,7 +581,7 @@
     "services": {
       "comment": "The library services an author calls bare or tests with `is`: the cutscene trio (teleport/gain/convey), perform, the worn list, the sight-and-touch predicates. Curated, not exhaustive: the documented author surface only.",
       "name": "support.function.library.storyarc",
-      "match": "\\b(teleport|gain|convey|perform|swap|make_untouchable|make_adjacent|worn_count|list_worn|visible|reachable|calculate|entry|last|dice|position|quote_catalog|parent_of|name_contents|listable_count|press_any_key|yes_no|action_id|clear_screen|screen_width|screen_height|print_banner|status_bar|confirm_quit|do_quit|do_restart|do_save|do_restore|list_contents|reveal_contents|content_listable|quote_line|quote_done|say_weight)\\b"
+      "match": "\\b(teleport|gain|convey|perform|swap|make_untouchable|make_adjacent|worn_count|list_worn|visible|reachable|calculate|entry|last|dice|position|quote_catalog|parent_of|name_contents|listable_count|press_any_key|yes_no|action_id|clear_screen|screen_width|screen_height|print_banner|status_bar|confirm_quit|do_quit|do_restart|do_save|do_restore|list_contents|reveal_contents|content_listable|quote_line|quote_done|say_weight|describe_room|object_count|in_scope|see_into|is_lit|light_level)\\b"
     }
   }
 }
