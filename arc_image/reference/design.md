@@ -64,8 +64,8 @@ The ledger (band cost is uncompressed, 9-row / 12-row; RLE applies on top):
 
 | Target | Mode | Band (native px) | Color model | Cost 9/12 | Lives in | Terp |
 |---|---|---|---|---|---|---|
-| Amiga (OCS/ECS) | lowres 5 bitplanes | 320x72/96 | 32 of 4096 (4-bit guns) | 14.4K / 19.2K | chip RAM | Eris (plays) |
-| Atari ST(E) | low res 4 planes | 320x72/96 | 16 of 512 (STE: of 4096) | 11.5K / 15.4K | screen RAM | Eris (plays) |
+| Amiga (OCS/ECS) | lowres 5 bitplanes | 320x72/96 | 32 of 4096 (4-bit guns) | 14.4K / 19.2K | chip RAM | Eris (planned) |
+| Atari ST(E) | low res 4 planes | 320x72/96 | 16 of 512 (STE: of 4096) | 11.5K / 15.4K | screen RAM | Eris (planned) |
 | DOS | VGA/MCGA mode 13h | 320x72/96 | 256 of 262144 (6-bit DAC) | 23.0K / 30.7K | VRAM | planned |
 | C64 | multicolor bitmap | 160x72/96 (2:1 px) | fixed 16; 3 per 4x8 cell + 1 global | 3.6K / 4.8K | main RAM | planned |
 | C128 | VIC-IIe, the C64 model exactly | as C64 | as C64 | as C64 | as C64 | with C64 (a first-class machine of the family, not a footnote: it plays the C64 assets, and an interpreter spends the extra memory on the story, not the picture) |
