@@ -5560,9 +5560,27 @@ This is deliberate, and it matters for the retro targets: the interpreter learns
 the band size from the story, not by measuring a picture. It reserves the band
 and lays out the screen (and, on an 8-bit machine, its memory) before any
 picture is loaded, so nothing depends on a picture's pixel dimensions. The mode
-travels in the draw opcode itself. `arc_mode` must be `9` or `12`; omitted, it
+travels in the draw opcode itself. `arc_mode` is `9`, `12` or `0`; omitted, it
 defaults to `9` (Infocom mode). All of a game's pictures share the one mode, so
 author your art to match it.
+
+MODE 0 IS FOR MODERN SYSTEMS ONLY. If your pictures were not made for a band,
+a map, a photograph or a tall portrait for example, set the mode to 0:
+
+```
+constant arc_mode = 0    // the picture's own size; modern interpreters only
+```
+
+The interpreter then reads the size from each picture. It keeps the picture's
+proportions and leaves room for the text below. Your pictures can have any size,
+and they can differ from each other. Everything else in this chapter works the
+same: the `arc_image` property, pictures that change, the darkness picture.
+
+What you give up is the retro machines. Only modes 9 and 12 guarantee that your
+pictures can be carried from modern systems all the way down to every supported
+retro machine. A mode 0 game still runs on those machines, as a text game
+without pictures. An interpreter that does not know mode 0 also plays it as text.
+If you want pictures everywhere, choose 9 or 12.
 
 A modern interpreter integer-scales the picture to the window width, which keeps
 pixel art crisp at any font size; pixel art is the medium that looks best.

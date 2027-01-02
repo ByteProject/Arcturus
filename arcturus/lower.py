@@ -385,7 +385,8 @@ INTRINSICS = frozenset({
     # game; image_of reads a room's picture id (0 = none); pictures_available
     # reads the interpreter's picture-capability header bit at run time (0 on a
     # text-only interpreter); draw_image draws or clears the picture band;
-    # arc_mode is the game's picture mode (band height in text rows, 9 or 12),
+    # arc_mode is the game's picture mode (band height in text rows, 9 or 12,
+    # or 0 for the picture's own size on modern interpreters),
     # the default when the game does not set `constant arc_mode`.
     # arc_image_dark is the darkness picture (the game's constant, 0 when
     # undeclared); any_dark folds the darkness branch of the draw path away in
@@ -2971,8 +2972,9 @@ def _arc_mode(ctx) -> int:
     the default (9, Infocom, the Z-machine's own upper-third look). The mode
     travels in the draw_image opcode so the interpreter sizes the band from it
     WITHOUT loading the picture: an 8-bit target reserves the band and lays out
-    memory in advance, never inferring the shape from pixel dimensions. sema
-    validates the constant is 9 or 12."""
+    memory in advance, never inferring the shape from pixel dimensions. Mode 0
+    is the one exception: no fixed band, a modern interpreter reads the size
+    from the picture itself. sema validates the constant is 0, 9 or 12."""
     c = ctx.world.constants.get("arc_mode")
     if c is not None and isinstance(c.value, ast.Number):
         return c.value.value

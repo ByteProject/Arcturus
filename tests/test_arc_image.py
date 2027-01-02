@@ -183,6 +183,32 @@ def test_arc_mode_flows_to_the_opcode():
     assert vm.screen.image == (1, 12)
 
 
+def test_arc_mode_zero_is_the_pictures_own_size():
+    # Mode 0 (docs/08 point 2a): no fixed band, a modern interpreter reads the
+    # size from the picture. The 0 goes out with the draw, and on an
+    # interpreter without pictures the game never draws at all.
+    from actaea.io import CaptureIO
+    from actaea.loader import load
+    from actaea.vm import VM
+
+    class PicIO(CaptureIO):
+        supports_pictures = True
+
+    data = _compile("constant arc_mode = 0\n" + IMG)
+    vm = VM(load(data), PicIO(script=["quit", "y"]))
+    vm.run(max_steps=2_000_000)
+    assert vm.screen.image == (1, 0)
+    vm = VM(load(data), CaptureIO(script=["quit", "y"]))
+    vm.run(max_steps=2_000_000)
+    assert vm.screen.image is None
+
+
+def test_arc_mode_zero_costs_nothing():
+    # Only the number in the opcode differs from a band mode.
+    assert len(_compile("constant arc_mode = 0\n" + IMG)) == \
+        len(_compile("constant arc_mode = 12\n" + IMG))
+
+
 def test_arc_mode_must_be_a_valid_mode():
     from arcturus.errors import ArcError
     with pytest.raises(ArcError, match="arc_mode must be 9"):

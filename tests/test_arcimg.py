@@ -582,3 +582,17 @@ def test_convert_refuses_another_size_and_names_both(tmp_path, capsys):
     assert got.err.count("1.png") == 1
     assert "pictures need" not in got.out
     assert not list((tmp_path / "c64").glob("*.C64"))
+
+
+def test_pack_says_what_a_free_shape_needs(tmp_path, capsys):
+    art = tmp_path / "art"
+    art.mkdir()
+    _make_png(str(art / "1.png"), 640, 400)
+    out = tmp_path / "g.blorb"
+    assert arcimg.main(["pack", str(art), "-o", str(out)]) == 0
+    got = capsys.readouterr().out
+    assert "1.png is 640x400, not a band shape; it needs arc_mode = 0" in got
+    data = out.read_bytes()
+    assert (art / "1.png").read_bytes() in data         # packed unchanged
+    at = data.index(b"ARCI")
+    assert data[at + 9] == 0                            # no band declared

@@ -13276,3 +13276,17 @@ machines, so that is where the author hears about the band. Every run now
 ends with the mode the game has to use, arc_mode 9 for 320x72 and 12 for
 320x96, and the refusal of any other size names both. It is a message and
 not a stop, because convert sees the pictures and never the game.
+
+## Mode 0: a picture in its own size, for modern games (arcc 2.50.0, arcimg 2.3.3, 2027-01-02)
+
+Asked for from outside as a band size of -1. STEFAN'S DESIGN, after
+turning that shape down and having the retro interpreters run instead of
+read: a game for modern systems may name a picture and let the interpreter
+read its size, with `constant arc_mode = 0`. Only 9 and 12 carry pictures
+from modern systems down to every supported retro machine, and the
+documents say so. Nothing is gated on the retro side because nothing can
+arrive there: `arcimg convert` takes only the two band sizes, so a retro
+disk of a mode 0 game is a text game. Run on the simulators of all four
+picture interpreters, none of which changes. HIS RULING on the height: a
+picture takes up to two thirds of the window; at least 8 lines of text
+always stay. Specified in docs/08 point 2a. Actaea and Proteus follow.

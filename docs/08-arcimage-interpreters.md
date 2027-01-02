@@ -120,10 +120,16 @@ arc_image plays it unchanged as text. Here is the whole contract.
      numbered image-id for this platform (the file naming is per target,
      part C). id 0 means CLEAR the band.
    - `mode` tells you how tall the band is, and it is the authority on
-     that. There are two, named after where they come from:
+     that. There are two band modes, named after where they come from,
+     and mode 0, which has no fixed band:
 
          mode 9    Arthur mode    9 text rows, 72 pixels tall
          mode 12   DAAD mode     12 text rows, 96 pixels tall
+         mode 0    picture size   modern interpreters only (point 2a)
+
+     Modes 9 and 12 are the portable ones. Only they guarantee that a
+     game's pictures can be carried from a modern system all the way down
+     to every supported retro machine.
 
      Infocom's Arthur put its pictures in the shallower band across the
      top third of the screen; the DAAD games used the deeper one across
@@ -131,8 +137,8 @@ arc_image plays it unchanged as text. Here is the whole contract.
      the machine's own pixels, which is why both numbers land on whole
      text rows and the text below always sits flush.
 
-     Size your screen from this operand alone. Never measure a picture to
-     decide your layout: on an 8-bit machine you have to lay out the
+     In modes 9 and 12, size your screen from this operand alone. Never
+     measure a picture to decide your layout: on an 8-bit machine you have to lay out the
      screen, and often your memory, before a picture is anywhere near
      loaded. In practice a game keeps one mode from beginning to end, but
      honour the operand on every call rather than assuming.
@@ -144,16 +150,59 @@ arc_image plays it unchanged as text. Here is the whole contract.
      Decode them generically and the widths never concern you. For your
      own tables: the image id is a WORD by format (the .arc header stores
      it as one, part B), so do not build byte-wide id tables; the mode
-     fits a byte by design, and its values are 9 and 12.
+     fits a byte by design, and its values are 9, 12 and 0.
+
+2a. MODE 0, THE PICTURE'S OWN SIZE. Mode 0 is for games that are written
+   for modern systems only and whose pictures were not made for a band: a
+   map, a photograph, a tall portrait, a painting of any shape. The game
+   names the picture, and the interpreter reads the size from the picture
+   file.
+
+   Mode 0 is a choice for the whole game, like 9 and 12. A game that wants
+   its pictures on retro machines uses 9 or 12.
+
+   WHAT A MODERN INTERPRETER DOES. "Modern" here means an interpreter that
+   reads the original pictures from a Blorb or a directory and can scale
+   them.
+
+   - Read the width and height from the picture, and keep its proportions.
+     Never stretch it and never cut anything off.
+   - Limit its height. A picture takes at most two thirds of the window's
+     height, and at least 8 lines of text stay visible below the status
+     line. Where the two disagree, in a small window or with a large font,
+     the 8 lines win. A picture that would be taller is scaled down as a
+     whole.
+   - Work the size out again when the window changes.
+   - Pictures in one game may differ in size, so the space they take may
+     change from one picture to the next. The rules for a band that appears
+     or changes (point 3) apply each time: no unread line is lost, and no
+     text is covered.
+   - Everything else is as in modes 9 and 12. The picture stays until the
+     next draw, id 0 takes it down, and an id you cannot resolve is ignored.
+
+   Mode 0 is optional. An interpreter that only knows the two bands treats
+   a mode 0 draw as a clear: it takes the current picture down and shows
+   nothing, and the game plays on as text.
+
+   WHAT A RETRO INTERPRETER DOES. Nothing. There is no case to handle and
+   no code to add. A picture that does not have a band size cannot be
+   converted for a retro machine (`arcimg convert` refuses it), so a retro
+   disk of a mode 0 game holds no pictures and is built as a text game. The
+   capability bit stays clear, and the draw is never reached.
+
+   One rule follows for anyone writing a retro interpreter or a disk
+   builder: take the band's height from the converted picture files, which
+   carry 9 or 12 in their header (part B), and never calculate it from the
+   operand of a draw.
 
 3. THE BAND. On a fixed-screen interpreter (the retro machines, and any
    modern one that models the classic Z-machine screen) the picture
    occupies the top of the screen; the interpreter's text screen model
    (including the Z-machine upper window and status line) lives strictly
-   below it. Both modes must work. The band persists across turns until the
-   next draw_image call replaces or clears it; the story's library already
-   deduplicates (a re-LOOK issues no draw), so the interpreter needs no
-   redraw caching of its own.
+   below it. Modes 9 and 12 must both work. The band persists across turns
+   until the next draw_image call replaces or clears it; the story's library
+   already deduplicates (a re-LOOK issues no draw), so the interpreter needs
+   no redraw caching of its own.
 
    TWO PROFILES, ONE INVARIANT. The invariant behind everything below
    is that the player never loses unread text and a picture never
@@ -213,16 +262,17 @@ arc_image plays it unchanged as text. Here is the whole contract.
    these presentations are fully conformant, and a game must not
    assume any of them. Clears happen in ordinary play (a room without
    a picture in a game whose other rooms have them). Note that the
-   library sends the game's real mode even on a clear call, so a clear
-   still tells you the band's shape.
+   library sends the game's real mode even on a clear call, so in modes 9
+   and 12 a clear still tells you the band's shape.
 
    ON A MODERN INTERPRETER, PRESENTATION IS YOURS. The fixed band is only
    binding where a fixed screen makes it so. If you are not tied to a cell
    grid, show the picture however suits your interpreter: scrolled inline
    with the prose so earlier scenes stay visible above, in a resizable
    panel, faded between scenes. Keep three things and the rest is up to
-   you. Hold the mode's aspect (mode x 8 rows across the width; scale as
-   much as you like, just do not stretch it out of shape). Keep each
+   you. Hold the mode's aspect (mode x 8 rows across the width, or the
+   picture's own in mode 0; scale as much as you like, just do not stretch
+   it out of shape). Keep each
    picture tied to the moment it was drawn. And let id 0 take the current
    picture down. That freedom is on purpose, so the same stream of
    draw_image calls can drive a pinned band on an 8-bit machine and a
@@ -313,10 +363,12 @@ tool embeds a zblorb (or a story plus its pictures Blorb) into one
 self-contained HTML page, band and all. Nothing in this chapter
 changes for it; it consumes exactly the contract above.
 
-One note on picture size. The masters do not have to be 320 wide. Any
+One note on picture size. In modes 9 and 12 the masters do not have to be
+320 wide. Any
 size works as long as it keeps the band's aspect (40:9 for mode 9, 10:3
 for mode 12), and you scale it to your band. 320 is simply the
-resolution the retro conversions are derived from, not a limit.
+resolution the retro conversions are derived from, not a limit. In mode 0
+a picture may have any size and any shape (Part A, point 2a).
 
 THE DECLARATION CHUNK. arcimg adds one to every Blorb it writes. It says
 that this Blorb holds pictures for arc_image, and gives the version of the
@@ -325,7 +377,11 @@ pixels) or 12 lines (320x96 pixels).
 
     'ARCI'  length 2
     +0  1  extension version (currently 1)
-    +1  1  band mode: 9, 12, or 0 = not declared
+    +1  1  band mode: 9, 12, or 0 = no band height declared
+
+A 0 here does not by itself mean that the game draws in mode 0. It is also
+what a pack holds when its maker did not declare a band. The operand of the
+draw decides.
 
 A Blorb without this chunk holds no arc_image pictures, so treat it as
 the ordinary Blorb it is and play it the way you always have: no band,

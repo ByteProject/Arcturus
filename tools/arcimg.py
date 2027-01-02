@@ -82,7 +82,7 @@ import sys
 import zipfile
 import zlib
 
-__version__ = "2.3.2"
+__version__ = "2.3.3"
 
 # The build fingerprint, in the manner of arcc and actaea: __version__ names the
 # intended release, and __build__ is a short content hash the amalgamator bakes
@@ -5754,7 +5754,8 @@ def cmd_pack(args) -> int:
 
     # Validate every entry is a real PNG. Any size at a band mode's aspect
     # ratio is fine (high-resolution masters scale on the interpreter side);
-    # a shape that matches no mode gets a note (allowed, usually a mistake).
+    # a shape that matches no band is a mode 0 picture: packed as it is, with
+    # a note on what the game needs and where it shows.
     for iid in sorted(entries):
         dims = _entry_size(entries[iid])
         name = _entry_name(entries[iid], iid)
@@ -5762,9 +5763,9 @@ def cmd_pack(args) -> int:
             print(f"arcimg: {name} is not a valid PNG", file=sys.stderr)
             return 2
         if _mode_of(dims) is None and not _mode_aspect(dims):
-            print(f"arcimg: note: {name} is "
-                  f"{dims[0]}x{dims[1]}, neither a standard mode size "
-                  f"({_modes_str()}) nor a band aspect (40:9 or 10:3)")
+            print(f"arcimg: note: {name} is {dims[0]}x{dims[1]}, not a band "
+                  f"shape; it needs arc_mode = 0 in the game and shows on "
+                  f"modern interpreters only")
 
     # The .arcres zip was retired (Stefan's ruling, 2026-07-31): the Blorb
     # is the one pack, readable by Actaea, the Gargoyle family, and the

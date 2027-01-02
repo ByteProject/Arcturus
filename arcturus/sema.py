@@ -1004,16 +1004,19 @@ class Analyzer:
             elif isinstance(decl, ast.ConstantDecl):
                 self._seen(decl.name, decl.line)
                 # arc_image (B11): arc_mode is the game's picture mode, the band
-                # height in text rows. Only 9 (Infocom mode) and 12 (DAAD mode)
-                # exist, so a bad value is a clear error here rather than a wrong
-                # band on an interpreter that trusts the mode.
+                # height in text rows: 9 (Infocom mode) or 12 (DAAD mode). 0 says
+                # there is no fixed band: a modern interpreter takes the size
+                # from the picture, and no retro machine shows it. Nothing else
+                # exists, so a bad value is a clear error here rather than a
+                # wrong band on an interpreter that trusts the mode.
                 if decl.name == "arc_mode" and not (
                     isinstance(decl.value, ast.Number)
-                    and decl.value.value in (9, 12)
+                    and decl.value.value in (0, 9, 12)
                 ):
                     raise self._error(
-                        "arc_mode must be 9 (Infocom mode, 320x72) or 12 "
-                        "(DAAD mode, 320x96)",
+                        "arc_mode must be 9 (Infocom mode, 320x72), 12 "
+                        "(DAAD mode, 320x96), or 0 (the picture's own size, "
+                        "modern interpreters only)",
                         decl.line,
                     )
                 # arc_image_dark is the darkness picture: a real resource id,

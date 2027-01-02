@@ -27,6 +27,11 @@ One PNG per picture id, in the game's band shape (declared once with
 | 9 (Infocom) | 320x72 | the upper third, the classic Arthur style |
 | 12 (DAAD) | 320x96 | the upper half, the DAAD adventures' look |
 
+These two are the sizes that travel: only they can be converted for the
+retro machines. A game for modern systems only can set `constant arc_mode
+= 0` instead and use pictures of any size and shape. Leave out `prep` and
+`convert` for those, and pack them as they are (section 2).
+
 Pixel art is the medium: interpreters integer-scale, so crisp pixels stay
 crisp. Paint at the quality of the least constrained machines (an Amiga
 or ST palette is a comfortable ceiling); the tool derives downward from
@@ -106,7 +111,17 @@ the one pack, readable everywhere the pictures go.)
 Masters need not be 320 wide: any resolution at the band's aspect ratio
 (40:9 for mode 9, 10:3 for mode 12) packs and displays, and interpreters
 scale it to their band. 320 is the reference resolution the retro
-conversions derive from, not a ceiling for the modern packs. During development
+conversions derive from, not a ceiling for the modern packs.
+
+Pictures of any other shape pack too, unchanged. They belong to a game with
+`constant arc_mode = 0`, and `pack` tells you so:
+
+```
+arcimg: note: 1.png is 640x400, not a band shape; it needs arc_mode = 0 in
+the game and shows on modern interpreters only
+```
+
+During development
 you can skip the pack and point Actaea at the directory:
 `actaea game.z5 --images art/`.
 
@@ -150,7 +165,8 @@ conversions so you judge every one without an emulator. Pictures
 convert in parallel, and only what changed reconverts on the next run.
 
 Only two sizes convert: 320x72 and 320x96. Anything else is refused with
-an error that names both. `convert` sees your pictures but not your game,
+an error that names both, so the pictures of a mode 0 game never reach a
+retro machine; there the game plays as text. `convert` sees your pictures but not your game,
 so at the end of every run it tells you which mode the game has to use:
 
 ```
