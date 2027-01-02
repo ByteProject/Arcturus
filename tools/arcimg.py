@@ -25,6 +25,7 @@ Commands:
   arcimg pack SOURCES... -o story.blorb
       Pack the numbered PNGs found in the given files/directories into a
       Blorb (Pict N = arc_image id N, plus the ARCI declaration chunk).
+      Numbered JPEGs (8.jpg) pack too, unchanged, for modern interpreters.
       With --zblorb STORY the story rides inside as Exec 0: one file that
       carries the whole game, for Actaea, the Gargoyle family, and the
       proteus web builder alike. Stdlib only.
@@ -41,7 +42,7 @@ Commands:
       tool offers to install it, guided, the first time it is needed.
 
   arcimg info SOURCE
-      Report the size of a PNG, or list the pictures in a Blorb pack.
+      Report the size of a picture, or list the pictures in a Blorb pack.
 
   arcimg convert SOURCES... --target TAG -o DIR [--preview DIR]
       The retro path (arc_image/reference/design.md): derive each master's native version for a
@@ -82,7 +83,7 @@ import sys
 import zipfile
 import zlib
 
-__version__ = "2.3.3"
+__version__ = "2.4.0"
 
 # The build fingerprint, in the manner of arcc and actaea: __version__ names the
 # intended release, and __build__ is a short content hash the amalgamator bakes
@@ -123,6 +124,7 @@ MODES = {
 
 _PNG_SIG = b"\x89PNG\r\n\x1a\n"
 _NUMBERED = re.compile(r"^(\d+)\.png$", re.IGNORECASE)
+_NUMBERED_JPEG = re.compile(r"^(\d+)\.jpe?g$", re.IGNORECASE)
 
 
 # -- small stdlib helpers (no Pillow) ------------------------------------------
@@ -149,6 +151,39 @@ def _png_size(path: str):
             return _png_size_bytes(f.read(24))
     except OSError:
         return None
+
+
+def _jpeg_size_bytes(data: bytes):
+    """(width, height) from a JPEG's frame header, or None if the bytes are
+    not a JPEG. Walks the markers; no decode, no third-party library."""
+    if data[:3] != b"\xff\xd8\xff":
+        return None
+    pos = 2
+    while pos + 9 <= len(data):
+        if data[pos] != 0xFF:
+            return None
+        marker = data[pos + 1]
+        if marker == 0xFF:                      # a fill byte
+            pos += 1
+            continue
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            h, w = struct.unpack(">HH", data[pos + 5:pos + 9])
+            return (w, h) if w and h else None
+        if marker == 0x01 or 0xD0 <= marker <= 0xD8:
+            pos += 2                            # markers without a length
+            continue
+        pos += 2 + struct.unpack(">H", data[pos + 2:pos + 4])[0]
+    return None
+
+
+def _picture_size(path: str):
+    """(width, height) of a PNG or JPEG file, or None when it is neither."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+    except OSError:
+        return None
+    return _png_size_bytes(data) or _jpeg_size_bytes(data)
 
 
 def _mode_of(dims):
@@ -5569,28 +5604,42 @@ def cmd_prep(args) -> int:
     return 0
 
 
-def _collect_numbered(sources, broad=False):
+def _collect_numbered(sources, broad=False, jpeg=False):
     """Map id -> path for every <number>.png in the given files and directories.
     A later source with the same id wins, so a specific file can override a
     directory listed before it. With broad, a directory's masters-broad/
     subdirectory overrides same-numbered pictures (the two master classes;
-    an explicit file source is always taken verbatim)."""
+    an explicit file source is always taken verbatim). With jpeg, <number>.jpg
+    counts too, which is pack alone: the retro machines convert from PNG."""
     entries = {}
+
+    def numbered(name):
+        iid = _numbered_id(name)
+        m = _NUMBERED_JPEG.match(os.path.basename(name)) if jpeg else None
+        return int(m.group(1)) if iid is None and m else iid
+
     for src in sources:
         if os.path.isdir(src):
-            for name in sorted(os.listdir(src)):
-                iid = _numbered_id(name)
+            # JPEGs first, so that in one folder a PNG of the same number wins.
+            for name in sorted(os.listdir(src),
+                               key=lambda n: (n.lower().endswith(".png"), n)):
+                iid = numbered(name)
                 if iid is not None:
                     path = os.path.join(src, name)
+                    if os.path.dirname(entries.get(iid, "")) == src:
+                        print(f"arcimg: note: {os.path.basename(entries[iid])}"
+                              f" and {name} are both picture {iid}; "
+                              f"using {name}")
                     if broad:
                         alt = os.path.join(src, "masters-broad", name)
                         if os.path.isfile(alt):
                             path = alt
                     entries[iid] = path
         elif os.path.isfile(src):
-            iid = _numbered_id(src)
+            iid = numbered(src)
             if iid is None:
-                print(f"arcimg: skipping {src}: not a <number>.png file",
+                kinds = "<number>.png or .jpg" if jpeg else "<number>.png"
+                print(f"arcimg: skipping {src}: not a {kinds} file",
                       file=sys.stderr)
             else:
                 entries[iid] = src
@@ -5617,7 +5666,7 @@ def _collect_pack_sources(sources):
     for src in sources:
         pack = _blorb_pictures(src) if os.path.isfile(src) else None
         if pack is None:
-            entries.update(_collect_numbered([src]))
+            entries.update(_collect_numbered([src], jpeg=True))
             continue
         pictures, pack_story, pack_mode = pack
         if not pictures:
@@ -5655,7 +5704,7 @@ ARCI_VERSION = 1
 
 
 def _entry_bytes(entry) -> bytes:
-    """The PNG bytes of a pack entry. An entry is either a path on disk (a
+    """The PNG or JPEG bytes of a pack entry. An entry is either a path on disk (a
     master the author just painted) or the bytes themselves (a picture lifted
     out of an existing pack, which travels verbatim, never re-encoded)."""
     if isinstance(entry, (bytes, bytearray)):
@@ -5667,8 +5716,9 @@ def _entry_bytes(entry) -> bytes:
 def _entry_size(entry):
     """(width, height) of a pack entry, whichever kind it is."""
     if isinstance(entry, (bytes, bytearray)):
-        return _png_size_bytes(bytes(entry[:24]))
-    return _png_size(entry)
+        data = bytes(entry)
+        return _png_size_bytes(data) or _jpeg_size_bytes(data)
+    return _picture_size(entry)
 
 
 def _entry_name(entry, iid: int) -> str:
@@ -5694,8 +5744,8 @@ def _declared_mode(entries: dict) -> int:
 def build_blorb(entries: dict, story_path=None, story_bytes=None,
                 mode=None) -> bytes:
     """A Blorb (IFF FORM/IFRS) holding the numbered pictures as 'Pict'
-    resources, resource number = the arc_image id, each a 'PNG ' chunk with
-    the master bytes verbatim. With story_path, the story rides along as
+    resources, resource number = the arc_image id, each a 'PNG ' or 'JPEG'
+    chunk with the picture's bytes verbatim. With story_path, the story rides along as
     Exec 0 in a 'ZCOD' chunk: the .zblorb shape Gargoyle-family
     interpreters open directly. Blorb has no filenames inside; resources
     ARE numbers, which is exactly the arc_image model, so draw_image id N
@@ -5718,7 +5768,9 @@ def build_blorb(entries: dict, story_path=None, story_bytes=None,
     elif story_bytes is not None:
         chunks.append((b"ZCOD", bytes(story_bytes), b"Exec", 0))
     for iid in sorted(entries):
-        chunks.append((b"PNG ", _entry_bytes(entries[iid]), b"Pict", iid))
+        data = _entry_bytes(entries[iid])
+        kind = b"JPEG" if data[:3] == b"\xff\xd8\xff" else b"PNG "
+        chunks.append((kind, data, b"Pict", iid))
     n = len(chunks)
     ridx_len = 4 + n * 12
     # The declaration chunk sits between the index and the resources. Its
@@ -5748,11 +5800,11 @@ def build_blorb(entries: dict, story_path=None, story_bytes=None,
 def cmd_pack(args) -> int:
     entries, pack_mode, pack_story = _collect_pack_sources(args.sources)
     if not entries:
-        print("arcimg: no <number>.png files or Blorb pack to pack",
+        print("arcimg: no <number>.png or .jpg files or Blorb pack to pack",
               file=sys.stderr)
         return 2
 
-    # Validate every entry is a real PNG. Any size at a band mode's aspect
+    # Validate every entry is a real PNG or JPEG. Any size at a band mode's aspect
     # ratio is fine (high-resolution masters scale on the interpreter side);
     # a shape that matches no band is a mode 0 picture: packed as it is, with
     # a note on what the game needs and where it shows.
@@ -5760,7 +5812,8 @@ def cmd_pack(args) -> int:
         dims = _entry_size(entries[iid])
         name = _entry_name(entries[iid], iid)
         if dims is None:
-            print(f"arcimg: {name} is not a valid PNG", file=sys.stderr)
+            print(f"arcimg: {name} is not a valid PNG or JPEG",
+                  file=sys.stderr)
             return 2
         if _mode_of(dims) is None and not _mode_aspect(dims):
             print(f"arcimg: note: {name} is {dims[0]}x{dims[1]}, not a band "
@@ -5860,16 +5913,19 @@ def cmd_info(args) -> int:
         mode_tag = f", mode {arci_mode}" if arci_mode else ""
         print(f"{src}: {kind}, {len(pictures)} pictures{mode_tag}")
         for iid in sorted(pictures):
-            dims = _png_size_bytes(pictures[iid])
+            dims = _entry_size(pictures[iid])
             shape = f"{dims[0]}x{dims[1]}" if dims else "?"
             mode = _mode_of(dims) if dims else None
             tag = f" ({mode} mode)" if mode else ""
+            if _jpeg_size_bytes(pictures[iid]):
+                tag += " JPEG"
             print(f"  {iid:>4}  {shape}{tag}")
         return 0
 
-    dims = _png_size(src)
+    dims = _picture_size(src)
     if dims is None:
-        print(f"arcimg: {src} is not a PNG or a Blorb pack", file=sys.stderr)
+        print(f"arcimg: {src} is not a PNG, a JPEG, or a Blorb pack",
+              file=sys.stderr)
         return 2
     mode = _mode_of(dims)
     tag = f" ({mode} mode)" if mode else " (not a standard mode size)"
@@ -6228,7 +6284,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = ap.add_subparsers(dest="command")
 
     p_pack = sub.add_parser(
-        "pack", help="pack numbered PNGs into a Blorb")
+        "pack", help="pack numbered PNGs and JPEGs into a Blorb")
     p_pack.add_argument("sources", nargs="+",
                         help="directories, <number>.png files, and/or an "
                         "existing .blorb/.zblorb whose pictures come "
@@ -6257,8 +6313,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_prep.set_defaults(func=cmd_prep)
 
     p_info = sub.add_parser(
-        "info", help="report a PNG's size or list a pack's pictures")
-    p_info.add_argument("source", help="a PNG file or a Blorb pack")
+        "info", help="report a picture's size or list a pack's pictures")
+    p_info.add_argument("source", help="a PNG or JPEG file, or a Blorb pack")
     p_info.set_defaults(func=cmd_info)
 
     p_targets = sub.add_parser(

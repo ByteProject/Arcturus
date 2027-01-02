@@ -32,6 +32,7 @@ import json
 import os
 import time
 import sys
+import threading
 import tkinter as tk
 import webbrowser
 from math import gcd as _gcd
@@ -39,6 +40,7 @@ from tkinter import filedialog
 from tkinter import font as tkfont
 
 from .. import __version__
+from .. import pictures
 from ..errors import ActaeaError
 from ..io import IOSystem
 from ..screen import BOLD, FIXED, ITALIC, REVERSE, TRUE_COLOURS, true_colour_hex
@@ -383,6 +385,12 @@ class ActaeaApp:
         for seq in ("<Command-a>", "<Control-a>"):
             self.text.bind(seq, lambda e: self._select_all())
         self.text.bind("<KeyRelease>", self._on_key_release)
+        # The reading area got its new height. Tk keeps the TOP line when a
+        # Text shrinks, so a window made smaller at the prompt hid the prompt
+        # below its edge; only here is the new height real (the idle pass
+        # _relayout asks for can run before it).
+        self.text.bind("<Configure>", lambda e: self._reading_line
+                       and self._tail_into_view())
         self.text.bind("<Return>", self._on_return)
         self.text.bind("<BackSpace>", self._on_backspace)
         # Keep the caret out of the story text: any click refocuses the end.
@@ -792,6 +800,8 @@ class ActaeaApp:
             self.vm.screen_resized()
             self._redraw_grid()
             self._repaint_image()
+        elif self._free_mode():
+            self._repaint_image()       # its limit follows the height too
         # Height may change without the width (fullscreen on a narrow
         # window, vertical maximize): the text re-fits either way, and the
         # bar's edge fill follows the canvas even when the column count
@@ -940,6 +950,8 @@ class ActaeaApp:
         model = self.vm.screen
         if (model.rows > 0) != self._grid_shown:
             self._redraw_grid()          # packs or unpacks the bar, relayouts
+            if self._free_mode():
+                self._repaint_image()    # the bar's row changed the room
         if model.image != self._band_state:
             self._band_state = model.image
             self._repaint_image()        # sizes the band, relayouts
@@ -955,7 +967,7 @@ class ActaeaApp:
     # -- the picture band (arc_image) -------------------------------------------
 
     def _load_image(self, image_id: int):
-        """The native PhotoImage for a picture id, loaded as <id>.png and cached.
+        """The native PhotoImage for a picture id, loaded once and cached.
         None when the file is missing or not a readable image, so a missing
         picture degrades to an empty band rather than a crash."""
         if image_id in self._photo_cache:
@@ -965,16 +977,18 @@ class ActaeaApp:
         return photo
 
     def _load_image_bytes(self, image_id: int):
-        """The raw PNG bytes for a picture id: from the loose images
+        """The raw bytes for a picture id, PNG or JPEG: from the loose images
         directory or the Blorb pack. None on any miss. (The .arcres zip
         was retired, 2026-07-31; the Blorb is the one pack.)"""
-        fname = f"{image_id}.png"
         if self._images_dir:
-            try:
-                with open(os.path.join(self._images_dir, fname), "rb") as fh:
-                    return fh.read()
-            except OSError:
-                return None
+            for ext in ("png", "jpg", "jpeg"):
+                try:
+                    with open(os.path.join(self._images_dir,
+                                           f"{image_id}.{ext}"), "rb") as fh:
+                        return fh.read()
+                except OSError:
+                    continue
+            return None
         if self._images_zip:
             try:
                 from ..loader import blorb_picture
@@ -984,16 +998,73 @@ class ActaeaApp:
         return None
 
     def _read_photo(self, image_id: int):
-        """Read <id>.png into a PhotoImage. None on any miss (bad path,
-        absent entry, unreadable image)."""
+        """Read a picture into a PhotoImage. None on any miss (bad path,
+        absent entry, unreadable image). tkinter cannot read JPEG, so that
+        goes through Pillow, and without Pillow it is a miss as well."""
         data = self._load_image_bytes(image_id)
+        if data is not None and pictures.is_jpeg(data):
+            img = pictures.open_image(data)
+            data = None if img is None else pictures.png_bytes(img)
         if data is None:
             return None
+        return self._photo(data)
+
+    @staticmethod
+    def _photo(png: bytes):
+        """PNG bytes as a PhotoImage, or None."""
         try:
             # tkinter reads PNG bytes through the base64 `data` option.
-            return tk.PhotoImage(data=base64.b64encode(data).decode("ascii"))
+            return tk.PhotoImage(data=base64.b64encode(png).decode("ascii"))
         except tk.TclError:
             return None
+
+    # -- mode 0: the picture's own size (docs/08 point 2a) --------------------
+
+    def _free_mode(self) -> bool:
+        """Is a mode 0 picture on the screen?"""
+        vm = getattr(self, "vm", None)
+        img = vm.screen.image if vm is not None else None
+        return img is not None and img[1] == 0
+
+    def _free_room(self):
+        """(width, height, window height) a mode 0 picture may use now. The
+        status line's row is always counted, shown or not, so a picture never
+        changes size because the bar came up after it."""
+        window_h = self.root.winfo_height()
+        if window_h <= 5 * self.cell_h:         # not laid out yet
+            window_h = self._rows_var.get() * self.cell_h + 2 * self._margin
+        line_h = getattr(self, "line_h", self.cell_h)
+        return (self._band_width(),
+                pictures.height_limit(window_h, 2 * self._margin,
+                                      self.cell_h, line_h),
+                window_h)
+
+    def _free_image(self, image_id: int, max_w: int, max_h: int):
+        """The picture at the size mode 0 gives it, or None. One size is kept
+        per picture: dragging a window edge asks for many."""
+        kept = self._scaled_cache.get((image_id, "free"))
+        if kept is not None and kept[0] == (max_w, max_h):
+            return kept[1]
+        photo = None
+        data = self._load_image_bytes(image_id)
+        img = pictures.open_image(data) if data is not None else None
+        if img is not None:
+            size = pictures.free_size(*img.size, max_w, max_h)
+            if size:
+                photo = self._photo(
+                    pictures.png_bytes(pictures.resized(img, *size)))
+        elif data is not None:
+            native = self._load_image(image_id)     # PNG through tkinter
+            if native is not None:
+                iw, ih = native.width(), native.height()
+                size = pictures.free_size(iw, ih, max_w, max_h)
+                if size:
+                    zoom, sub = pictures.tk_ratio(iw, ih, *size)
+                    photo = native.zoom(zoom) if zoom > 1 else native
+                    if sub > 1:
+                        photo = photo.subsample(sub)
+        self._scaled_cache[(image_id, "free")] = ((max_w, max_h), photo)
+        return photo
 
     def _scaled_image(self, image_id: int, target_w: int):
         """The picture scaled to fill target_w at its own aspect ratio, so the
@@ -1095,13 +1166,19 @@ class ActaeaApp:
         # background (a background change repaints the band's letterbox), so
         # the band only redraws when something it shows actually changed.
         target_w = self._band_width()
+        free = img is not None and img[1] == 0
+        room = self._free_room() if free else None
         state = (None if img is None
-                 else (img, target_w, self.cell_h, self.vm.screen.bg))
+                 else (img, target_w, self.cell_h, self.vm.screen.bg, room,
+                       free and self._grid_shown))
         if state == self._drawn_image:
             return  # nothing changed (the dedup: no reload, no flicker)
         self._drawn_image = state
         self._image_canvas.delete("all")
-        if img is None:
+        # Mode 0 takes its size from the picture, so one that cannot be shown
+        # has no size: it takes no room, exactly as if there were none.
+        photo = self._free_image(img[0], *room[:2]) if free else None
+        if img is None or (free and photo is None):
             # No picture: the canvas UNPACKS entirely. A packed canvas asked
             # for height 0 still renders Tk's one-pixel minimum, a hairline
             # across the top of every pictureless game (Stefan's screenshot).
@@ -1116,8 +1193,22 @@ class ActaeaApp:
         # this equals mode * cell_h exactly, the fixed-screen geometry. The
         # mode height stands in when the picture itself is missing.
         image_id, mode = img
-        photo = self._scaled_image(image_id, target_w)
-        if photo is not None:
+        if not free:
+            photo = self._scaled_image(image_id, target_w)
+        above = 0
+        if free:
+            # THE WINDOW KEEPS ITS SIZE in mode 0. Pictures of different
+            # heights would otherwise trim it a little with every room, and a
+            # long walk would shrink it line by line. The pixels that do not
+            # make a whole line of text go above the picture, so picture, bar,
+            # and text stay flush.
+            line_h = getattr(self, "line_h", self.cell_h)
+            bar = self.cell_h if self._grid_shown else 0
+            left = room[2] - 2 * self._margin - bar - photo.height()
+            above = left % line_h
+            band_h = photo.height() + above
+            self._band_px = photo.width()
+        elif photo is not None:
             band_h = photo.height()
             self._band_px = photo.width()
         else:
@@ -1150,12 +1241,12 @@ class ActaeaApp:
             # bar and the text below it, and the few spare pixels that round
             # the band to whole rows stay at the top, against the window's
             # edge, where nothing mistakes them for a blank line.
-            self._image_canvas.create_image(target_w // 2, 0, image=photo,
+            self._image_canvas.create_image(target_w // 2, above, image=photo,
                                             anchor="n")
         self._band_h = band_h
         # The text below re-fits to whole lines under the band, and the window
-        # takes up the slack so nothing is left over.
-        self._relayout(snap=True)
+        # takes up the slack so nothing is left over (not in mode 0, above).
+        self._relayout(snap=not free)
         if self._grid_shown:
             self._redraw_grid()  # the bar's edge fill follows the band width
 
@@ -1970,7 +2061,87 @@ class ActaeaApp:
         self.root.after(20, self._run_vm)
         self.root.mainloop()
 
+    # -- JPEG pictures need Pillow ---------------------------------------------
+
+    def _offer_pillow(self) -> None:
+        """A game that brings JPEG pictures, on a Python that cannot read
+        them: say so once as it opens, and offer to fetch Pillow. Either
+        answer plays the game; without Pillow those pictures are missing and
+        everything else, its PNG pictures included, is as it should be."""
+        if pictures.pillow() is not None or not pictures.brings_jpeg(
+                self._images_dir, self._images_zip,
+                bool(self.vm.mem.word(0x10) & 0x8)):
+            return
+        win = tk.Toplevel(self.root)
+        win.title("JPEG pictures")
+        win.resizable(False, False)
+        say = tk.Label(
+            win, justify="left", wraplength=420,
+            text="This game has JPEG pictures. Actaea needs Pillow, a free "
+                 "Python library, to show them.\n\n"
+                 "You can install it now, or play without these pictures.")
+        say.pack(padx=24, pady=(20, 12))
+        cmd = tk.Text(win, height=2, width=58, wrap="word",
+                      font="TkFixedFont", borderwidth=1, relief="solid")
+        row = tk.Frame(win)
+        row.pack(side="bottom", pady=(4, 18))
+        skip = tk.Button(row, text="Play without these pictures",
+                         command=win.destroy)
+        answer = []
+
+        def install():
+            go.configure(state="disabled")
+            skip.configure(state="disabled")
+            say.configure(text="Installing Pillow...")
+            threading.Thread(
+                target=lambda: answer.append(pictures.install_pillow()),
+                daemon=True).start()
+            win.after(150, look)
+
+        def look():
+            if not answer:
+                win.after(150, look)
+                return
+            done, by_hand = answer[0]
+            if done:
+                win.destroy()
+                return
+            say.configure(
+                text="Pillow could not be installed from here. To install it "
+                     "yourself, run this in a terminal, then open the game "
+                     "again:")
+            cmd.insert("1.0", by_hand)
+            cmd.configure(state="disabled")
+            cmd.pack(padx=24, pady=(0, 12))
+            go.pack_forget()
+            skip.configure(state="normal")
+
+        go = tk.Button(row, text="Install Pillow", command=install)
+        go.pack(side="left", padx=(0, 8))
+        skip.pack(side="left")
+        win.protocol("WM_DELETE_WINDOW",
+                     lambda: win.destroy() if str(skip["state"]) != "disabled"
+                     else None)
+        win.transient(self.root)
+        win.update_idletasks()
+        x = (self.root.winfo_rootx()
+             + (self.root.winfo_width() - win.winfo_reqwidth()) // 2)
+        y = self.root.winfo_rooty() + self.root.winfo_height() // 4
+        win.geometry("+%d+%d" % (max(0, x), max(0, y)))
+        win.grab_set()
+        self._pillow_dialog = win
+        self.root.wait_window(win)
+        self._pillow_dialog = None
+        self._photo_cache.clear()
+        self._scaled_cache.clear()
+
     def _run_vm(self):
+        try:
+            self._offer_pillow()
+        except tk.TclError:
+            pass  # closed while asking, or no dialog to be had: just play
+        if self._closed:
+            return
         try:
             self.vm.run()
             if not self._closed and not self._switch_to:

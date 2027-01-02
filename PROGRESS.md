@@ -13289,4 +13289,21 @@ arrive there: `arcimg convert` takes only the two band sizes, so a retro
 disk of a mode 0 game is a text game. Run on the simulators of all four
 picture interpreters, none of which changes. HIS RULING on the height: a
 picture takes up to two thirds of the window; at least 8 lines of text
-always stay. Specified in docs/08 point 2a. Actaea and Proteus follow.
+always stay. Specified in docs/08 point 2a.
+
+## Actaea shows mode 0, and JPEG (Actaea 2.3.0, arcimg 2.4.0, 2027-01-02)
+
+Mode 0 in the window, with STEFAN'S height rule; small pictures grow in
+whole steps and are centered (his yes). The window keeps its size there:
+trimming it to each picture, as the bands do, would have shrunk it a
+little with every room.
+
+JPEG, HIS RULING: the Blorb standard allows it, so we support it. tkinter
+cannot read it, so Actaea uses Pillow when it is installed and, when a
+game brings JPEG pictures and it is not, offers to install it. Actaea
+still needs nothing but Python: whoever declines plays without those
+pictures, and no game is refused. `arcimg pack` takes numbered JPEGs
+unchanged; the retro conversion stays PNG only.
+
+Found on the way and fixed: making the window smaller at the prompt hid
+the prompt below its edge, in every game.

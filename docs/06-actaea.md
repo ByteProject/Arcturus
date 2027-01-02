@@ -136,10 +136,23 @@ to start fresh.
 Pictures: the window draws a story's `arc_image` picture (01 section
 6b) in a band across the top, pixel-crisp at every window size. This
 is the loop an arc_image game is developed in: point `--images DIR` at
-a directory of numbered PNGs (`8.png` is picture id 8) and play while
+a directory of numbered pictures (`8.png` is picture id 8) and play while
 the art is still loose; a shipped game's pictures are read from the
 sibling `.blorb`, or from a `.zblorb` with story and pictures in one
 file. The terminal and pipe modes play the same story as pure text.
+
+A game for modern systems can use pictures of any size and shape
+(`constant arc_mode = 0`, handbook chapter 20). Actaea shows each one in
+its own proportions, at most two thirds of the window tall, and always
+keeps at least 8 lines of text below the status line. Small pictures are
+enlarged in whole steps (2x, 3x) as far as they fit, and centered, so
+pixel art stays crisp. The window itself keeps its size.
+
+JPEG pictures need Pillow, a free Python library. Actaea itself needs
+nothing but Python, and PNG always works. When a game comes with JPEG
+pictures and Pillow is missing, Actaea says so as the game opens and
+offers to install it. If that is not possible, it shows you the command
+to run. You can also decline: the game then plays without those pictures.
 
 `actaea --install-app` installs Actaea among your applications, on
 macOS, Linux, or Windows, with file associations for .z5, .z8, and
@@ -188,8 +201,8 @@ input stream, so a scripted session can save and restore mid-walkthrough.
 
 The pictures a story shows are prepared by a separate tool, `arcimg`, the
 third standalone alongside `arcc` and `actaea` (01 section 6b). It packs
-numbered PNGs into the Blorb pack Actaea reads (`arcimg pack`), sizes a
-source to a picture mode (`arcimg prep`), and reports a PNG or a pack
+numbered pictures into the Blorb pack Actaea reads (`arcimg pack`), sizes a
+source to a picture mode (`arcimg prep`), and reports a picture or a pack
 (`arcimg info`); like the others it leads with its banner.
 
 ### Record, replay, and check

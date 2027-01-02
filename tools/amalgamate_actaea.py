@@ -36,7 +36,7 @@ _PACKAGE = "actaea"
 # __init__ (version and banner, no imports) is executed at bootstrap.
 _MODULES = [
     "errors", "memory", "loader", "decode", "text", "dictionary", "objects",
-    "screen", "quetzal", "io", "vm", "session", "console", "gui",
+    "screen", "quetzal", "io", "vm", "session", "console", "pictures", "gui",
     "gui.fonts", "gui.dress", "gui.app", "__main__",
 ]
 

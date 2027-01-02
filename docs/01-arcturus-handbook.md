@@ -5573,8 +5573,8 @@ constant arc_mode = 0    // the picture's own size; modern interpreters only
 
 The interpreter then reads the size from each picture. It keeps the picture's
 proportions and leaves room for the text below. Your pictures can have any size,
-and they can differ from each other. Everything else in this chapter works the
-same: the `arc_image` property, pictures that change, the darkness picture.
+and they can differ from each other. Photographs can stay JPEG: `8.jpg` is
+picture 8, just like `8.png`. Everything else in this chapter works the same: the `arc_image` property, pictures that change, the darkness picture.
 
 What you give up is the retro machines. Only modes 9 and 12 guarantee that your
 pictures can be carried from modern systems all the way down to every supported

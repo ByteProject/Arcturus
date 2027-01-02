@@ -20,6 +20,13 @@ follows below.
   your containers and supporters. Games where nobody gets in or on
   anything lose up to 1,000 bytes (arcc 2.47.0, Cosmos 1.60.0; handbook
   chapter 6).
+- **Pictures of any size, for modern games.** With `constant arc_mode = 0`
+  a game for modern systems uses pictures of any shape, PNG or JPEG, and
+  the interpreter takes the size from the picture. Actaea shows them in
+  its window, and `arcimg pack` packs them. The band modes 9 and 12 remain
+  the choice for pictures that should reach every supported retro machine
+  as well (arcc 2.50.0, Actaea 2.3.0, arcimg 2.4.0; handbook chapter 20,
+  docs/08 point 2a).
 - **Questions and typed input.** `yes_no` asks the player a question and
   insists on an answer: `if yes_no` after the question, asked again until
   it is a yes or a no. What the player types into a `number`, `letters`,
@@ -38,11 +45,6 @@ follows below.
   own, then the sentence that lists the rest, and the characters last. An
   `intro` on a thing in or on something else is now told as well (arcc
   2.43.0 to 2.45.0, Cosmos 1.57.0 to 1.59.0; chapter 7).
-- **Seen from elsewhere: `untouchable from` and `adjacent to`.** A thing,
-  a whole holder, or a room names the places it can be seen from: the
-  workshop below the gallery is in view and out of reach, and the shelf in
-  the hatch can be reached from both rooms. The refused touch speaks a
-  sentence of your own (arcc 2.41.0, Cosmos 1.55.0; chapter 7).
 
 ## Feature roadmap
 

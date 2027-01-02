@@ -596,3 +596,52 @@ def test_pack_says_what_a_free_shape_needs(tmp_path, capsys):
     assert (art / "1.png").read_bytes() in data         # packed unchanged
     at = data.index(b"ARCI")
     assert data[at + 9] == 0                            # no band declared
+
+
+# A 640x400 JPEG cut down to what a reader of its size sees: an application
+# block to skip, a fill byte, then the frame header.
+_JPEG = (b"\xff\xd8\xff\xe0\x00\x10JFIF\0\x01\x01\0\0\x01\0\x01\0\0"
+         b"\xff\xff\xc2\x00\x11\x08" + struct.pack(">HH", 400, 640)
+         + b"\x03\x01\x22\x00\x02\x11\x01\x03\x11\x01\xff\xd9")
+
+
+def test_pack_takes_a_jpeg_unchanged(tmp_path, capsys):
+    from actaea.loader import blorb_resources
+    art = tmp_path / "art"
+    art.mkdir()
+    _make_png(str(art / "1.png"), 640, 400)
+    (art / "2.jpg").write_bytes(_JPEG)
+    (art / "1.jpeg").write_bytes(_JPEG)         # the PNG of the same id wins
+    out = tmp_path / "g.blorb"
+    assert arcimg.main(["pack", str(art), "-o", str(out)]) == 0
+    said = capsys.readouterr().out
+    assert "1.jpeg and 1.png are both picture 1; using 1.png" in said
+    assert "2.jpg is 640x400, not a band shape" in said
+    data = out.read_bytes()
+    res = blorb_resources(data)
+    start, length = res[(b"Pict", 2)]
+    assert data[start - 8:start - 4] == b"JPEG"
+    assert data[start:start + length] == _JPEG
+    start, _n = res[(b"Pict", 1)]
+    assert data[start - 8:start - 4] == b"PNG "
+    # A pack is a source for the next pack, JPEG included.
+    again = tmp_path / "h.blorb"
+    assert arcimg.main(["pack", str(out), "-o", str(again)]) == 0
+    assert again.read_bytes() == data
+    capsys.readouterr()
+    assert arcimg.main(["info", str(out)]) == 0
+    assert "2  640x400 JPEG" in capsys.readouterr().out
+
+
+def test_a_jpeg_is_no_master_for_the_retro_machines(tmp_path, capsys):
+    (tmp_path / "1.jpg").write_bytes(_JPEG)
+    assert arcimg.main(["convert", str(tmp_path / "1.jpg"), "--target", "C64",
+                        "-o", str(tmp_path / "c64")]) == 2
+    assert "not a <number>.png file" in capsys.readouterr().err
+
+
+def test_a_broken_jpeg_is_refused(tmp_path, capsys):
+    (tmp_path / "1.jpg").write_bytes(b"\xff\xd8\xff\xe0\x00\x10JFIF")
+    assert arcimg.main(["pack", str(tmp_path), "-o",
+                        str(tmp_path / "g.blorb")]) == 2
+    assert "not a valid PNG or JPEG" in capsys.readouterr().err

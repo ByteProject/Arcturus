@@ -121,6 +121,12 @@ arcimg: note: 1.png is 640x400, not a band shape; it needs arc_mode = 0 in
 the game and shows on modern interpreters only
 ```
 
+Photographs can stay JPEG: `8.jpg` packs as picture 8, unchanged. This is for
+modern systems only, because `convert` works from PNG. If a folder holds both
+`8.png` and `8.jpg`, the PNG is used and `pack` says so. Actaea shows JPEG
+with the help of Pillow, a free Python library, and offers to install it when
+a game needs it. The web page that `proteus` builds needs nothing extra.
+
 During development
 you can skip the pack and point Actaea at the directory:
 `actaea game.z5 --images art/`.
@@ -275,7 +281,8 @@ arcimg pack game.blorb --zblorb game.z5 -o game.zblorb
                                                 story, pictures untouched
 arcimg prep SOURCE [--id N] [--mode MODE]       size and number a source
                                                 (a 1.png names itself)
-arcimg info SOURCE                              a PNG's size / a pack's contents
+arcimg info SOURCE                              a picture's size / a pack's
+                                                contents
 arcimg convert SOURCES... --all -o out/         every machine at once, one
                                                 folder per target
 arcimg convert SOURCES... --target TAG -o out/  one machine's native art

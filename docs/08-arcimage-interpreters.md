@@ -172,6 +172,9 @@ arc_image plays it unchanged as text. Here is the whole contract.
      line. Where the two disagree, in a small window or with a large font,
      the 8 lines win. A picture that would be taller is scaled down as a
      whole.
+   - How far to enlarge a small picture is up to you. Whole steps (2x, 3x)
+     with the picture centered keep pixel art crisp, and it is what Actaea
+     does.
    - Work the size out again when the window changes.
    - Pictures in one game may differ in size, so the space they take may
      change from one picture to the next. The rules for a band that appears
@@ -337,8 +340,9 @@ arc_image plays it unchanged as text. Here is the whole contract.
 If you are writing a modern interpreter, Part A and this section are all
 you need. Everything from Part B onwards, the `.arc` container and the
 codecs and the per-machine chapters, is the retro machines' business, and
-you can skip it entirely. On the desktop there is nothing to decode: the
-pictures are the master PNGs, exactly as the author painted them.
+you can skip it entirely. On the desktop there is nothing to convert: the
+pictures are the author's own files, exactly as they were painted or
+photographed.
 
 THE PACK. The pictures travel as a Blorb: each picture is a `Pict`
 resource (picture 8 is Pict 8, a `PNG ` chunk holding the master bytes
@@ -347,12 +351,20 @@ verbatim). `mygame.blorb` accompanies a separate story file;
 single-file shape the Gargoyle family opens directly. arcimg writes
 both (`pack`, `pack --zblorb STORY`).
 
+PNG AND JPEG. Both are picture formats of the Blorb standard, and a pack may
+hold either: a `PNG ` chunk or a `JPEG` chunk. Every modern interpreter must
+read PNG. It should read JPEG as well, since photographs come that way. One
+that cannot treats a JPEG like any picture it cannot read: it ignores the
+draw, and the game plays on. JPEG is for modern systems only. The retro
+machines are converted from PNG masters, so a game that wants its pictures
+there paints them as PNG.
+
 If you already read Blorb, there is nothing new to learn: the resource
 number is the arc_image id, and the mode still comes from the opcode.
 (An earlier `.arcres` zip pack existed briefly and was retired; if you ever meet one in the wild, it is a plain zip of
 `<id>.png` files, and repacking it is one arcimg command.)
 
-A loose directory of numbered PNGs beside the story also works, but that
+A loose directory of numbered pictures beside the story also works, but that
 is for debugging while writing a game; released games ship the Blorb.
 Actaea looks for the pack first and falls back to the story's own
 directory.
